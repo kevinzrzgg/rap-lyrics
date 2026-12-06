@@ -1,5 +1,6 @@
 // POST /api/_site/events — anonymous, cookie-free event storage. The client
-// (lib/events.ts) posts one JSON event per call: { name, path, ts, props }.
+// (lib/events.ts) posts one JSON event per call: { name, path, ts, props,
+// environment }.
 // Rows carry no identifier of any kind, so no consent is needed (parity P5).
 export async function handleEvents(request, env, ctx) {
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
@@ -37,7 +38,12 @@ export async function handleEvents(request, env, ctx) {
           name,
           typeof event.path === "string" ? event.path.slice(0, 256) : "",
           typeof event.ts === "string" ? event.ts.slice(0, 64) : "",
-          JSON.stringify(event.props ?? {})
+          JSON.stringify({
+            ...(event.props && typeof event.props === "object" ? event.props : {}),
+            ...(event.environment === "production" || event.environment === "preview"
+              ? { environment: event.environment }
+              : {}),
+          })
         )
         .run();
     } catch (err) {

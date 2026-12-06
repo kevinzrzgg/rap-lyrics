@@ -13,6 +13,7 @@ export function track(event: SiteEvent) {
     name: event.name,
     path: typeof window === "undefined" ? "/" : window.location.pathname,
     ts: new Date().toISOString(),
+    environment: "production",
     props: event.props,
   };
   const body = JSON.stringify(payload);
