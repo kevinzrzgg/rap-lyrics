@@ -106,8 +106,8 @@ controls.push({ name: 'empty-topic-hint', ok: hint > 0, detail: `${hint} hint(s)
 
 // --- pricing ---
 await page.goto(URL + '/pricing/', { waitUntil: 'load' });
-const proLink = await page.locator('a[data-shipsite-checkout]').count();
-controls.push({ name: 'pricing-checkout-links', ok: proLink >= 2, detail: `${proLink} checkout links` });
+const proLink = await page.locator('[data-shipsite-checkout]').count();
+controls.push({ name: 'pricing-checkout-links', ok: proLink === 0, detail: `${proLink} checkout links (free-first launch: none expected)` });
 await measureOverflow(page, 'pricing-desktop');
 
 // --- contact form ---
