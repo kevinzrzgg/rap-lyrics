@@ -8,19 +8,6 @@
       "label": "Start writing free",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Your account",
-      "href": "/account/",
-      "primary": false
     }
   ],
   "sections": [

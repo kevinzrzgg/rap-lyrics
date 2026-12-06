@@ -160,8 +160,16 @@
 ],
   "nav": [
   {
-    "label": "Rap Lyrics",
+    "label": "Generator",
     "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "Contact",
+    "href": "/contact/"
   }
 ],
   "navGroups": [],

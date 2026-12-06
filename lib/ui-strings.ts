@@ -12,17 +12,62 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+  // header / chrome
+  navHome: "Rap Lyrics",
+  navPricing: "Pricing",
+  navContact: "Contact",
+  navPrivacy: "Privacy",
+  navTerms: "Terms",
+  skipToContent: "Skip to content",
+  footerQuestions: "Questions:",
+  // rap verse console
+  topicLabel: "What's the verse about?",
+  topicPlaceholder: "comeback season",
+  ideaChips: ["the block you grew up on", "Friday night lights", "busted skateboard"],
+  ideaChipsLabel: "Tap an idea to fill the topic",
+  styleLabel: "Style",
+  moodLabel: "Mood",
+  lengthLabel: "Length",
+  toneLabel: "Clean setting",
+  write: "Write my verse",
+  writeNotReady: "Tell us what your verse is about",
+  hint: "Free, on your device, no sign-up. Your topic never leaves your browser.",
+  stageLoading: "Reading your topic",
+  stageVerse: "Writing bars",
+  stageHook: "Writing the hook",
+  stageDone: "Done",
+  cancel: "Cancel",
+  waitFree: "On your device (free)",
+  waitPaid: "Pro in the cloud",
+  hookLabel: "Hook",
+  verseLabel: "Verse",
+  editLabel: "Edit bars",
+  editPlaceholder: "Edit your bars here",
+  copy: "Copy",
+  copied: "Copied",
+  download: "Download .txt",
+  another: "Another version",
+  emptyTopic: "Tell us what your verse is about",
+  doctorTitle: "Bar Doctor",
+  doctorIntro: "Paste your own bars to check syllable counts and rhyme sounds. Everything is analysed in your browser — nothing is sent anywhere.",
+  doctorLabel: "Your bars, one line per bar",
+  doctorPlaceholder: "I walk the block at night\nand write till the beat is right",
+  doctorButton: "Check my bars",
+  doctorEmpty: "Paste at least one line",
+  doctorResultAria: "Bar analysis",
+  proTitle: "Want the whole song in seconds?",
+  proBullets: [
+    "Full songs — verses, hook and bridge — written in the cloud in about 5 seconds",
+    "400 generations a month",
+    "No waiting: the cloud model does what your device estimates in ~40s",
+  ],
+  proTerms: "Pro $19/mo after your first month. Cancel anytime.",
+} satisfies Record<string, string | readonly string[]>;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+export type UiStrings = typeof primary;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
  * for that market, not translated word for word: its examples, units and
@@ -35,7 +80,7 @@ const translations: Record<string, Partial<UiStrings>> = {
 export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+  return { ...primary, ...own };
 }
 
 /** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */

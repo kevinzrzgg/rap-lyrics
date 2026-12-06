@@ -1,0 +1,95 @@
+// Google sign-in routes. Free visitors never need an account (the generator
+// runs on their device); sign-in exists for the paid cloud generation.
+
+const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
+const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
+const GOOGLE_USERINFO = "https://openidconnect.googleapis.com/v1/userinfo";
+
+export function googleReady(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+export async function handleAuth(request, env, ctx, pathname) {
+  const url = new URL(request.url);
+
+  if (pathname === "/api/auth/config") {
+    // The sign-in readiness contract: this exact body and nothing else.
+    return new Response(JSON.stringify({ sign_in_ready: googleReady(env) }), {
+      status: 200,
+      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
+
+  if (pathname === "/api/auth/google/start") {
+    if (!googleReady(env)) {
+      return new Response(JSON.stringify({ error: "google_auth_not_configured" }), { status: 409, headers: { "Content-Type": "application/json; charset=utf-8" } });
+    }
+    const state = crypto.randomUUID();
+    const redirectUri = `${url.origin}/api/auth/google/callback`;
+    const authUrl = new URL(GOOGLE_AUTH);
+    authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+    authUrl.searchParams.set("redirect_uri", redirectUri);
+    authUrl.searchParams.set("response_type", "code");
+    authUrl.searchParams.set("scope", "openid email profile");
+    authUrl.searchParams.set("state", state);
+    authUrl.searchParams.set("prompt", "select_account");
+    const headers = new Headers({ Location: authUrl.toString(), "Cache-Control": "no-store" });
+    headers.append("Set-Cookie", `rl_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+    return new Response(null, { status: 302, headers });
+  }
+
+  if (pathname === "/api/auth/google/callback") {
+    const code = url.searchParams.get("code");
+    const state = url.searchParams.get("state");
+    const stateCookie = request.headers.get("Cookie")?.match(/rl_oauth_state=([^;]+)/)?.[1];
+    if (!code || !state || !stateCookie || state !== decodeURIComponent(stateCookie)) {
+      return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+    }
+    const tokenRes = await fetch(GOOGLE_TOKEN, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${url.origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+    if (!tokenRes.ok) return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+    const tokens = await tokenRes.json();
+    const infoRes = await fetch(GOOGLE_USERINFO, { headers: { Authorization: `Bearer ${tokens.access_token}` } });
+    if (!infoRes.ok) return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+    const info = await infoRes.json();
+    const sub = String(info.sub);
+    await env.DB.prepare(
+      `INSERT INTO users (google_sub, email, name) VALUES (?1, ?2, ?3)
+       ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, name = excluded.name`
+    ).bind(sub, String(info.email ?? ""), String(info.name ?? "")).run();
+    const user = await env.DB.prepare(`SELECT id FROM users WHERE google_sub = ?1`).bind(sub).first();
+    const { createSession, sessionCookie } = await import("../session.mjs");
+    const sid = await createSession(env, user.id);
+    const headers = new Headers({ Location: `${url.origin}/?signed_in=1`, "Cache-Control": "no-store" });
+    headers.append("Set-Cookie", sessionCookie(sid));
+    headers.append("Set-Cookie", `rl_oauth_state=; Path=/; HttpOnly; Max-Age=0`);
+    return new Response(null, { status: 302, headers });
+  }
+
+  if (pathname === "/api/auth/me") {
+    const { getUserFromSession } = await import("../session.mjs");
+    const user = await getUserFromSession(env, request);
+    if (!user) return new Response(JSON.stringify({ user: null }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+    return new Response(JSON.stringify({ user: { id: user.id, email: user.email, name: user.name, tier: user.tier } }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+
+  if (pathname === "/api/auth/logout") {
+    const { SESSION_COOKIE, getCookie } = await import("../session.mjs");
+    const sid = getCookie(request, SESSION_COOKIE);
+    if (sid && env.DB) await env.DB.prepare(`DELETE FROM sessions WHERE id = ?1`).bind(sid).run();
+    const headers = new Headers({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+    headers.append("Set-Cookie", `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+  }
+
+  return null;
+}

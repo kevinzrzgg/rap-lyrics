@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-writer.png": {
+    "src": "/images/derived/share/hero-writer.ae9a7391.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "ae9a7391aed5ddc157b118f192bf02d3e3caa47899773e2d566f513161cd61c8"
+  }
+}

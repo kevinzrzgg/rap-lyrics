@@ -1,33 +1,45 @@
 {
-  "title": "Privacy Policy | Rap Lyrics",
-  "description": "What Rap Lyrics collects, what a paid generation sends to the cloud model, how long things are kept, and how to ask for deletion.",
-  "h1": "Privacy policy",
-  "heroText": "This site runs its free generator on your device, which means your topics never leave your browser unless you pay for a cloud generation.",
+  "title": "Privacy Policy — Rap Lyrics",
+  "description": "Privacy Policy for Rap Lyrics: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for Rap Lyrics. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "Contact messages you send through the form, and the payment records our payment provider keeps for paid plans. Free generations are not collected: the topic and the verse stay on your device."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: usage (source: browser; purpose: free on-device generation; no content leaves the device; retention: previous draft kept in page memory or local storage only; processor: first party; legal basis: not_applicable); account (source: form, auth; purpose: sign-in for paid plan and monthly allowance; retention: until account deletion; billing records kept as law requires; processor: first party; legal basis: contract); email (source: form; purpose: receipts and account notices; retention: until account deletion; processor: first party; legal basis: contract); usage (source: server; purpose: topic and options forwarded to the cloud model for paid generation; retention: not logged in full; discard after the response; processor: Gemini via site backend (owner LLM_API_KEY) or an owner-set OpenAI-compatible provider; legal basis: contract); payment-reference (source: processor; purpose: subscription status and credit metering; retention: while the subscription is active plus legal retention for tax records; processor: Stripe; legal basis: contract); log (source: server; purpose: error diagnosis and abuse prevention; retention: 30 days rolling; processor: first party; legal basis: legitimate_interest); usage (source: browser; purpose: identifier-free aggregate page and interaction counts; retention: aggregated only, no per-visitor record; processor: first party; legal basis: legitimate_interest). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: first party handles usage, account, email, log, usage; Gemini via site backend (owner LLM_API_KEY) or an owner-set OpenAI-compatible provider handles usage; Stripe handles payment-reference. No other party receives it."
+    },
+    {
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: usage: previous draft kept in page memory or local storage only; account: until account deletion; billing records kept as law requires; email: until account deletion; usage: not logged in full; discard after the response; payment-reference: while the subscription is active plus legal retention for tax records; log: 30 days rolling; usage: aggregated only, no per-visitor record. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent tool and is not affiliated with, sponsored by, or endorsed by any other product or trademark holder. All trademarks belong to their respective owners."
     },
     {
       "id": "paid-generations",
-      "title": "Paid generations",
-      "body": "A paid generation forwards your topic and chosen options to a stronger cloud model to write the song. Those inputs are not logged in full, and no free visitor's input is ever sent anywhere."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your rights",
-      "body": "You must be 13 or older to use this site. You can ask what we hold about you, ask for it corrected or deleted, or withdraw consent, by writing through the contact page. This site sets no tracking or advertising cookies."
+      "title": "Paid Generations",
+      "body": "A paid generation forwards your topic and chosen options to a stronger cloud model to write the song. Those inputs are not logged in full and are discarded once the response is sent. Free generations run on your device, so a free visitor's topic never leaves the browser. The site records only an anonymous summary of each cloud job (such as whether it succeeded), never a topic's content."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Rap Lyrics"
-    }
+    "dateModified": "2026-12-06"
   }
 }
