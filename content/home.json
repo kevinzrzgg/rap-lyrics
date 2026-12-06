@@ -1,0 +1,161 @@
+{
+  "title": "Rap Lyrics Generator | Free AI Maker",
+  "description": "Turn a topic into a free 16-bar rap verse with a hook. The generator runs on your device: no sign-up, no stated daily cap, clean version on by default.",
+  "h1": "Free rap lyrics generator",
+  "heroText": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy or download. The generator runs in your browser on your own device, so it is free with no sign-up and no stated daily cap, and the clean version is on by default.",
+  "ctas": [
+    {
+      "label": "Write my verse",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "",
+      "steps": [
+        {
+          "title": "Give it one line",
+          "body": "A topic is enough: comeback season, a busted skateboard, Friday night. You do not need a full idea before you start."
+        },
+        {
+          "title": "Pick style and mood",
+          "body": "Choose a style such as boom bap, trap, drill or old school, and the mood you want the verse to carry."
+        },
+        {
+          "title": "Set length and clean mode",
+          "body": "Choose how long the verse runs and keep the clean version on or off. Clean avoids explicit language."
+        },
+        {
+          "title": "Edit, copy, download",
+          "body": "You get a title, a hook and editable bars, each line with its syllable count and rhyme markers. Copy the verse or download it, watermark-free."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "What a verse comes back with",
+      "body": "",
+      "items": [
+        {
+          "title": "A hook that carries the topic",
+          "body": "The hook repeats your idea in a few words you could actually chant, not a summary sentence."
+        },
+        {
+          "title": "Bars with punchlines",
+          "body": "Lines land on rhymes and wordplay, with multisyllabic rhymes marked so you can see the pattern and swap in your own."
+        },
+        {
+          "title": "Syllables you can flow to",
+          "body": "Every line shows its syllable count, so you can tell which bars fit a fast flow and which need a slower read."
+        },
+        {
+          "title": "Freestyle warm-ups",
+          "body": "Use a random topic as a daily drill: write to the bars, then try the same topic without looking."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What the free verse does not do",
+      "body": "The free verse runs on your device, so it costs nothing to use, with two honest limits. It writes one verse with a hook, not a full song with a bridge, and its rhyme discipline is good but not flawless, so read the bars before you perform them.",
+      "items": [
+        {
+          "title": "Full songs come with Pro",
+          "body": "The paid plan writes on a stronger cloud model: verses, hook and bridge in about five seconds. Details are on [the pricing page](/pricing/)."
+        },
+        {
+          "title": "Review the clean mode",
+          "body": "Clean mode avoids explicit language by design, but it is not a filter we certify. Read your verse before you use it in a classroom or around kids."
+        }
+      ]
+    },
+    {
+      "id": "start-writing",
+      "title": "Start writing",
+      "body": "Your first verse is one line of topic away."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free?",
+      "answer": "Yes. The verse generator runs in your browser on your own device, so there is no server cost to pass on: no account, no stated daily cap, no watermark on downloads. The paid plan only adds cloud-written full songs, and its details live on [the pricing page](/pricing/)."
+    },
+    {
+      "question": "What does the clean version actually do?",
+      "answer": "When clean mode is on, the generator writes bars that avoid explicit language, which suits classrooms and younger writers. It is a writing choice, not a certified filter, so give the finished verse a quick read before you perform or share it."
+    },
+    {
+      "question": "Can I use the lyrics I get?",
+      "answer": "The verse is yours to edit, copy and use. Because it is machine-written, it is not guaranteed to be unique, and a line could echo something that already exists. [The terms page](/terms/) spells out what that means for you."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The generator runs in the browser on your phone, tablet or laptop. The first verse can take a little longer while your device loads the writing model; after that, verses come steadily. If anything misbehaves, [write to us](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Rap Lyrics",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "9.99",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Rap Lyrics"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is it really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The verse generator runs in your browser on your own device, so there is no server cost to pass on: no account, no stated daily cap, no watermark on downloads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the clean version actually do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When clean mode is on, the generator writes bars that avoid explicit language, which suits classrooms and younger writers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the lyrics I get?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The verse is yours to edit, copy and use. Because it is machine-written, it is not guaranteed to be unique."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The generator runs in the browser on your phone, tablet or laptop."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

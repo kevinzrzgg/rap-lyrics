@@ -1,0 +1,44 @@
+{
+  "title": "Your Account | Rap Lyrics",
+  "description": "Sign in to see your plan, the generations you have left this month, and your cancellation link.",
+  "h1": "Your account",
+  "heroText": "Once you are signed in, this page shows your plan, how many generations you have left this month, and the link to cancel.",
+  "ctas": [
+    {
+      "label": "Back to the generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-see",
+      "title": "Your plan and this month's allowance",
+      "body": "Everything a paying writer needs, in one place.",
+      "items": [
+        {
+          "title": "Your plan",
+          "body": "Free writers have nothing to manage here; Pro shows your current billing period."
+        },
+        {
+          "title": "This month's generations",
+          "body": "The count you have used and the allowance that resets at the start of your next billing month."
+        }
+      ]
+    },
+    {
+      "id": "cancel-or-switch",
+      "title": "Cancel or switch",
+      "body": "The cancellation link lives here, so leaving Pro never means hunting through menus. You also see when your current period ends, so a cancelled plan never surprises you with a charge."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Account",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rap Lyrics"
+    }
+  }
+}

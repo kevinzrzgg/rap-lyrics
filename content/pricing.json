@@ -1,0 +1,213 @@
+{
+  "title": "Pricing | Rap Lyrics Generator",
+  "description": "Write verses free on your own device, or go Pro at $9.99 a month for 400 full cloud-written songs. Compare plans, billing and cancellation.",
+  "h1": "Simple prices for writers",
+  "heroText": "The free verse generator needs no plan at all. Pro is for writers who want full cloud-written songs, faster and with steadier rhymes.",
+  "ctas": [
+    {
+      "label": "Start writing free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Your account",
+      "href": "/account/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick the plan that matches how much you write.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "For anyone with a topic and a phone. Write 16-bar verses with hooks on your own device: no sign-up, no stated daily cap, editable, copyable and watermark-free downloads."
+        },
+        {
+          "title": "Pro",
+          "body": "For the writer producing all week. A stronger cloud model writes full songs, with verses, hook and bridge, in about five seconds, with tighter rhyme schemes. $9.99 a month, 400 generations a month."
+        },
+        {
+          "title": "Pro annual",
+          "body": "Same 400 cloud generations a month for the writer who is staying. Billed $89.99 once a year, which works out to $7.50 a month, saving about 25% against paying monthly."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The differences between Free and Pro, row by row.",
+      "table": {
+        "caption": "Free versus Pro",
+        "columns": [
+          "Free",
+          "Pro monthly",
+          "Pro annual"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Output",
+              "One 16-bar verse with a hook",
+              "Full songs: verses, hook and bridge"
+            ],
+            "status": "working",
+            "recordKey": "output",
+            "observedAt": "2026-12-06T09:30:02.248Z"
+          },
+          {
+            "cells": [
+              "Where it runs",
+              "Your device",
+              "Cloud"
+            ],
+            "status": "working",
+            "recordKey": "where-it-runs",
+            "observedAt": "2026-12-06T09:30:02.248Z"
+          },
+          {
+            "cells": [
+              "Cloud generations",
+              "None",
+              "400 a month"
+            ],
+            "status": "working",
+            "recordKey": "cloud-generations",
+            "observedAt": "2026-12-06T09:30:02.248Z"
+          },
+          {
+            "cells": [
+              "Typical wait",
+              "A moment while your device writes",
+              "About five seconds"
+            ],
+            "status": "working",
+            "recordKey": "typical-wait",
+            "observedAt": "2026-12-06T09:30:02.248Z"
+          },
+          {
+            "cells": [
+              "Billing",
+              "Nothing to pay",
+              "$9.99 a month"
+            ],
+            "status": "working",
+            "recordKey": "billing",
+            "observedAt": "2026-12-06T09:30:02.248Z"
+          },
+          {
+            "cells": [
+              "Sign-up",
+              "Not needed",
+              "Comes with checkout"
+            ],
+            "status": "working",
+            "recordKey": "sign-up",
+            "observedAt": "2026-12-06T09:30:02.248Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The short answers on paying, cancelling and what a generation counts as."
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Secure checkout. Cancel anytime."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What counts as one generation?",
+      "answer": "One full song written on the stronger model in a single pass. Free verses written on your device never count against anything, because they use no server at all."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Rap Lyrics",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "Product",
+        "name": "Rap Lyrics Pro",
+        "description": "Full cloud-written rap songs: verses, hook and bridge, 400 generations a month.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Rap Lyrics"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "9.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What counts as one generation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A full cloud-written song: verses, hook and bridge in one pass, on the stronger model."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anytime, from your account page. Cancelling stops the next charge, and your plan stays active until the end of the period you already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a charge looks wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Message us through the contact page with the date and the amount, and we will look into it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I use up my 400 generations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You get an honest message that the month's allowance is used, never a fake result. The allowance resets at the start of your next billing month."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

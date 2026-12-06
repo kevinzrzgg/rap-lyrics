@@ -1,0 +1,16 @@
+{
+  "name": "Rap Lyrics",
+  "short_name": "Rap Lyrics",
+  "description": "Write rap lyrics free in your browser: a verse with hook and title from your topic, edit, copy and download. No sign-up. Pro writes full songs in seconds.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6c445",
+  "theme_color": "#f6c445",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

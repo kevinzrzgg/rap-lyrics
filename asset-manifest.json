@@ -1,0 +1,19 @@
+{
+  "available": [
+    "/images/account-headphones.jpg",
+    "/images/contact-desk.jpg",
+    "/images/cypher-session.jpg",
+    "/images/hero-writer.png",
+    "/images/phone-notes.jpg",
+    "/images/studio-practice.jpg",
+    "/images/vision-manifest.json",
+    "/images/writers-desk.jpg",
+    "/images/entities/output.svg",
+    "/images/entities/where-it-runs.svg",
+    "/images/entities/cloud-generations.svg",
+    "/images/entities/typical-wait.svg",
+    "/images/entities/billing.svg",
+    "/images/entities/sign-up.svg"
+  ],
+  "missing": []
+}

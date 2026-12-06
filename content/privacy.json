@@ -1,0 +1,33 @@
+{
+  "title": "Privacy Policy | Rap Lyrics",
+  "description": "What Rap Lyrics collects, what a paid generation sends to the cloud model, how long things are kept, and how to ask for deletion.",
+  "h1": "Privacy policy",
+  "heroText": "This site runs its free generator on your device, which means your topics never leave your browser unless you pay for a cloud generation.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Contact messages you send through the form, and the payment records our payment provider keeps for paid plans. Free generations are not collected: the topic and the verse stay on your device."
+    },
+    {
+      "id": "paid-generations",
+      "title": "Paid generations",
+      "body": "A paid generation forwards your topic and chosen options to a stronger cloud model to write the song. Those inputs are not logged in full, and no free visitor's input is ever sent anywhere."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You must be 13 or older to use this site. You can ask what we hold about you, ask for it corrected or deleted, or withdraw consent, by writing through the contact page. This site sets no tracking or advertising cookies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rap Lyrics"
+    }
+  }
+}

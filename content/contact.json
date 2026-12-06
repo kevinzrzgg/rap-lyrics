@@ -1,0 +1,46 @@
+{
+  "title": "Contact | Rap Lyrics",
+  "description": "Write to Rap Lyrics about a result that looks wrong, a missing feature, or a billing question. Tell us what you typed and what you expected.",
+  "h1": "Contact Rap Lyrics",
+  "heroText": "The message form below goes straight to the person who runs this site. No account needed.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What you can write about",
+      "body": "Anything about the generator, your account or a charge is fair game.",
+      "items": [
+        {
+          "title": "A verse that looks wrong",
+          "body": "Include the topic you typed and what you expected instead, so the problem can be reproduced."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to do when you went looking for it."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the date and the amount of the charge in question."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed and any detail that identifies it."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Rap Lyrics writes original verses; it does not provide existing songs, so requests for somebody else's lyrics are out of scope, and so is making beats, recording or setting lyrics to music."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Rap Lyrics",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rap Lyrics"
+    }
+  }
+}
