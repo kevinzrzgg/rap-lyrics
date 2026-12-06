@@ -1,10 +1,27 @@
 // Pricing: a conventional, scannable pricing page — plans side by side, the
-// comparison table, billing questions, trust. Free first: nothing to buy
-// today, so Pro shows as "Coming soon" and the only live action is the free
-// generator.
+// comparison table, billing questions, trust. The entry offer (Pro monthly,
+// the contract's cheapest paid tier) leads; each paid plan's call to action
+// goes straight to its own checkout, never to a "coming soon" line.
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/render-copy";
 import type { NativeRouteProps } from "@/components/native/registry";
+
+// One CTA per plan card; both paid tiers go straight to their own checkout.
+const PLAN_CTAS = [
+  { label: "Start writing free", href: "/", price: "Free", checkout: "" },
+  {
+    label: "Get Pro monthly",
+    href: "/api/pay/checkout?plan=pro-monthly",
+    price: "$9.99/mo",
+    checkout: "pro-monthly",
+  },
+  {
+    label: "Get Pro annual",
+    href: "/api/pay/checkout?plan=pro-annual",
+    price: "$89.99/yr — about $7.50/mo",
+    checkout: "pro-annual",
+  },
+];
 
 type PlanItem = { title: string; body: string };
 type Section = {
@@ -40,12 +57,17 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <h1>{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText)}</p>
             <div className="pricing-ctas">
-              <a className="btn btn-primary" href="/">
+              <a
+                className="btn btn-primary"
+                href="/api/pay/checkout?plan=pro-monthly"
+                data-shipsite-checkout
+                data-product="pro-monthly"
+              >
+                Get Pro — $9.99/mo
+              </a>
+              <a className="btn btn-secondary" href="/">
                 Start writing free
               </a>
-              <p className="coming-soon">
-                Pro checkout is coming soon — nothing to buy today.
-              </p>
             </div>
           </header>
 
@@ -54,12 +76,32 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               <h2 id={`${plans.id}-h`}>{plans.title}</h2>
               {plans.body ? <p className="section-lede">{plans.body}</p> : null}
               <div className="plan-cards">
-                {(plans.items ?? []).map((item, i) => (
-                  <article key={item.title} className={i === 1 ? "plan-card plan-featured" : "plan-card"}>
-                    <h3>{item.title}</h3>
-                    <p>{renderCopy(item.body)}</p>
-                  </article>
-                ))}
+                {(plans.items ?? []).map((item, i) => {
+                  const cta = PLAN_CTAS[i];
+                  return (
+                    <article key={item.title} className={i === 1 ? "plan-card plan-featured" : "plan-card"}>
+                      <h3>{item.title}</h3>
+                      {cta ? <p className="plan-price">{cta.price}</p> : null}
+                      <p>{renderCopy(item.body)}</p>
+                      {cta ? (
+                        cta.checkout ? (
+                          <a
+                            className="btn btn-secondary plan-cta"
+                            href={cta.href}
+                            data-shipsite-checkout
+                            data-product={cta.checkout}
+                          >
+                            {cta.label}
+                          </a>
+                        ) : (
+                          <a className="btn btn-secondary plan-cta" href={cta.href}>
+                            {cta.label}
+                          </a>
+                        )
+                      ) : null}
+                    </article>
+                  );
+                })}
               </div>
             </section>
           ) : null}

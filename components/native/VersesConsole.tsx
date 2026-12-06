@@ -59,8 +59,9 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
 
   useEffect(() => () => clearTimers(), []);
 
-  const run = () => {
-    if (!topic.trim()) {
+  const run = (topicText?: string) => {
+    const t = topicText ?? topic;
+    if (!t.trim()) {
       setError(s.emptyTopic);
       return;
     }
@@ -72,7 +73,7 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
     setProgress(0);
     setStage(s.stageLoading);
     const settings: VerseSettings = {
-      topic,
+      topic: t,
       style: labelOf(STYLES, style),
       mood: labelOf(MOODS, mood),
       length: labelOf(LENGTHS, length),
@@ -146,7 +147,22 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
   };
 
   const download = () => {
-    const blob = new Blob([currentText], { type: "text/plain" });
+    const exportText = result
+      ? edited.trim()
+        ? [result.title, "", edited.trim(), "", "Edited with Rap Lyrics"].join("\n")
+        : [
+            result.title,
+            "",
+            "Hook",
+            ...result.hook.map((bar) => `${bar.text}  (${bar.syllables} syllables)`),
+            "",
+            "Verse",
+            ...result.verse.map((bar, i) => `${i + 1}. ${bar.text}  (${bar.syllables} syllables)`),
+            "",
+            "Generated with Rap Lyrics",
+          ].join("\n")
+      : currentText;
+    const blob = new Blob([exportText], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -189,10 +205,17 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
         aria-describedby={error ? "topic-error" : undefined}
       />
       <div className="idea-chips" role="group" aria-label={s.ideaChipsLabel}>
+        <button
+          type="button"
+          className="chip"
+          data-shipsite-example=""
+          onClick={() => { setTopic(s.exampleTopic); run(s.exampleTopic); }}
+        >{s.exampleChipLabel}</button>
         {s.ideaChips.map((chip) => (
           <button key={chip} type="button" className="chip" onClick={() => setTopic(chip)}>{chip}</button>
         ))}
       </div>
+      <p className="chip-credit" data-shipsite-example-credit>{s.exampleCredit}</p>
       <div className="opt-row">
         <label>
           <span>{s.styleLabel}</span>
@@ -226,7 +249,7 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
         data-jtbd-action
         data-notready={!ready || undefined}
         aria-describedby={error ? "topic-error" : undefined}
-        onClick={run}
+        onClick={() => run()}
       >
         {ready ? s.write : s.writeNotReady}
       </button>
@@ -270,7 +293,7 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
             </>
           ) : null}
           <div className="result-actions">
-            <button type="button" className="btn btn-secondary" onClick={copy}>{copied ? s.copied : s.copy}</button>
+            <button type="button" className="btn btn-secondary" data-operation="copy" onClick={copy}>{copied ? s.copied : s.copy}</button>
             <button type="button" className="btn btn-secondary" data-operation="download-txt" onClick={download}>{s.download}</button>
             <button type="button" className="btn btn-secondary" data-operation="edit" onClick={() => setEditing(!editing)}>{s.editLabel}</button>
             <button type="button" className="btn btn-secondary" data-operation="another-version" onClick={again}>{s.another}</button>
@@ -292,6 +315,8 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
           onChange={(e) => { setDoctorInput(e.target.value); setDoctorState("idle"); }}
         />
         <button type="button" className="btn btn-secondary" data-operation="check-bars" data-jtbd-action onClick={runDoctor}>{s.doctorButton}</button>
+        <button type="button" className="chip" data-shipsite-example="" onClick={() => { setDoctorInput(s.doctorExampleText); setDoctorState("idle"); }}>{s.doctorExampleLabel}</button>
+        <p className="chip-credit" data-shipsite-example-credit>{s.doctorExampleCredit}</p>
         {doctorState === "error" ? <p className="hint" role="alert">{s.doctorEmpty}</p> : null}
         {doctorOut && doctorOut.length ? (
           <div className="doctor-out" data-tool-output role="region" aria-label={s.doctorResultAria}>

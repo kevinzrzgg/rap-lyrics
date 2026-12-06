@@ -34,6 +34,11 @@
       "id": "paid-generations",
       "title": "Paid Generations",
       "body": "A paid generation forwards your topic and chosen options to a stronger cloud model to write the song. Those inputs are not logged in full and are discarded once the response is sent. Free generations run on your device, so a free visitor's topic never leaves the browser. The site records only an anonymous summary of each cloud job (such as whether it succeeded), never a topic's content."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "This generator asks for no file uploads at all: a verse is written from the topic you type, so no audio, document or media file is ever processed or stored. Nothing you write into the tool is uploaded unless you buy a cloud generation, and a paid generation's topic is discarded once the response is sent. Processing that runs on your device uploads nothing. The site records only an anonymous summary of each job (such as whether it succeeded), never your topic's content."
     }
   ],
   "schema": {

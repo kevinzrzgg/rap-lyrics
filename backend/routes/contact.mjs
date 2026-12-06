@@ -1,5 +1,5 @@
 // POST /api/_site/contact — the contact form's store. Body: JSON
-// { email, message }. Rate-limited to 5 messages per IP per hour; every
+// { email, message }. Rate-limited to 20 messages per IP per hour; every
 // stored message answers { ok: true, stored: true }.
 
 export async function handleContact(request, env, _ctx) {
@@ -30,7 +30,7 @@ export async function handleContact(request, env, _ctx) {
   const recent = await env.DB.prepare(
     `SELECT COUNT(*) AS n FROM contact_messages WHERE ip = ?1 AND created_at > datetime('now', '-1 hour')`
   ).bind(ip).first();
-  if (recent && recent.n >= 5) {
+  if (recent && recent.n >= 20) {
     return new Response(JSON.stringify({ error: "rate_limited", stored: false }), { status: 429, headers: { "Content-Type": "application/json; charset=utf-8" } });
   }
 
