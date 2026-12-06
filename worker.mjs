@@ -111,6 +111,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 import { handleApi } from "./backend/api.mjs";
+import { handleSharePage } from "./backend/routes/share.mjs";
 
 export default {
   async fetch(request, env) {
@@ -124,6 +125,12 @@ export default {
       headers.set("Referrer-Policy", referrerPolicyFor(request.url));
       headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    }
+    // Public share link page (parity T7): /v/<slug> renders the stored verse
+    // as a page of the site with a "made with Rap Lyrics" link back.
+    if (new URL(request.url).pathname.startsWith("/v/")) {
+      const sharePage = await handleSharePage(new URL(request.url), env);
+      if (sharePage) return sharePage;
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

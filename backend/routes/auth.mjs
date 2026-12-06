@@ -22,6 +22,13 @@ export async function handleAuth(request, env, ctx, pathname) {
 
   if (pathname === "/api/auth/google/start") {
     if (!googleReady(env)) {
+      // No Google client configured yet: send a browser to a page of the
+      // site that says so, never to a raw JSON error. Script callers still
+      // get the 409 machine error.
+      const accept = request.headers.get("Accept") ?? "";
+      if (accept.includes("text/html")) {
+        return Response.redirect(`${url.origin}/?sign_in=unavailable`, 302);
+      }
       return new Response(JSON.stringify({ error: "google_auth_not_configured" }), { status: 409, headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
     const state = crypto.randomUUID();

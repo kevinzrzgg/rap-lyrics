@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { writeVerse, barsToText, analyseBars, type Bar, type VerseResult, type VerseSettings } from "@/lib/lyrics";
 import { type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/events";
 
 // Option values are the tool spec's slugs; the labels are what visitors read.
 // lib/lyrics.ts keys its banks by the labels, so the state carries the value
@@ -63,6 +64,7 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
     const t = topicText ?? topic;
     if (!t.trim()) {
       setError(s.emptyTopic);
+      track({ name: "task_error", props: { tool: "rap-verse-generator", code: "empty_topic" } });
       return;
     }
     setError("");
@@ -99,6 +101,7 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
             setResult(written);
             setPhase("done");
             setProgress(100);
+            track({ name: "tool_job", props: { tool: "rap-verse-generator" } });
           }, stepMs)
         );
       }
@@ -173,6 +176,33 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
 
   const again = () => { run(); };
 
+  // Public share link (parity T7): the verse text is stored so the link keeps
+  // working; the visitor can ask for its deletion (privacy policy).
+  const [sharedUrl, setSharedUrl] = useState("");
+  const [sharing, setSharing] = useState(false);
+  const [shareError, setShareError] = useState(false);
+  const share = async () => {
+    if (!result || sharing) return;
+    setSharing(true);
+    setShareError(false);
+    try {
+      const res = await fetch("/api/share", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: result.title, body: currentText }),
+      });
+      if (!res.ok) throw new Error("share_failed");
+      const data: { url?: string } = await res.json();
+      if (!data.url) throw new Error("no_url");
+      setSharedUrl(data.url);
+      void navigator.clipboard.writeText(data.url).catch(() => {});
+    } catch {
+      setShareError(true);
+    } finally {
+      setSharing(false);
+    }
+  };
+
 
   // ---- bar doctor ----
   const [doctorInput, setDoctorInput] = useState("");
@@ -182,6 +212,7 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
     if (!doctorInput.trim()) {
       setDoctorState("error");
       setDoctorOut(null);
+      track({ name: "task_error", props: { tool: "bar-doctor", code: "empty_bars" } });
       return;
     }
     setDoctorState("result");
@@ -191,6 +222,7 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
   const ready = topic.trim().length > 0;
 
   return (
+    <>
     <div className="console" data-capability="rap-verse-generator" data-operation="write-verse" data-state={phase === "done" ? "result" : error ? "error" : phase}>
       <label className="topic-label" htmlFor="topic">{s.topicLabel}</label>
       <textarea
@@ -212,7 +244,7 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
           onClick={() => { setTopic(s.exampleTopic); run(s.exampleTopic); }}
         >{s.exampleChipLabel}</button>
         {s.ideaChips.map((chip) => (
-          <button key={chip} type="button" className="chip" onClick={() => setTopic(chip)}>{chip}</button>
+          <a key={chip} href="#topic" className="chip" onClick={(e) => { e.preventDefault(); setTopic(chip); }}>{chip}</a>
         ))}
       </div>
       <p className="chip-credit" data-shipsite-example-credit>{s.exampleCredit}</p>
@@ -277,9 +309,11 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
         <div className="sheet result-sheet" ref={sheetRef} data-state="success" data-tool-output>
           <h3 className="result-title">{result.title}</h3>
           <p className="result-label">{s.hookLabel}</p>
-          {lines(result.hook)}
-          <p className="result-label">{s.verseLabel}</p>
-          {lines(result.verse.slice(0, barsShown || result.verse.length))}
+          <div className="sheet-scroll">
+            {lines(result.hook)}
+            <p className="result-label">{s.verseLabel}</p>
+            {lines(result.verse.slice(0, barsShown || result.verse.length))}
+          </div>
           {editing ? (
             <>
               <label className="topic-label" htmlFor="verse-edit">{s.editLabel}</label>
@@ -297,9 +331,19 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
             <button type="button" className="btn btn-secondary" data-operation="download-txt" onClick={download}>{s.download}</button>
             <button type="button" className="btn btn-secondary" data-operation="edit" onClick={() => setEditing(!editing)}>{s.editLabel}</button>
             <button type="button" className="btn btn-secondary" data-operation="another-version" onClick={again}>{s.another}</button>
+            <button type="button" className="btn btn-secondary" data-operation="share" aria-busy={sharing || undefined} onClick={() => share()}>{sharing ? s.sharing : sharedUrl ? s.shareAgain : s.share}</button>
           </div>
+          {sharedUrl ? (
+            <p className="share-line">
+              {s.share}: <a href={sharedUrl}>{sharedUrl}</a>
+            </p>
+          ) : null}
+          {shareError ? (
+            <p className="hint" role="alert">{s.shareError}</p>
+          ) : null}
         </div>
       ) : null}
+    </div>
 
       <div className="doctor" data-capability="bar-doctor" data-operation="check-bars" data-state={doctorState}>
         <h3 className="doctor-title">{s.doctorTitle}</h3>
@@ -315,7 +359,7 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
           onChange={(e) => { setDoctorInput(e.target.value); setDoctorState("idle"); }}
         />
         <button type="button" className="btn btn-secondary" data-operation="check-bars" data-jtbd-action onClick={runDoctor}>{s.doctorButton}</button>
-        <button type="button" className="chip" data-shipsite-example="" onClick={() => { setDoctorInput(s.doctorExampleText); setDoctorState("idle"); }}>{s.doctorExampleLabel}</button>
+        <a href="#doctor-input" className="chip" data-shipsite-example="" onClick={(e) => { e.preventDefault(); setDoctorInput(s.doctorExampleText); setDoctorState("idle"); }}>{s.doctorExampleLabel}</a>
         <p className="chip-credit" data-shipsite-example-credit>{s.doctorExampleCredit}</p>
         {doctorState === "error" ? <p className="hint" role="alert">{s.doctorEmpty}</p> : null}
         {doctorOut && doctorOut.length ? (
@@ -331,6 +375,6 @@ export default function VersesConsole({ strings: s }: { strings: UiStrings }) {
           </div>
         ) : null}
       </div>
-    </div>
+    </>
   );
 }

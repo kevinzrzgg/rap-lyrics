@@ -7,6 +7,8 @@ import { handleContact } from "./routes/contact.mjs";
 import { handleAuth } from "./routes/auth.mjs";
 import { handlePay } from "./routes/pay.mjs";
 import { handleGenerate } from "./routes/generate.mjs";
+import { handleEvents } from "./routes/events.mjs";
+import { handleShare } from "./routes/share.mjs";
 
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
@@ -24,6 +26,8 @@ export async function handleApi(request, env, ctx) {
   const path = url.pathname.replace(/\/+$/, "") || "/api";
   try {
     if (path === "/api/_site/contact") return await handleContact(request, env, ctx);
+    if (path === "/api/_site/events") return await handleEvents(request, env, ctx);
+    if (path === "/api/share") return await handleShare(request, env, ctx);
     if (path.startsWith("/api/auth/")) return await handleAuth(request, env, ctx, path);
     if (path.startsWith("/api/pay/")) return await handlePay(request, env, ctx, path);
     if (path === "/api/generate/full-song") return await handleGenerate(request, env, ctx, path);

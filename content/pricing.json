@@ -1,6 +1,6 @@
 {
   "title": "Pricing | Rap Lyrics Generator",
-  "description": "Write verses free on your own device, or go Pro at $9.99 a month for 400 full cloud-written songs. Compare plans, billing and cancellation.",
+  "description": "Write verses free on your own device — no sign-up, no stated cap. See how the free generator compares with the planned Pro cloud writing, and what each plan will include.",
   "h1": "Simple prices for writers",
   "heroText": "The free verse generator needs no plan at all. Pro is for writers who want full cloud-written songs, faster and with steadier rhymes.",
   "ctas": [
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "For anyone with a topic and a phone. Write 16-bar verses with hooks on your own device: no sign-up, no stated daily cap, editable, copyable and watermark-free downloads."
+          "body": "For anyone with a topic and a phone. Write 8, 12 or 16-bar verses with hooks on your own device: no sign-up, no stated daily cap, editable, copyable and watermark-free downloads."
         },
         {
           "title": "Pro",
@@ -45,7 +45,8 @@
           {
             "cells": [
               "Output",
-              "One 16-bar verse with a hook",
+              "One 8–16 bar verse with a hook",
+              "Full songs: verses, hook and bridge",
               "Full songs: verses, hook and bridge"
             ],
             "status": "working",
@@ -56,6 +57,7 @@
             "cells": [
               "Where it runs",
               "Your device",
+              "Cloud",
               "Cloud"
             ],
             "status": "working",
@@ -66,6 +68,7 @@
             "cells": [
               "Cloud generations",
               "None",
+              "400 a month",
               "400 a month"
             ],
             "status": "working",
@@ -76,6 +79,7 @@
             "cells": [
               "Typical wait",
               "A moment while your device writes",
+              "About five seconds",
               "About five seconds"
             ],
             "status": "working",
@@ -86,7 +90,8 @@
             "cells": [
               "Billing",
               "Nothing to pay",
-              "$9.99 a month"
+              "$9.99 a month",
+              "$89.99 a year"
             ],
             "status": "working",
             "recordKey": "billing",
@@ -96,6 +101,7 @@
             "cells": [
               "Sign-up",
               "Not needed",
+              "Comes with checkout",
               "Comes with checkout"
             ],
             "status": "working",

@@ -7,8 +7,10 @@
 // page with nothing to buy today.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { Route, SiteConfig } from "@/lib/site-config";
+import { useEffect } from "react";
+import { normalizeRoutePath, type Route, type SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { track } from "@/lib/events";
 
 const t = uiStringsFor("en");
 
@@ -25,7 +27,13 @@ export function SiteHeader({
   currentPath?: Route;
 }) {
   const pathname = usePathname();
+  useEffect(() => {
+    // Cookie-free, aggregate only: one count per page view, no consent needed.
+    track({ name: "page_view", props: { entrance: true } });
+  }, [pathname]);
   const current = currentPath ?? pathname;
+  const pathOf = (v: Route | string | null | undefined) => (typeof v === "string" ? v : (v?.path ?? "/"));
+  const currentNorm = normalizeRoutePath(pathOf(current));
   const nav = config.nav ?? [];
   const headerLinks = [
     ...nav,
@@ -48,7 +56,7 @@ export function SiteHeader({
             <Link
               key={item.href}
               href={item.href}
-              aria-current={current === item.href ? "page" : undefined}
+              aria-current={normalizeRoutePath(item.href) === currentNorm ? "page" : undefined}
             >
               {item.label}
             </Link>
