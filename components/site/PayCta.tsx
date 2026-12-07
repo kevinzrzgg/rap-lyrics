@@ -1,49 +1,14 @@
-"use client";
-import { useEffect, useState } from "react";
-
-// Free-first launch: a buy control renders only once sign-in is actually
-// connected (/api/auth/config says sign_in_ready). Until then every plan CTA
-// is an honest "coming soon" note, never a checkout link that stops on a
-// sign-in that is not set up. The server renders the not-ready state, so the
-// static HTML carries no checkout link either.
-export default function PayCta({
-  label,
-  href,
-  product,
-  className,
-}: {
-  label: string;
-  href: string;
-  product?: string;
-  className?: string;
-}) {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    fetch("/api/auth/config")
-      .then((r) => r.json())
-      .then((d: { sign_in_ready?: boolean }) => {
-        if (d?.sign_in_ready) setReady(true);
-      })
-      .catch(() => {});
-  }, []);
-  if (!ready) {
-    return (
-      <span className={`pay-cta-soon ${className ?? ""}`}>
-        <span className="btn btn-primary btn-ghost-disabled" aria-disabled="true">
-          {label}
-        </span>
-        <span className="pay-cta-note">Pro is coming soon — sign-in first, nothing to buy today.</span>
-      </span>
-    );
-  }
+// Free-first launch: sign-in and payments are not connected yet, so there is
+// nothing to buy today. Every plan CTA is an honest "coming soon" button —
+// never a checkout link. A later change turns sign-in and payments on and
+// replaces this component with the real checkout control.
+export default function PayCta({ label, className }: { label: string; className?: string }) {
   return (
-    <a
-      className={className}
-      href={product ? `/api/pay/checkout?plan=${product}` : href}
-      data-shipsite-checkout={product ? "" : undefined}
-      data-product={product}
-    >
-      {label}
-    </a>
+    <span className={`pay-cta-soon ${className ?? ""}`}>
+      <span className="btn btn-primary btn-ghost-disabled" aria-disabled="true">
+        {label}
+      </span>
+      <span className="pay-cta-note">Pro is coming soon — sign-in first, nothing to buy today.</span>
+    </span>
   );
 }

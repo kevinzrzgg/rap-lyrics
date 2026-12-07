@@ -6,7 +6,8 @@
 // Contact join the Generator link from config.nav, as the design's
 // navigation model states ("Generator, Pricing, Contact").
 import { useState } from "react";
-import type { Route, SiteConfig } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
+import { normalizeRoutePath, type Route, type SiteConfig } from "@/lib/site-config";
 
 const CHROME_LINKS = [
   { label: "Pricing", href: "/pricing/" },
@@ -25,8 +26,18 @@ function brandMark() {
   );
 }
 
-export function SiteHeader({ config, route }: { config: SiteConfig; route?: Route }) {
+export function SiteHeader({
+  config,
+  route,
+  currentPath,
+}: {
+  config: SiteConfig;
+  route?: Route;
+  currentPath?: string;
+}) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const here = normalizeRoutePath(route?.path ?? currentPath ?? pathname ?? "/");
   const navLinks = [
     ...config.nav.map((item) => ({ label: item.label, href: item.href })),
     ...CHROME_LINKS,
@@ -35,7 +46,11 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: Rout
     <header className="site-header">
       <div className="ss-container">
         <a className="brand" href="/" aria-label={`${config.brandName} home`}>
-          {brandMark()}
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={20} height={20} />
+          ) : (
+            brandMark()
+          )}
           {config.brandName}
         </a>
         <button
@@ -53,7 +68,7 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: Rout
             <a
               key={link.href}
               href={link.href}
-              aria-current={route?.path === link.href ? "page" : undefined}
+              aria-current={here === normalizeRoutePath(link.href) ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
               {link.label}

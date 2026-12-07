@@ -4,14 +4,9 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
 import PayCta from "@/components/site/PayCta";
 
-function checkoutHref(cta: { href: string; action?: string; product?: string }) {
-  return cta.action === "checkout" && cta.product ? `/api/pay/checkout?plan=${cta.product}` : cta.href;
-}
-
-const tierCtas: Record<string, { label: string; href: string; checkout?: boolean; product?: string }> = {
-  Free: { label: "Open the generator", href: "/" },
-  Pro: { label: "Start Pro — $9.99/month", href: "/api/pay/checkout?plan=pro", checkout: true, product: "pro" },
-  "Pro yearly": { label: "Start Pro yearly", href: "/api/pay/checkout?plan=pro-annual", checkout: true, product: "pro-annual" },
+const tierCtas: Record<string, { label: string }> = {
+  Pro: { label: "Start Pro — $9.99/month" },
+  "Pro yearly": { label: "Start Pro yearly" },
 };
 
 function bigPrice(body: string) {
@@ -30,12 +25,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
         <Section id="plans" level={1} title={content.h1} lead={content.heroText}>
           {primaryCta ? (
             <div className="cta-row">
-              <PayCta
-                className="btn btn-primary"
-                label={primaryCta.label}
-                href={checkoutHref(primaryCta)}
-                product={primaryCta.action === "checkout" ? primaryCta.product : undefined}
-              />
+              <PayCta className="btn btn-primary" label={primaryCta.label} />
             </div>
           ) : null}
         </Section>
@@ -50,19 +40,15 @@ export default function PricingPage({ content, config, route }: { content: PageC
                   <h3>{item.title}</h3>
                   {bigPrice(item.body) ? <p className="plan-price">{bigPrice(item.body)}</p> : null}
                   <RichText text={item.body} />
-                  {tierCtas[item.title] ? (
-                    tierCtas[item.title].checkout ? (
-                      <PayCta
-                        className="btn btn-primary plan-cta"
-                        label={tierCtas[item.title].label}
-                        href={tierCtas[item.title].href}
-                        product={tierCtas[item.title].product}
-                      />
-                    ) : (
-                      <a className="btn btn-primary plan-cta" href={tierCtas[item.title].href}>
-                        {tierCtas[item.title].label}
-                      </a>
-                    )
+                  {item.title === "Free" ? (
+                    <a className="btn btn-primary plan-cta" href="/">
+                      Open the generator
+                    </a>
+                  ) : tierCtas[item.title] ? (
+                    <PayCta
+                      className="btn btn-primary plan-cta"
+                      label={tierCtas[item.title].label}
+                    />
                   ) : null}
                 </article>
               ))}
