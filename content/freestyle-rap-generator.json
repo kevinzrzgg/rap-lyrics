@@ -1,0 +1,94 @@
+{
+  "title": "Freestyle Rap Generator – Free, No Sign-Up",
+  "description": "Free freestyle rap generator that turns one topic into short, punchy, editable bars. Clean by default, runs in your browser, copy or download with no sign-up.",
+  "h1": "Freestyle Rap Generator",
+  "heroText": "Type one line about your topic and get short, punchy freestyle bars you can rap right away — free, no sign-up, clean by default, all written in your own browser.",
+  "ctas": [
+    {
+      "label": "Generate freestyle bars",
+      "href": "/freestyle-rap-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Five steps, all on your device. Nothing you type leaves your browser, and there is no account to make at any point.",
+      "items": [
+        {
+          "title": "Enter a topic",
+          "body": "One line is enough — \"first day at the gym\", \"my noisy neighbor\", anything you want to rap about."
+        },
+        {
+          "title": "Pick style and mood",
+          "body": "Choose the style and mood that fit the session, or leave the defaults for a straight boom-bap feel."
+        },
+        {
+          "title": "Generate",
+          "body": "The same clean-by-default engine as the [main generator](/) writes your bars entirely in the browser. A progress indicator shows the wait while it works."
+        },
+        {
+          "title": "Edit line by line",
+          "body": "Tap any bar and rewrite it in your own voice. Your previous version stays there if you want it back."
+        },
+        {
+          "title": "Copy or download",
+          "body": "Copy the bars to your clipboard or download them as a .txt file. No watermark, no account, no daily limit."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Real bars from the generator",
+      "body": "Topic: \"my noisy neighbor\", style: boom-bap, mood: playful, clean mode on. This is a real output, lightly trimmed:",
+      "items": [
+        {
+          "title": "Sample output",
+          "body": "Woke up to a bassline coming through the wall / Thin as paper but the beat's kinda callin' / I could knock and complain, but I nod instead / Free show every night from the dude up head / Grabbed my notebook, turned the thump to a tutor / Neighbor never knew he was my flow producer / Two A.M. kicks got me scribblin' lines / Worst roommate ever still droppin' good rhymes"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it won't do",
+      "body": "Honest limits, so you know before you start:",
+      "items": [
+        {
+          "title": "Short bars only",
+          "body": "This page writes freestyle-length bars for flow practice. It doesn't build full verses with a hook — that's the [main generator](/)'s job."
+        },
+        {
+          "title": "Device-model quality",
+          "body": "The writer runs on a small model on your device, so lines can need editing. The paid lane on the [pricing page](/pricing/) uses a stronger cloud model."
+        },
+        {
+          "title": "No beats or recording",
+          "body": "No instrumentals, no audio, no recording. Bring your own beat and rap over it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is this freestyle rap generator?",
+      "answer": "A free browser tool that turns one line about your topic into short freestyle rap bars for flow practice, written on your own device."
+    },
+    {
+      "question": "Is it really free with no sign-up?",
+      "answer": "Yes. Nothing to pay, no account to make, no daily limit. The pricing page only matters if you later want the faster cloud writer."
+    },
+    {
+      "question": "Can I keep it clean?",
+      "answer": "Clean mode is on by default, and it stays on unless you switch it off. For classroom-ready lyrics, the Clean Rap Lyrics Generator is the same engine with clean mode locked in."
+    },
+    {
+      "question": "What are the syllable counts?",
+      "answer": "Every bar is written to a syllable target so it lands on the beat. The count is shown per line as a hint while you edit, so your rewrites stay in time too."
+    },
+    {
+      "question": "How is this different from writing a full verse?",
+      "answer": "Freestyle bars are short and punchy, meant to be spat off the top over a beat. A full verse is a longer, structured 16-bar piece with a hook — that's what the main generator writes."
+    }
+  ]
+}
