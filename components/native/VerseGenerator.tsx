@@ -9,7 +9,7 @@ const ui = {
   styleLabel: "Style",
   moodLabel: "Mood",
   cleanLabel: "Clean mode",
-  cleanOn: "On (filters explicit words)",
+  cleanOn: "On (filtered)",
   cleanOff: "Off",
   notReady: "Add a topic",
   ready: "Write a verse",
@@ -23,6 +23,8 @@ const ui = {
   newVersion: "New version",
   editToggle: "Edit bars",
   doneEditing: "Done editing",
+  example: "Try an example",
+  exampleCredit: "Our example line — free to use and adapt",
 };
 
 const STYLES: { v: StyleId; label: string }[] = [
@@ -110,6 +112,15 @@ export default function VerseGenerator() {
     }
   }
 
+  function loadExample() {
+    setTopic("grinding at a night job to fund my music");
+    setStyle("trap");
+    setMood("hungry");
+    setHint("");
+    if (state === "prompt") setState("empty");
+    document.getElementById("topic")?.focus();
+  }
+
   const sheet = useMemo(() => {
     if (!verse) return null;
     const lines = barsText.split("\n").filter((l) => l.trim());
@@ -164,6 +175,12 @@ export default function VerseGenerator() {
             placeholder={ui.topicPlaceholder}
             onInput={(e) => onTopic((e.target as HTMLTextAreaElement).value)}
           />
+          <p className="vg-example-line">
+            <button type="button" className="link-quiet" data-shipsite-example data-shipsite-example-credit={ui.exampleCredit} onClick={loadExample}>
+              {ui.example}
+            </button>
+            <span className="vg-example-credit">{ui.exampleCredit}</span>
+          </p>
           <p className={state === "error" ? "hint hint-error" : "hint"} id="hint" role={hint ? "status" : undefined}>
             {hint}
           </p>
