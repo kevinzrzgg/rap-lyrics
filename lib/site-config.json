@@ -156,12 +156,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/clean-rap-lyrics/",
+      "contentKey": "clean-rap-lyrics",
+      "role": "tool_adjacent",
+      "title": "Clean Rap Lyrics Generator – Free, No Sign-Up",
+      "description": "Free clean rap lyrics generator that runs on your own device: bars suitable for classroom and family use, editable and copyable, no sign-up or daily limit.",
+      "index": true,
+      "navLabel": "Clean Rap Lyrics",
+      "lastModified": "2026-12-07",
+      "canonical": "/clean-rap-lyrics/"
     }
   ],
   "nav": [
     {
       "label": "Generator",
       "href": "/"
+    },
+    {
+      "label": "Clean Rap Lyrics",
+      "href": "/clean-rap-lyrics/"
     }
   ],
   "navGroups": [],
@@ -1070,6 +1085,10 @@
         {
           "label": "Rap Lyrics Generator",
           "href": "/"
+        },
+        {
+          "label": "Clean Rap Lyrics",
+          "href": "/clean-rap-lyrics/"
         },
         {
           "label": "Pricing",

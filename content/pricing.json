@@ -125,6 +125,10 @@
     {
       "question": "Do my free verses use the Pro allowance?",
       "answer": "No. Verses written on your own device never touch the allowance, and they stay free either way. See the [terms of service](/terms/)."
+    },
+    {
+      "question": "Can I write clean lyrics for a class or for younger listeners?",
+      "answer": "Yes. The [Clean Rap Lyrics Generator](/clean-rap-lyrics/) is the same verse engine with clean mode already on — free, on your own device, no sign-up."
     }
   ],
   "schema": {

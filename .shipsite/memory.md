@@ -22,5 +22,6 @@ _(none yet)_
 - 2026-12-06 · 首页 draft 首次渲染遗留：手机 390 页面曾 432px 溢出；修复规则已写入 visual_recipe.css（max-width:100%、overflow-wrap:anywhere、900px 以下结果区 order:1 置前），但首页不能重画（renders_left 0），工程侧按契约 CSS 落地。 — why: render t1.14 measured_broken 六条 blocking，本轮已全部转为文档规则，未重渲染验证。 (from run_1f9055f8-342-design)
 
 ## Lessons
+- 2026-12-07 · Analytics install lives in components/AnalyticsTags.tsx (layout-mounted, production-only via isPreviewDeployment(), reads lib/site-config.json analyticsTags); vendor bootstrap code goes in the effect, never as script tex — why: Next run adding or changing an analytics tag (Shipsite updates analyticsTags itself) must not relearn where the loader lives or reintroduce a hard-coded id or script-text bootstrap. (from run_f66542a4-de2)
 - 2026-12-07 · 本站契约已被 check_design 干净通过：tool_specs 的 acceptance 必须用 {kind:...} 断言数组且 given 值 1-2000 字符（空串判不可执行）；select 的 options 用 {value,label}；组件节需以英文 Components 标题逐项写 primary/secondary/not-ready 按钮、upload area、input、select、slider；ty — why: check_design 三轮修复得出；下次改契约直接按此格式，避免重跑。 (from run_28c02eca-936-design)
 - 2026-12-06 · 校验器对中文对比段落格式极敏感：「明显不如」行必须用短格式「明显不如：无（依据：brief 图 N；对比表 Tx）」才通过；设计文档校验还需结果入场动画（data-state 入场 + prefers-reduced-motion）、每个控件的 :hover/:focus-visible/:active，以及 arrival 态不得出现 Copy/Download 结果控件。 — why: turn 1 首次 check_design 与 render 各因这些点被打回；turn 2 补写后干净通过。 (from run_1f9055f8-342-design)
