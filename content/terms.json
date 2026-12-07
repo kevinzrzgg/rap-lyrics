@@ -1,0 +1,38 @@
+{
+  "title": "Terms of Service – Rap Lyrics",
+  "description": "The rules for using Rap Lyrics: who may use it, what the AI-generated output is and is not, billing, cancellation and refunds.",
+  "h1": "Terms of service",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "who-may-use",
+      "title": "Who may use the site",
+      "body": "You must be at least 13 years old to use Rap Lyrics, and accounts on the paid plan are not offered to children under 13."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "You are responsible for the topics you enter: do not enter anything illegal or infringing. Do not impersonate a living artist or use the site to attack anyone. The site may suspend accounts that break these rules or abuse the service."
+    },
+    {
+      "id": "output",
+      "title": "About the output",
+      "body": "Lyrics are AI-generated: one 16-bar verse with a hook on the free device path, or full songs by a cloud model on Pro. You can edit every bar, regenerate for a new version, and copy or download the result as a .txt file. Output is not guaranteed unique and may resemble other results; check before releasing commercially. Clean mode filters most, not all, explicit language, and no speed is guaranteed. You keep the words you generate and edit."
+    },
+    {
+      "id": "billing",
+      "title": "Billing and cancellation",
+      "body": "Pro subscriptions renew automatically each period at the price you signed up at. Cancel anytime and keep access to the end of the period you paid for. What is refundable is described in the billing questions on the [pricing page](/pricing/). Prices are in USD; any tax due is shown at checkout."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The site is provided as is, without warranties beyond what the law requires. To the extent the law allows, the site is not liable for indirect or consequential losses arising from your use of it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

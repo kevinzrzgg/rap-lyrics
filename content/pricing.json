@@ -1,0 +1,224 @@
+{
+  "title": "Rap Lyrics Generator Pricing – Free on Device, Pro Coming Soon",
+  "description": "Rap Lyrics Generator pricing: the verse on your device is free, no sign-up and no daily limit. The Pro full-song plan is coming soon.",
+  "h1": "Rap Lyrics generator pricing",
+  "heroText": "Rap Lyrics pricing is simple: the verse on your device is free, no sign-up and no daily limit, and Pro is for writers who want the whole song, written faster and with tighter rhymes.",
+  "ctas": [
+    {
+      "label": "Start Pro",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Start Pro yearly",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Each card says exactly what you get. The big figure is what you pay first.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Write one 16-bar verse with a hook from your topic, style and mood. Six styles (boom-bap, trap, drill, conscious, melodic, battle) and six moods. Clean mode on by default. Edit the bars line by line, regenerate for a new version, then copy or download the verse as a .txt file — no watermark, no sign-in. Runs on your own device; the time it takes is shown as it works. $0."
+        },
+        {
+          "title": "Pro – Recommended",
+          "body": "A full song in seconds: verses, hook and bridge written by a stronger cloud model. Tighter rhymes and a steadier flow than the on-device writer. Clean mode holds on every generation. Priority generation, first in line. 400 full-song generations a month. Edit and regenerate keep your previous version. $9.99 a month."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "Everything in Pro, billed once a year: $7.50 a month, save 25%, billed $89.99 yearly. Cancel anytime, keep access to the end of the period."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates them",
+      "body": "The differences, row by row.",
+      "table": {
+        "caption": "Free vs Pro",
+        "columns": [
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Output",
+              "One 16-bar verse with a hook"
+            ],
+            "status": "working",
+            "recordKey": "cmp-output",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Writer",
+              "On your own device"
+            ],
+            "status": "working",
+            "recordKey": "cmp-writer",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Monthly allowance",
+              "No daily limit on device-written verses"
+            ],
+            "status": "working",
+            "recordKey": "cmp-allowance",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Clean mode",
+              "On by default"
+            ],
+            "status": "working",
+            "recordKey": "cmp-clean",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Cancel",
+              "Nothing to cancel"
+            ],
+            "status": "working",
+            "recordKey": "cmp-cancel",
+            "observedAt": "2026-12-06"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does billing work, and how do I cancel?",
+      "answer": "Pro renews automatically at the price you signed up at. Cancel anytime and you keep access to the end of the period you paid for. Cancellation happens in your account, or by message through the contact form."
+    },
+    {
+      "question": "What is refundable?",
+      "answer": "If a charge went wrong — billed after cancelling, charged twice — write through the contact form with your receipt and it will be put right. Used generations are not refundable on request."
+    },
+    {
+      "question": "What counts as one generation?",
+      "answer": "One full-song output from the cloud model counts as one. The count resets at the start of each billing period."
+    },
+    {
+      "question": "Are taxes included?",
+      "answer": "Prices are in USD. If tax applies where you are, Stripe shows it at checkout before you pay anything."
+    },
+    {
+      "question": "Do my free verses use the Pro allowance?",
+      "answer": "No. Verses written on your own device never touch the allowance, and they stay free either way. See the [terms of service](/terms/)."
+    },
+    {
+      "question": "Can I write clean lyrics for a class or for younger listeners?",
+      "answer": "Yes. The [Clean Rap Lyrics Generator](/clean-rap-lyrics/) is the same verse engine with clean mode already on — free, on your own device, no sign-up."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Rap Lyrics Pro",
+        "description": "Full rap songs written on a stronger cloud model, first in line, 400 generations a month.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Rap Lyrics"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "description": "per month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "89.99",
+            "priceCurrency": "USD",
+            "description": "per year"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does billing work, and how do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro renews automatically. Cancel anytime and you keep access to the end of the period you paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is refundable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Billing errors are put right through the contact form with your receipt. Used generations are not refundable on request."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as one generation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One full-song output from the cloud model. The count resets at the start of each billing period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are taxes included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prices are in USD. Any tax is shown at Stripe checkout before you pay."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

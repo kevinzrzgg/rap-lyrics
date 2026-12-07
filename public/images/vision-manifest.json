@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T10:50:23.004Z",
+  "assets": {
+    "/images/account-headphones.jpg": {
+      "path": "/images/account-headphones.jpg",
+      "width": 736,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#72767a",
+        "#444546",
+        "#898988",
+        "#625a56",
+        "#272625"
+      ],
+      "contentDescription": "Orange and black Audio-Technica headphones on a black stand atop a wooden studio desk, with a keyboard, mixing console, and patch cables in the background.",
+      "subjectTags": [
+        "headphones",
+        "studio",
+        "audio",
+        "desk",
+        "music-equipment"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T10:50:23.004Z",
+      "sourceEtag": "be51be0e82c74fceeeeee09c1b1199eb"
+    },
+    "/images/contact-desk.jpg": {
+      "path": "/images/contact-desk.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c6cac7",
+        "#d7dedb",
+        "#b9bcb7",
+        "#d1d7ce",
+        "#090906"
+      ],
+      "contentDescription": "A person's hand writing calligraphy with a dip pen on white paper, surrounded by ink bottles, wooden wax seals, and sheets of handwritten script.",
+      "subjectTags": [
+        "calligraphy",
+        "writing",
+        "hand",
+        "ink",
+        "wax-seal",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T10:50:23.004Z",
+      "sourceEtag": "c37fc86b0cacb72dbd65a0a97259800b"
+    },
+    "/images/cypher-session.jpg": {
+      "path": "/images/cypher-session.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#293537",
+        "#363838",
+        "#3a4d57",
+        "#435662",
+        "#5a666c"
+      ],
+      "contentDescription": "A rapper performing into a microphone in a dark venue, wearing a Nike sleeveless hoodie, with a crowd behind barriers and phone lights in the background.",
+      "subjectTags": [
+        "rapper",
+        "microphone",
+        "performance",
+        "crowd",
+        "concert",
+        "street"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T10:50:23.004Z",
+      "sourceEtag": "6dc3674f1bee315b78fb41762bd4bd71"
+    },
+    "/images/hero-writer.png": {
+      "path": "/images/hero-writer.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#8b7768",
+        "#462814",
+        "#685646",
+        "#4d5864",
+        "#b5b9bc"
+      ],
+      "contentDescription": "A person seated, writing in a small open notebook with a gel pen; one page shows hand-drawn musical staves, the other handwritten French lyrics.",
+      "subjectTags": [
+        "writer",
+        "notebook",
+        "handwriting",
+        "lyrics",
+        "pen",
+        "songwriting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T10:50:23.004Z",
+      "sourceEtag": "a8c3863ab92a5848fa4ffab2fbfab2dc"
+    },
+    "/images/phone-notes.jpg": {
+      "path": "/images/phone-notes.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#424849",
+        "#485457",
+        "#3b3736",
+        "#574844",
+        "#697a84"
+      ],
+      "contentDescription": "Close-up of hands holding a smartphone in a teal case, typing in a notes app with a list visible on screen.",
+      "subjectTags": [
+        "hands",
+        "smartphone",
+        "notes",
+        "typing",
+        "mobile",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T10:50:23.004Z",
+      "sourceEtag": "1390ed647b781c414cedd4b4feaaf87c"
+    },
+    "/images/studio-practice.jpg": {
+      "path": "/images/studio-practice.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#1b1a16",
+        "#12110e",
+        "#2b2823",
+        "#24221d",
+        "#0b0a08"
+      ],
+      "contentDescription": "A man wearing studio headphones stands near a condenser microphone in a dark recording booth, holding a phone in one hand.",
+      "subjectTags": [
+        "rapper",
+        "studio",
+        "microphone",
+        "headphones",
+        "recording",
+        "music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T10:50:23.004Z",
+      "sourceEtag": "53b06d2c3ba0e108c717ce63b3a781e3"
+    },
+    "/images/writers-desk.jpg": {
+      "path": "/images/writers-desk.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#151519",
+        "#f6f8fa",
+        "#766a69",
+        "#83858b",
+        "#d6d6d5"
+      ],
+      "contentDescription": "A desk with a dark-screened laptop, a cup of coffee on a saucer, a spiral notebook with two pens, and a small potted cactus near a sheer-curtained window.",
+      "subjectTags": [
+        "desk",
+        "laptop",
+        "coffee",
+        "notebook",
+        "cactus",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T10:50:23.004Z",
+      "sourceEtag": "3914aa93a410844dc15859c6c364bf2d"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-06T10:50:23.004Z"
+  }
+}

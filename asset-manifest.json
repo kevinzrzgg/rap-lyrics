@@ -1,0 +1,19 @@
+{
+  "available": [
+    "/images/account-headphones.jpg",
+    "/images/contact-desk.jpg",
+    "/images/cypher-session.jpg",
+    "/images/hero-writer.png",
+    "/images/phone-notes.jpg",
+    "/images/studio-practice.jpg",
+    "/images/vision-manifest.json",
+    "/images/writers-desk.jpg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-output.svg",
+    "/images/entities/cmp-writer.svg",
+    "/images/entities/cmp-allowance.svg",
+    "/images/entities/cmp-clean.svg",
+    "/images/entities/cmp-cancel.svg"
+  ],
+  "missing": []
+}

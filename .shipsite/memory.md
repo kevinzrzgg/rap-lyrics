@@ -1,0 +1,27 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+- 2026-12-07 · 首页渲染测得四条 blocking 已转为契约规则（未重渲染验证，首页 renders_left=0）：字段描边 #6a8a92 保 3:1；主按钮 hover 加深到 #e6b73a、按压加深到 #c9962b+2px 下沉（滤镜提亮量不到可测 ΔE）；working 态需 role=status 百分比+role=progressbar；error 时刻画在首屏（字段下方彩色提示+恢复动作）。工程侧照契约落地并由 build che — why: render t1 render measured_broken 实测四条；首页不能重画，只能靠契约 CSS 传递。 (from run_28c02eca-936-design)
+- 2026-12-06 · rap-lyrics 遗留：rap-verse-generator 的 jtbd 与 PRD 承诺逐字一致（296 字符），校验器同时要求 jtbd≤240，两者矛盾；修复点在构建阶段的 lib/site-config.json——把 runtimeRequirements.toolPromises[0] 与 jtbd 一起改写成 ≤240 的同一句话，多余细节移入页面文案，工具的 inputs/acceptance 不动。 — why: check_design 2026-12-06 连续两轮：jtbd 缩短判 promise-uncovered，逐字引用判 overlong；findings 明确指示改 lib/site-config.json，非契约字段。 (from run_f36ce4ce-a66-design)
+- 2026-12-06 · 首页 draft 首次渲染遗留：手机 390 页面曾 432px 溢出；修复规则已写入 visual_recipe.css（max-width:100%、overflow-wrap:anywhere、900px 以下结果区 order:1 置前），但首页不能重画（renders_left 0），工程侧按契约 CSS 落地。 — why: render t1.14 measured_broken 六条 blocking，本轮已全部转为文档规则，未重渲染验证。 (from run_1f9055f8-342-design)
+
+## Lessons
+- 2026-12-07 · Analytics install lives in components/AnalyticsTags.tsx (layout-mounted, production-only via isPreviewDeployment(), reads lib/site-config.json analyticsTags); vendor bootstrap code goes in the effect, never as script tex — why: Next run adding or changing an analytics tag (Shipsite updates analyticsTags itself) must not relearn where the loader lives or reintroduce a hard-coded id or script-text bootstrap. (from run_f66542a4-de2)
+- 2026-12-07 · 本站契约已被 check_design 干净通过：tool_specs 的 acceptance 必须用 {kind:...} 断言数组且 given 值 1-2000 字符（空串判不可执行）；select 的 options 用 {value,label}；组件节需以英文 Components 标题逐项写 primary/secondary/not-ready 按钮、upload area、input、select、slider；ty — why: check_design 三轮修复得出；下次改契约直接按此格式，避免重跑。 (from run_28c02eca-936-design)
+- 2026-12-06 · 校验器对中文对比段落格式极敏感：「明显不如」行必须用短格式「明显不如：无（依据：brief 图 N；对比表 Tx）」才通过；设计文档校验还需结果入场动画（data-state 入场 + prefers-reduced-motion）、每个控件的 :hover/:focus-visible/:active，以及 arrival 态不得出现 Copy/Download 结果控件。 — why: turn 1 首次 check_design 与 render 各因这些点被打回；turn 2 补写后干净通过。 (from run_1f9055f8-342-design)

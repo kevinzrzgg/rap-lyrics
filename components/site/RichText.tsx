@@ -1,0 +1,53 @@
+// Small markdown-lite renderer for the approved copy bodies:
+// paragraphs on blank lines, [text](href) links, **bold**, `code`.
+import type { ReactNode } from "react";
+
+function inline(text: string, keyBase: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  const pattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|`[^`]+`)/g;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  let i = 0;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > last) nodes.push(text.slice(last, match.index));
+    const token = match[0];
+    if (token.startsWith("**")) {
+      nodes.push(<strong key={`${keyBase}-b${i++}`}>{token.slice(2, -2)}</strong>);
+    } else if (token.startsWith("`")) {
+      nodes.push(<code key={`${keyBase}-c${i++}`}>{token.slice(1, -1)}</code>);
+    } else {
+      const label = token.slice(1, token.indexOf("]"));
+      const href = token.slice(token.indexOf("(") + 1, -1);
+      nodes.push(
+        <a key={`${keyBase}-a${i++}`} href={href}>
+          {label}
+        </a>,
+      );
+    }
+    last = pattern.lastIndex;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
+}
+
+export function RichText({ text }: { text: string }) {
+  const paragraphs = text.split(/\n\n+/);
+  return (
+    <>
+      {paragraphs.map((para, pi) => {
+        const lines = para.split("\n");
+        const isList = lines.every((l) => /^\s*[-*]\s+/.test(l)) && lines.length > 0;
+        if (isList) {
+          return (
+            <ul key={pi}>
+              {lines.map((line, li) => (
+                <li key={li}>{inline(line.replace(/^\s*[-*]\s+/, ""), `${pi}-${li}`)}</li>
+              ))}
+            </ul>
+          );
+        }
+        return <p key={pi}>{inline(para, String(pi))}</p>;
+      })}
+    </>
+  );
+}

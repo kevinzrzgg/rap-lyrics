@@ -1,0 +1,92 @@
+{
+  "title": "Clean Rap Lyrics Generator – Free, No Sign-Up",
+  "description": "Free clean rap lyrics generator that runs on your own device: bars suitable for classroom and family use, editable and copyable, no sign-up or daily limit.",
+  "h1": "Clean Rap Lyrics Generator",
+  "heroText": "The clean rap lyrics generator writes bars with clean mode on by default: classroom-safe and family-safe verses from your own topic, editable and copyable, and nothing to sign up for.",
+  "ctas": [
+    {
+      "label": "Write clean bars",
+      "href": "/clean-rap-lyrics/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "clean-default",
+      "title": "Clean by default",
+      "body": "Clean mode is on when the page loads, so the verse that comes back is written for classroom and family use. Teachers can put a topic on the board and read the bars out loud; parents can hand the phone over. The tool runs the same engine as the main [Rap Lyrics Generator](/) with the clean filter set before a single bar is written."
+    },
+    {
+      "id": "on-your-device",
+      "title": "It runs in your browser",
+      "body": "The writing happens on your own device, not on a server somewhere. No account, no email, no daily limit and no captcha between you and your verse. When the bars arrive they are yours to edit line by line and to copy straight off the page."
+    },
+    {
+      "id": "what-you-get",
+      "title": "What a generation gives you",
+      "body": "One verse of 16 bars plus a hook, written in the style and mood you pick — boom bap, trap, or drill among the options. The writer works with multisyllabic rhymes, punchlines and wordplay, and shows a syllable count per line so the flow stays where you want it."
+    },
+    {
+      "id": "honest-limits",
+      "title": "Read this before class",
+      "body": "Honest limitation: clean mode filters most explicit language, not all of it. A model writing fast can let a coarse phrase through around the filter. Give the verse a quick read before you use it with a class or with kids — editing a line takes seconds, and that check is what makes it classroom-safe."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "From topic to verse in four moves.",
+      "items": [
+        {
+          "title": "Enter your topic",
+          "body": "Type what the verse is about — a school subject, a mood, a story from your week."
+        },
+        {
+          "title": "Pick style and mood",
+          "body": "Boom bap, trap or drill, and the tone to match."
+        },
+        {
+          "title": "Generate on your device",
+          "body": "Clean mode stays on. The verse is written in your browser, with progress shown as it works."
+        },
+        {
+          "title": "Edit, regenerate or copy",
+          "body": "Fix any line by hand, ask for a new version, or copy the verse and take it with you."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Clean bars it writes",
+      "body": "A taste of what comes out with clean mode on:",
+      "items": [
+        {
+          "title": "Boom bap, topic: the morning bus",
+          "body": "\"Caught the early bus with a notebook full of plans / Every line a stepping stone, the pen inside my hands / Sunrise on the window, city waking up slow / Sixteen bars to write before the driver says hello\""
+        },
+        {
+          "title": "Trap, topic: homework hustle",
+          "body": "\"Stacking up the knowledge like it's paper in a vault / Failed the first attempt, now the effort pays the cost / Teacher raised an eyebrow, now I'm raising up the bar / Studied till the streetlights flickered on like they're stars\""
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Write your clean verse",
+      "body": "The generator is right here on this page: drop in your topic, keep clean mode on, and generate your 16 bars with a hook."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I turn clean mode off?",
+      "answer": "Clean mode can be switched off in the tool itself, but on this page it starts on so the first verse is ready for classroom and family use. The main generator on the home page gives you the same choice."
+    },
+    {
+      "question": "Is there a paid version with cleaner or faster output?",
+      "answer": "The [pricing page](/pricing/) covers Pro: a stronger cloud model that writes a full song, with clean mode held on every generation. The verse on this page stays free either way."
+    },
+    {
+      "question": "What about freestyling in a clean setting?",
+      "answer": "If you practice improvising rather than writing verses down, the [freestyle generator](/) works from the same engine and the same clean-first approach."
+    }
+  ]
+}
