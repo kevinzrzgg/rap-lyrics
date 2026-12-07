@@ -2,7 +2,7 @@ import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Cards, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
-import VerseGenerator from "./VerseGenerator.tsx";
+import VerseGenerator from "./VerseGenerator";
 
 // /clean-rap-lyrics/ — the same on-device verse engine as the home page,
 // preset for clean output, with this page's own approved copy around it.
