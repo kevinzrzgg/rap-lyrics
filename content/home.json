@@ -89,6 +89,11 @@
       "id": "go-pro",
       "title": "Need the whole song?",
       "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model — the details are on the [Pro pricing](/pricing/) page."
+    },
+    {
+      "id": "clean-rap",
+      "title": "Clean bars for the classroom",
+      "body": "The [Clean Rap Lyrics Generator](/clean-rap-lyrics/) is the same verse engine with clean mode on by default — bars that suit classroom and family use, free and with no sign-up."
     }
   ],
   "faq": [
