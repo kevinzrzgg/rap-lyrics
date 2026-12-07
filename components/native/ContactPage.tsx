@@ -36,6 +36,9 @@ export default function ContactPage({ content, config, route }: { content: PageC
             </aside>
           </div>
         </Section>
+        <Section id="related" title="Before you write">
+          <RichText text="If your message is about the [freestyle rap generator](/freestyle-rap-generator/) or the home tool, tell us which page you were on — it helps us reproduce what you saw." />
+        </Section>
         {restSections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
             {section.items ? (

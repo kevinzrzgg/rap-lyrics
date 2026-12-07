@@ -156,12 +156,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/freestyle-rap-generator/",
+      "contentKey": "freestyle-rap-generator",
+      "role": "tool_adjacent",
+      "title": "Freestyle Rap Generator | Practice Bars & Flow Online",
+      "description": "Free on-device freestyle rap generator: turn a topic, style and mood into short punchy bars to practice your flow. No sign-up, no daily limit, clean by default.",
+      "index": true,
+      "navLabel": "Freestyle",
+      "lastModified": "2026-12-07",
+      "canonical": "/freestyle-rap-generator/"
     }
   ],
   "nav": [
     {
       "label": "Generator",
       "href": "/"
+    },
+    {
+      "label": "Freestyle",
+      "href": "/freestyle-rap-generator/"
     }
   ],
   "navGroups": [],

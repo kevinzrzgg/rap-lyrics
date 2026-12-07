@@ -1,0 +1,91 @@
+{
+  "title": "Freestyle Rap Generator | Practice Bars & Flow Online",
+  "description": "Free on-device freestyle rap generator: turn a topic, style and mood into short punchy bars to practice your flow. No sign-up, no daily limit, clean by default.",
+  "h1": "Freestyle Rap Generator",
+  "heroText": "Turn a topic, a style and a mood into short punchy bars you can riff over — free, right in your browser, nothing to install.",
+  "ctas": [
+    {
+      "label": "Generate freestyle bars",
+      "href": "/freestyle-rap-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "on-device",
+      "title": "Runs on your own device",
+      "body": "The generator runs on the page you are reading, using your own phone or computer. No sign-up, no account, no cap on how many times you generate — the free on-device verses work the same way as on the home tool. Clean mode is on by default, so the bars stay safe for practice anywhere, including a classroom."
+    },
+    {
+      "id": "built-for-practice",
+      "title": "Built for freestyle practice",
+      "body": "The bars come out short on purpose: each one is a compact riff you can loop over until the rhythm sits. Everything you get is editable line by line, so you can swap in your own punchlines, and every bar is copyable — take the set to your notes app and keep going offline."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, all on this page.",
+      "items": [
+        {
+          "title": "Enter a topic",
+          "body": "Anything you want bars about — your day, your block, a word a friend gave you."
+        },
+        {
+          "title": "Pick a style and a mood",
+          "body": "Boom bap, trap, drill and more, each with a mood to match how you want it to feel."
+        },
+        {
+          "title": "Generate",
+          "body": "Short bars appear in seconds, written on your device. Edit them, or generate again for a fresh set."
+        }
+      ]
+    },
+    {
+      "id": "example-bars",
+      "title": "Example bars",
+      "body": "The kind of output you get — short, punchy, with multisyllabic rhymes and room for a punchline, written in three of the styles.",
+      "items": [
+        {
+          "title": "Boom bap",
+          "body": "\"Late-night scribbles on a crumpled page / every line a heavyweight, turn the cage / studied the greats till the structure made / now the block quote me like a front-page fade.\""
+        },
+        {
+          "title": "Trap",
+          "body": "\"Wake up, grind, no half-time play / whole team moving like a parade / counted every loss like a handmade trade / turned the doubt to a stack, that's the upgrade.\""
+        },
+        {
+          "title": "Drill",
+          "body": "\"Cold shoulder season, let the frost settle / pen so sharp it could slice metal / every bar land like a 12-gauge kettle / wrote my name in the ice, call it credit.\""
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it doesn't do",
+      "body": "Fair to know before you start: the generator loads a small model onto your device first, so the first load takes a moment, and how fast it writes depends on your device. There are no beats and no recording here — the bars are words to practice over, not finished songs. For full verses with hooks and song structure, the [Rap Lyrics Generator](/) on the home page is the same engine doing the bigger job."
+    },
+    {
+      "id": "start",
+      "title": "Pick a topic and generate your first bars",
+      "body": "The generator is at the top of this page. Drop in a topic, choose a style and mood, and start practicing — if something feels off, [tell us](/contact/), and if you want faster, tighter output later, [pricing](/pricing/) covers it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a freestyle rap generator?",
+      "answer": "A tool that writes short rap bars from a topic, a style and a mood, so you have fresh material to practice freestyling over instead of rapping the same lines each time."
+    },
+    {
+      "question": "How do I practice flow with the bars?",
+      "answer": "Generate a set on a topic, rap the bars in time a few times, then edit or regenerate for new ones. Because each bar is short and editable, you can drill the same rhythm with different words until it lands naturally."
+    },
+    {
+      "question": "Does it stay clean?",
+      "answer": "Yes. Clean mode is on by default and filters the output, so the bars are safe to practice anywhere and fine for classroom use."
+    },
+    {
+      "question": "Can I copy and edit the results?",
+      "answer": "Both. Every bar is editable line by line on the page, and the whole set copies out so you can keep writing in your own notes."
+    }
+  ]
+}

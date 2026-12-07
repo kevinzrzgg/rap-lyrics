@@ -107,6 +107,9 @@ export default function PricingPage({ content, config, route }: { content: PageC
             </a>
           }
         />
+        <Section id="related" title="Keep practicing">
+          <RichText text="Writing verses is one half of it — the [freestyle rap generator](/freestyle-rap-generator/) turns any topic into short practice bars to riff over between writing sessions." />
+        </Section>
       </main>
       <SiteFooter config={config} />
     </>

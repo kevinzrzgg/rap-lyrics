@@ -125,6 +125,10 @@
     {
       "question": "Do my free verses use the Pro allowance?",
       "answer": "No. Verses written on your own device never touch the allowance, and they stay free either way. See the [terms of service](/terms/)."
+    },
+    {
+      "question": "Want shorter practice sets?",
+      "answer": "The plans cover full verses. For quick topic-to-bars practice between real writes, the [freestyle rap generator](/freestyle-rap-generator/) turns a topic into a short 8-bar set, free and on your own device."
     }
   ],
   "schema": {
