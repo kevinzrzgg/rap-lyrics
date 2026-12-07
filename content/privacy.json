@@ -1,0 +1,33 @@
+{
+  "title": "Privacy Policy – Rap Lyrics",
+  "description": "What Rap Lyrics collects: nothing on the free device path, an account email and payment reference on Pro, and how to reach us about your data.",
+  "h1": "Privacy policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What is collected",
+      "body": "The free verse never leaves your browser: your topic, style, mood and the written bars stay on your device, in page memory or local storage. Nothing is uploaded and nothing is saved by the site."
+    },
+    {
+      "id": "paid-accounts",
+      "title": "Paid accounts",
+      "body": "Pro requires an account, so the site stores your email and sign-in identifier. Your topic is forwarded through the site's backend to a cloud model and is not kept in full in logs. Payments run through Stripe's hosted checkout; the site never sees your card number and stores only your subscription status and a customer reference. Usage counts are kept to meter your allowance, and page counts are aggregated with no identifier. Server error logs are kept for 30 days."
+    },
+    {
+      "id": "retention-rights",
+      "title": "How long, and your choices",
+      "body": "Account data is kept until you ask for deletion; billing records are kept as tax law requires. To delete your account or ask about your data, write through the contact form. Personal information is never sold or shared for advertising."
+    },
+    {
+      "id": "children",
+      "title": "Children",
+      "body": "The site is for people 13 and older and does not knowingly collect anything from children under 13."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

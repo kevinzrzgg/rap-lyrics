@@ -1,0 +1,183 @@
+{
+  "title": "Free Rap Lyrics Generator – Clean, No Sign-Up | Rap Lyrics",
+  "description": "Type a topic, get a 16-bar verse with a hook, free on your own device. Clean mode on by default, no sign-up, no daily limit. Edit, copy and download free.",
+  "h1": "Rap Lyrics Generator",
+  "heroText": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download. This free rap lyrics generator runs entirely on your own device: no sign-up, no daily limit, no watermark. Clean mode is on by default and filters most explicit language.",
+  "ctas": [
+    {
+      "label": "Write a verse now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the Pro plan",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Everything happens in your browser. Four steps, start to finish.",
+      "steps": [
+        {
+          "title": "Give the topic",
+          "body": "One line is enough: a feeling, a day, a story. The writer turns it into bars that stay on your subject."
+        },
+        {
+          "title": "Choose style and mood",
+          "body": "Old school, boom bap, trap, drill or freestyle, then set the mood from laid-back to aggressive."
+        },
+        {
+          "title": "Keep clean mode on",
+          "body": "It filters most explicit language by default. Turn it off when you want freer wordplay."
+        },
+        {
+          "title": "Edit and take it",
+          "body": "Rewrite any bar, regenerate the whole verse, then copy it or download it as text. No watermark, no account."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "What it can write",
+      "body": "The writer knows the craft the way you talk about it. Name the sound and the tools of the trade, and it shapes the verse around them.",
+      "items": [
+        {
+          "title": "Boom bap and old school",
+          "body": "Swinging cadences and multisyllabic rhymes that fit the classic drum-break sound."
+        },
+        {
+          "title": "Trap and drill",
+          "body": "Hard-hitting patterns with tight syllable counts that ride a modern beat."
+        },
+        {
+          "title": "Freestyle practice",
+          "body": "Short punchy bars to riff over when you are training your flow."
+        },
+        {
+          "title": "Wordplay and punchlines",
+          "body": "Double meanings, setups and punchlines counted out so lines land on the beat."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What to know before you use it",
+      "body": "Honest limits, so you know what you are holding.",
+      "items": [
+        {
+          "title": "Clean is not a guarantee",
+          "body": "Clean mode filters most explicit language, not all of it. Read the verse before classroom or family use."
+        },
+        {
+          "title": "AI-generated words",
+          "body": "The output is written by an AI model and may resemble other results. Check it before releasing a track commercially."
+        },
+        {
+          "title": "Written on your device",
+          "body": "The first load takes a while, and each verse is written on the machine you are using, so speed depends on it."
+        },
+        {
+          "title": "No beats or recording",
+          "body": "This site writes words only. Making beats or recording vocals is a different job we do not take on here."
+        }
+      ]
+    },
+    {
+      "id": "go-pro",
+      "title": "Need the whole song?",
+      "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model — the details are on the [Pro pricing](/pricing/) page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does anything I type get uploaded?",
+      "answer": "No. Your topic, style and mood stay in your browser, and the verse is written on your own device. Nothing is sent to a server. The [privacy policy](/privacy/) lists the few things a paid account does store."
+    },
+    {
+      "question": "Can I use the lyrics commercially?",
+      "answer": "The words are yours to edit and use, but they are AI-generated and may resemble other results. Review them carefully before releasing a track, and see the [terms of service](/terms/) for the details."
+    },
+    {
+      "question": "How old do I have to be to use it?",
+      "answer": "At least 13. The site does not knowingly collect anything from children under 13, and accounts on the paid plan are not offered to them."
+    },
+    {
+      "question": "What does the Pro plan add?",
+      "answer": "It writes full songs — verses, hook and bridge — on a stronger cloud model, first in line, with a monthly allowance of generations. The free verse stays free on your device. Prices are on [pricing](/pricing/)."
+    },
+    {
+      "question": "A verse came out wrong. Can I tell someone?",
+      "answer": "Yes. Send the topic, the style you picked and what you expected through the [contact page](/contact/) and it will be looked at. There is no sign-up needed to report a problem."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Rap Lyrics",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does anything I type get uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your topic, style and mood stay in your browser, and the verse is written on your own device. Nothing is sent to a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the lyrics commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The words are yours to edit and use, but they are AI-generated and may resemble other results. Review them carefully before releasing a track."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How old do I have to be to use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At least 13. The site does not knowingly collect anything from children under 13."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the Pro plan add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It writes full songs on a stronger cloud model, first in line, with a monthly allowance of generations. The free verse stays free on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A verse came out wrong. Can I tell someone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send the topic, the style you picked and what you expected through the contact page."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/hero-writer.png",
+    "alt": "A writer drafting bars in a notebook",
+    "credit": "cottonbro studio via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/person-writing-in-notebook-8626375/"
+  }
+}
