@@ -235,9 +235,14 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* phone: keep the whole tool loop on the first screen */
 @media (max-width: 899px) {
-  .hero-head { padding-block: 12px 12px; gap: 8px; }
-  .hero-head h1 { font-size: 2.05rem; }
-  .hero-head .lead { font-size: .92rem; line-height: 1.38; }
+  /* the section chrome (.ss-section) adds --space-section around the hero;
+     on a phone that padding alone pushes the generator off the first screen,
+     so the home hero gives it back */
+  .home-hero { padding-block: 12px 16px; }
+  .home-hero > .ss-container { gap: 12px; }
+  .hero-head { padding-block: 0 4px; gap: 6px; }
+  .hero-head h1 { font-size: 1.7rem; margin-bottom: 0; }
+  .hero-head .lead { font-size: .88rem; line-height: 1.32; margin: 0; }
   .vg { padding: 12px; }
   .vg-fields { gap: 6px; }
   .vg-fields > label, .pick > label { font-size: .9rem; }
