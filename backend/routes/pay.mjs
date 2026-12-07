@@ -72,7 +72,16 @@ export async function handlePay(request, env, ctx, pathname) {
     if (!key) return humanPage("Payments are not connected yet", "Paid plans are not on sale right now — the free generator needs no account and no payment. Check back soon.");
     const { getUserFromSession } = await import("../session.mjs");
     const user = await getUserFromSession(env, request);
-    if (!user) return new Response(JSON.stringify({ error: "auth_required" }), { status: 401, headers: jsonHeaders });
+    if (!user) {
+      // A visitor following the buy link gets the sign-in flow, not raw JSON;
+      // after Google they come straight back to this checkout.
+      const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+      if (wantsHtml) {
+        const nextPath = `/api/pay/checkout?plan=${encodeURIComponent(url.searchParams.get("plan") ?? "monthly")}`;
+        return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent(nextPath)}`, 302);
+      }
+      return new Response(JSON.stringify({ error: "auth_required" }), { status: 401, headers: jsonHeaders });
+    }
     const tier = url.searchParams.get("plan") === "annual" || url.searchParams.get("plan") === "pro-annual" ? "annual" : "monthly";
     const priceId = tier === "annual" ? env.STRIPE_PRICE_PRO_ANNUAL : env.STRIPE_PRICE_PRO_MONTHLY;
     const params = {
@@ -87,7 +96,11 @@ export async function handlePay(request, env, ctx, pathname) {
       "subscription_data[metadata][shipsite_tier_id]": tier === "annual" ? "pro-annual" : "pro-monthly",
     };
     const { ok, body } = await stripeCall(key, "checkout/sessions", params);
-    if (!ok) return new Response(JSON.stringify({ error: "checkout_failed", detail: body?.error?.message ?? "" }), { status: 502, headers: jsonHeaders });
+    if (!ok) {
+      const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+      if (wantsHtml) return humanPage("Checkout could not start", "Something went wrong opening checkout. Please try again in a moment — the free generator keeps working without it.");
+      return new Response(JSON.stringify({ error: "checkout_failed", detail: body?.error?.message ?? "" }), { status: 502, headers: jsonHeaders });
+    }
     return new Response(JSON.stringify({ url: body.url }), { status: 200, headers: jsonHeaders });
   }
 
@@ -108,7 +121,11 @@ export async function handlePay(request, env, ctx, pathname) {
     if (!key) return humanPage("Payments are not connected yet", "Subscription management is not available right now. Check back soon.");
     const { getUserFromSession } = await import("../session.mjs");
     const user = await getUserFromSession(env, request);
-    if (!user || !user.stripe_customer_id) return new Response(JSON.stringify({ error: "no_subscription" }), { status: 404, headers: jsonHeaders });
+    if (!user || !user.stripe_customer_id) {
+      const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+      if (wantsHtml) return Response.redirect(`${url.origin}/pricing/?portal=none`, 302);
+      return new Response(JSON.stringify({ error: "no_subscription" }), { status: 404, headers: jsonHeaders });
+    }
     const { ok, body } = await stripeCall(key, "billing_portal/sessions", {
       customer: user.stripe_customer_id,
       return_url: `${url.origin}/pricing/`,

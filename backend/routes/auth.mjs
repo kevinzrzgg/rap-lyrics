@@ -31,6 +31,10 @@ export async function handleAuth(request, env, ctx, pathname) {
       }
       return new Response(JSON.stringify({ error: "google_auth_not_configured" }), { status: 409, headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
+    // Where to send the visitor after sign-in (e.g. straight back to
+    // checkout): only a same-origin path, stored in a short-lived cookie.
+    const next = url.searchParams.get("next") ?? "";
+    const nextSafe = next.startsWith("/") && !next.startsWith("//") ? next : "";
     const state = crypto.randomUUID();
     const redirectUri = `${url.origin}/api/auth/google/callback`;
     const authUrl = new URL(GOOGLE_AUTH);
@@ -42,6 +46,7 @@ export async function handleAuth(request, env, ctx, pathname) {
     authUrl.searchParams.set("prompt", "select_account");
     const headers = new Headers({ Location: authUrl.toString(), "Cache-Control": "no-store" });
     headers.append("Set-Cookie", `rl_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+    if (nextSafe) headers.append("Set-Cookie", `rl_next=${encodeURIComponent(nextSafe)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
     return new Response(null, { status: 302, headers });
   }
 
@@ -76,9 +81,16 @@ export async function handleAuth(request, env, ctx, pathname) {
     const user = await env.DB.prepare(`SELECT id FROM users WHERE google_sub = ?1`).bind(sub).first();
     const { createSession, sessionCookie } = await import("../session.mjs");
     const sid = await createSession(env, user.id);
-    const headers = new Headers({ Location: `${url.origin}/?signed_in=1`, "Cache-Control": "no-store" });
+    const nextCookie = request.headers.get("Cookie")?.match(/rl_next=([^;]+)/)?.[1];
+    let nextPath = "/?signed_in=1";
+    if (nextCookie) {
+      const decoded = decodeURIComponent(nextCookie);
+      if (decoded.startsWith("/") && !decoded.startsWith("//")) nextPath = decoded;
+    }
+    const headers = new Headers({ Location: `${url.origin}${nextPath}`, "Cache-Control": "no-store" });
     headers.append("Set-Cookie", sessionCookie(sid));
     headers.append("Set-Cookie", `rl_oauth_state=; Path=/; HttpOnly; Max-Age=0`);
+    headers.append("Set-Cookie", `rl_next=; Path=/; HttpOnly; Max-Age=0`);
     return new Response(null, { status: 302, headers });
   }
 
