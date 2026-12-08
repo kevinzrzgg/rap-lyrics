@@ -42,7 +42,7 @@
       "copyContractRef": "copy:462e04099d6280c92ea0c9f16bc01cc896ea9e3315721c0f19ba8a86bbf5396f",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/pricing/",
@@ -71,7 +71,7 @@
       "copyContractRef": "copy:527247b7df9dad793ceb61de2cc87efdff8f996aa69ca9cc11910b5af6ee284a",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/privacy/",
@@ -165,7 +165,7 @@
       "description": "Free clean rap lyrics generator that runs on your own device: bars suitable for classroom and family use, editable and copyable, no sign-up or daily limit.",
       "index": true,
       "navLabel": "Clean Rap Lyrics",
-      "lastModified": "2026-12-07",
+      "lastModified": "2026-12-08",
       "canonical": "/clean-rap-lyrics/"
     },
     {
@@ -176,7 +176,7 @@
       "description": "Free freestyle rap generator that turns one topic into short, punchy, editable bars. Clean by default, runs in your browser, copy or download with no sign-up.",
       "index": true,
       "navLabel": "Freestyle",
-      "lastModified": "2026-12-07",
+      "lastModified": "2026-12-08",
       "canonical": "/freestyle-rap-generator/"
     }
   ],
