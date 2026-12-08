@@ -161,9 +161,10 @@ img { max-width: 100%; height: auto; display: block; }
 .status-line[data-error] { color: #f0a4a4; }
 
 /* ---------- home hero ---------- */
-.hero-head { display: grid; gap: var(--space-related); max-width: 880px; padding-block: clamp(32px, 5vw, 56px) var(--space-group); }
-.hero-head h1 { font-size: var(--type-display); }
-.hero-head .lead { font-size: var(--type-lead); color: var(--text-quiet); max-width: 62ch; margin: 0; }
+.home-hero { padding-block: clamp(20px, 2vw, 24px); }
+.home-hero .ss-head { gap: 6px; }
+.home-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.home-hero .ss-lead { font-size: var(--type-lead); line-height: 1.45; color: var(--text-quiet); max-width: 1000px; margin: 0; }
 
 /* ---------- tool: verse generator ---------- */
 .vg {
@@ -235,9 +236,10 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* phone: keep the whole tool loop on the first screen */
 @media (max-width: 899px) {
-  .hero-head { padding-block: 12px 12px; gap: 8px; }
-  .hero-head h1 { font-size: 2.05rem; }
-  .hero-head .lead { font-size: .92rem; line-height: 1.38; }
+  .home-hero { padding-block: 12px; }
+  .home-hero .ss-head { gap: 4px; }
+  .home-hero h1 { font-size: 1.6rem; }
+  .home-hero .ss-lead { font-size: .9rem; line-height: 1.35; }
   .vg { padding: 12px; }
   .vg-fields { gap: 6px; }
   .vg-fields > label, .pick > label { font-size: .9rem; }

@@ -4,6 +4,24 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
 import VerseGenerator from "@/components/native/VerseGenerator";
 
+/** A section lead that renders [text](href) links the way the page's body copy does, in the same lead paragraph. */
+function LeadWithLinks({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const match = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+        if (!match) return part;
+        return (
+          <a key={i} href={match[2]}>
+            {match[1]}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
 export default function HomePage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const generatorId = "generator";
   return (
@@ -38,7 +56,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            <Section key={section.id} id={section.id} title={section.title} lead={<LeadWithLinks text={section.body} />}>
               {section.table ? (
                 <div className="table-wrap">
                   <table>
