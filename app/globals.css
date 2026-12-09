@@ -318,5 +318,6 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .pay-cta-note {
   font-size: 0.85rem;
-  color: var(--quiet, #a9bcba);
+  /* It sits on the primary button's yellow fill: the button's own dark ink, not the page's quiet grey. */
+  color: var(--accent-ink, #26373b);
 }
