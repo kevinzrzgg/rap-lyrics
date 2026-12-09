@@ -42,7 +42,7 @@ export default function AIRapLyricsGeneratorPage({
                 <ol className="steps flow-steps">
                   {section.items.map((item) => (
                     <li key={item.title}>
-                      <strong>{item.title}</strong> <RichText text={item.body} />
+                      <strong>{item.title}</strong> {renderCopy(item.body)}
                     </li>
                   ))}
                 </ol>
@@ -52,7 +52,7 @@ export default function AIRapLyricsGeneratorPage({
                     <article key={item.title} className="sheet">
                       <h3>{item.title}</h3>
                       <p>
-                        <RichText text={item.body} />
+                        {renderCopy(item.body)}
                       </p>
                     </article>
                   ))}
@@ -79,4 +79,24 @@ export default function AIRapLyricsGeneratorPage({
       <SiteFooter config={config} />
     </>
   );
+}
+
+// Inline copy for card and step bodies: bold and links only, no wrapper
+// element, so a <p> never sits inside another <p> (the HTML parser would
+// close the outer one before hydration).
+function renderCopy(value: string) {
+  const chunks = String(value ?? "").split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const href = link[2];
+    const external = href.startsWith("https://");
+    return (
+      <a key={index} href={href} data-prose-link="" {...(external ? { rel: "nofollow noopener", target: "_blank" } : {})}>
+        {link[1]}
+      </a>
+    );
+  });
 }
