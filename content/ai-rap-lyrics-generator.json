@@ -1,0 +1,104 @@
+{
+  "title": "AI Rap Lyrics Generator – Free, No Sign-Up | Rap Lyrics",
+  "description": "Generate rap lyrics with AI from a topic, style and mood. Free, on your device, no sign-up. Edit, regenerate, copy – a starting point for your own bars.",
+  "h1": "AI Rap Lyrics Generator",
+  "heroText": "Stuck on a topic? Type it in, pick a style and mood, and get an editable verse with a hook you can build on — free, no sign-up, written right in your browser.",
+  "ctas": [
+    {
+      "label": "Generate rap lyrics",
+      "href": "/ai-rap-lyrics-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What is an AI rap lyrics generator?",
+      "body": "It's a writing tool for amateur rappers who have a topic but can't get past the first line. You bring the subject; the tool drafts a titled verse with a hook that you edit into your own bars. It's a starting point, not a ghostwriter — the words become yours when you rewrite them.",
+      "items": [
+        {
+          "title": "Who it's for",
+          "body": "Writers stuck on a topic, freestylers warming up, and anyone who wants a clean verse with a hook to build on instead of a blank page."
+        },
+        {
+          "title": "What you get",
+          "body": "A titled verse with a hook, in the style and mood you chose, ready to edit line by line."
+        }
+      ]
+    },
+    {
+      "id": "free-on-your-device",
+      "title": "Free, on your own device",
+      "body": "Generation runs in your browser using a small model on your own device. That means no sign-up, no account, and no daily limit — generate as often as you like. A Pro plan with faster cloud generation is coming soon."
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use it",
+      "body": "Four steps, all on this page:",
+      "items": [
+        {
+          "title": "Type a topic",
+          "body": "A line or two is enough — \"late shifts\", \"city at midnight\", whatever you want to rap about."
+        },
+        {
+          "title": "Choose a style and mood",
+          "body": "Pick the style and mood that fit your session, or leave the defaults."
+        },
+        {
+          "title": "Hit generate",
+          "body": "The tool writes your verse in the browser while a progress indicator shows the wait."
+        },
+        {
+          "title": "Edit, regenerate or copy",
+          "body": "Rewrite any line in your own voice, generate a new version, or copy the result to take with you."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Real output from this generator",
+      "body": "Topic: \"city at midnight\", style: boom-bap, mood: reflective, clean mode on. A real result from the tool above:",
+      "items": [
+        {
+          "title": "Sample verse",
+          "body": "\"Midnight Gridlock\" / Hook: Streetlights blink like they know my name / Midnight city, we one and the same / Concrete stories on every block / I write my own 'fore the clock hits talk / Verse: Last train rattles, I'm still awake / Notebook open, got rhymes to make / Streetlights flicker like a slow heartbeat / Every corner got a story to leak"
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Two variants, their own pages",
+      "body": "This generator covers the full verse with a hook. If your job is narrower, each variant has its own page: the Clean Rap Lyrics Generator locks clean mode on for classroom-ready lyrics, while the Freestyle Rap Generator writes short, punchy bars for flow practice instead of full verses.",
+      "items": [
+        {
+          "title": "Clean rap lyrics",
+          "body": "Same engine with clean mode locked in — see the [Clean Rap Lyrics Generator](/clean-rap-lyrics/) when the words have to stay clean no matter what."
+        },
+        {
+          "title": "Freestyle bars",
+          "body": "Short practice bars rather than a structured verse — that's the [Freestyle Rap Generator](/freestyle-rap-generator/)."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Honest limits",
+      "body": "So you know before you start:",
+      "items": [
+        {
+          "title": "No beats, vocals or finished song",
+          "body": "This is a lyrics tool only. No instrumentals, no vocals, no track — bring your own beat."
+        },
+        {
+          "title": "Device-model control",
+          "body": "The small on-device model has limited rhyme and flow control, so lines can land awkwardly. Treat every result as a starting point for your own writing."
+        }
+      ]
+    },
+    {
+      "id": "what-you-take-away",
+      "title": "What the output is",
+      "body": "Every result is a titled verse with a hook. Edit it line by line, and your previous version is kept when you regenerate, so you can go back. When it's right, copy or download it — no watermark. Ready to write? Type your topic into the generator above and hit generate."
+    }
+  ]
+}

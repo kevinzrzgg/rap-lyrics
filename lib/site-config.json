@@ -178,6 +178,17 @@
       "navLabel": "Freestyle",
       "lastModified": "2026-12-08",
       "canonical": "/freestyle-rap-generator/"
+    },
+    {
+      "path": "/ai-rap-lyrics-generator/",
+      "contentKey": "ai-rap-lyrics-generator",
+      "role": "tool_variant",
+      "title": "AI Rap Lyrics Generator – Free, No Sign-Up | Rap Lyrics",
+      "description": "Generate rap lyrics with AI from a topic, style and mood. Free, on your device, no sign-up. Edit, regenerate, copy – a starting point for your own bars.",
+      "index": true,
+      "navLabel": "AI Generator",
+      "lastModified": "2026-12-09",
+      "canonical": "/ai-rap-lyrics-generator/"
     }
   ],
   "nav": [
@@ -192,6 +203,10 @@
     {
       "label": "Freestyle",
       "href": "/freestyle-rap-generator/"
+    },
+    {
+      "label": "AI Generator",
+      "href": "/ai-rap-lyrics-generator/"
     }
   ],
   "navGroups": [],
@@ -1108,6 +1123,10 @@
         {
           "label": "Freestyle",
           "href": "/freestyle-rap-generator/"
+        },
+        {
+          "label": "AI Generator",
+          "href": "/ai-rap-lyrics-generator/"
         },
         {
           "label": "Pricing",

@@ -52,7 +52,7 @@
     {
       "id": "limits",
       "title": "What it won't do",
-      "body": "Honest limits, so you know before you start:",
+      "body": "Honest limits, so you know before you start:\n\nIf you want a full verse with a hook from a topic instead, the [AI rap lyrics generator](/ai-rap-lyrics-generator/) writes one from the same engine.",
       "items": [
         {
           "title": "Short bars only",
