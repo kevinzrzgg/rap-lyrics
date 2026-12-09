@@ -48,6 +48,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
                     <PayCta
                       className="btn btn-primary plan-cta"
                       label={tierCtas[item.title].label}
+                      note={item.title === "Pro"}
                     />
                   ) : null}
                 </article>

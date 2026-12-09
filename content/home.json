@@ -31,7 +31,7 @@
         },
         {
           "title": "Keep clean mode on",
-          "body": "It filters most explicit language by default. Turn it off when you want freer wordplay."
+          "body": "Filtered by default. Turn it off when you want freer wordplay."
         },
         {
           "title": "Edit and take it",
@@ -69,7 +69,7 @@
       "items": [
         {
           "title": "Clean is not a guarantee",
-          "body": "Clean mode filters most explicit language, not all of it. Read the verse before classroom or family use."
+          "body": "Clean mode filters most explicit language, not all of it. Read the verse before classroom or family use, or use the [Clean Rap Lyrics Generator](/clean-rap-lyrics/) for clean bars by default."
         },
         {
           "title": "AI-generated words",
@@ -89,11 +89,6 @@
       "id": "go-pro",
       "title": "Need the whole song?",
       "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model — the details are on the [Pro pricing](/pricing/) page."
-    },
-    {
-      "id": "clean-rap",
-      "title": "Clean bars for the classroom",
-      "body": "The [Clean Rap Lyrics Generator](/clean-rap-lyrics/) is the same verse engine with clean mode on by default — bars that suit classroom and family use, free and with no sign-up."
     }
   ],
   "faq": [
