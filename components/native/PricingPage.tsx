@@ -9,6 +9,29 @@ const tierCtas: Record<string, { label: string }> = {
   "Pro yearly": { label: "Start Pro yearly" },
 };
 
+type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
+
+/** The billing facts as a scannable table beside the pricing questions (content section id "billing"). */
+function BillingFacts({ table }: { table: FactsTable }) {
+  return (
+    <div className="table-wrap billing-facts">
+      <table>
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>{table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((r, i) => (
+            <tr key={i}>
+              {r.cells.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function bigPrice(body: string) {
   const m = body.match(/\$[\d.]+/);
   return m ? m[0] : null;
@@ -17,7 +40,8 @@ function bigPrice(body: string) {
 export default function PricingPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const primaryCta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
   const tierSections = content.sections.filter((s): s is typeof s & { items: NonNullable<typeof s.items> } => !!s.items);
-  const otherSections = content.sections.filter((s) => !s.items);
+  const billing = content.sections.find((s) => s.id === "billing" && s.table);
+  const otherSections = content.sections.filter((s) => !s.items && s !== billing);
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -85,7 +109,11 @@ export default function PricingPage({ content, config, route }: { content: PageC
           </Section>
         ))}
         {content.faq?.length ? (
-          <Section id="faq" title="Pricing questions">
+          <Section
+            id="faq"
+            title="Pricing questions"
+            aside={billing?.table ? <BillingFacts table={billing.table} /> : undefined}
+          >
             <dl className="faq">
               {content.faq.map((f) => (
                 <div key={f.question} className="faq-item">

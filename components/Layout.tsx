@@ -7,8 +7,9 @@
 //   - Container: the one page container (--container, about 1200px) and its one left edge. The header, the hero and
 //     the tool sit in it too.
 //   - Section: one section of the page in that container, its heading on top and its parts stacked with the system's
-//     spacing (--space-section between sections, --space-group between parts, --space-related inside one), so nothing
-//     glues and every gap is the same. Prose keeps the left edge at 72ch; `aside` is the one way to set content
+//     spacing (the same --space-section padding-block on every section, band or not, --space-group between parts,
+//     --space-related inside one), so nothing glues and every gap is the same; only the home hero's compact top
+//     (owner ask) lets the first section after it go without its own top padding. Prose keeps the left edge at 72ch; `aside` is the one way to set content
 //     beside it, and `band` paints the section's own ground with its content inside its padding.
 //   - Points: a list whose markers sit on the first line of their item; four or more items flow into two columns.
 //   - Cards: a grid that fills its rows: one card is a full row, four are two by two, never one alone in a row of three.
@@ -25,7 +26,7 @@ const LAYOUT_CSS = `@layer theme, base, components, utilities;
 @layer components {
 .ss-container{box-sizing:border-box;width:100%;max-width:var(--container,1200px);margin-inline:auto;padding-inline:var(--gutter,clamp(16px,4vw,32px))}
 .ss-section{padding-block:var(--space-section,clamp(56px,8vw,96px))}
-.ss-section:not(.ss-band)+.ss-section:not(.ss-band){padding-block-start:0}
+.home-hero+.ss-section{padding-block-start:0}
 .ss-band{background:var(--surface-alt,var(--surface,transparent))}
 .ss-section>.ss-container{display:flex;flex-direction:column;gap:var(--space-group,clamp(20px,3vw,32px))}
 .ss-head,.ss-flow,.ss-point{display:flex;flex-direction:column;gap:var(--space-related,12px);min-width:0}
