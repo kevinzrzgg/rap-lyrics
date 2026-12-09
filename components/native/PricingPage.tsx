@@ -25,7 +25,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
         <Section id="plans" level={1} title={content.h1} lead={content.heroText}>
           {primaryCta ? (
             <div className="cta-row">
-              <PayCta className="btn btn-primary" label={primaryCta.label} />
+              <PayCta className="btn btn-primary" label={primaryCta.label} note={false} />
             </div>
           ) : null}
         </Section>
