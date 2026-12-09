@@ -321,3 +321,26 @@ img { max-width: 100%; height: auto; display: block; }
   /* It sits on the primary button's yellow fill: the button's own dark ink, not the page's quiet grey. */
   color: var(--accent-ink, #26373b);
 }
+
+/* Pricing: comparison table and FAQ read as scannable blocks */
+/* Pricing comparison table: every cell reads as its own (Free vs Pro) */
+.table-wrap { overflow-x: auto; }
+.table-wrap table { width: 100%; min-width: 560px; border-collapse: collapse; }
+.table-wrap caption { text-align: left; font-weight: 600; padding-bottom: var(--space-related); }
+.table-wrap th, .table-wrap td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.table-wrap thead th { border-bottom-width: 2px; background: var(--surface); font-weight: 700; }
+.table-wrap th:first-child, .table-wrap td:first-child { width: 38%; min-width: 11rem; font-weight: 600; }
+.table-wrap tbody tr:nth-child(even) { background: var(--surface); }
+@media (max-width: 640px) {
+  .table-wrap table { min-width: 0; }
+  .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-wrap tr { display: grid; padding-block: 8px; border-bottom: 1px solid var(--line); }
+  .table-wrap th, .table-wrap td { border: 0; padding: 4px 0; width: auto; min-width: 0; }
+  .table-wrap td + td::before { content: "Pro: "; display: block; color: var(--accent); font-weight: 600; }
+}
+/* Pricing FAQ: two scannable columns on desktop, one on phones; a divider over each entry */
+dl.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-group, 24px); align-items: start; }
+dl.faq .faq-item { padding: 18px 0; border-top: 1px solid var(--line, #d9e2e4); }
+dl.faq dt { margin: 0 0 6px; font-weight: 700; color: var(--accent); }
+dl.faq dd { margin: 0; max-width: 80ch; }
+@media (max-width: 720px) { dl.faq { grid-template-columns: 1fr; } }

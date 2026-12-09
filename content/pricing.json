@@ -108,7 +108,7 @@
   "faq": [
     {
       "question": "How does billing work, and how do I cancel?",
-      "answer": "Pro renews automatically at the price you signed up at. Cancel anytime and you keep access to the end of the period you paid for. Cancellation happens in your account, or by message through the contact form."
+      "answer": "Pro renews automatically at the price you signed up at. Cancellation happens in your account, or by message through the contact form."
     },
     {
       "question": "What is refundable?",
@@ -132,7 +132,7 @@
     },
     {
       "question": "How much does a rap lyrics generator cost?",
-      "answer": "Most generators charge a subscription. This one prices simply: writing a verse on your own device is free, no sign-up and no daily limit, and the Pro full-song plan is $9.99 a month, or $7.50 a month billed yearly at $89.99, when it opens."
+      "answer": "Most generators charge a subscription. This one prices simply: writing a verse on your own device is free, no sign-up and no daily limit. The Pro full-song plan opens later, at the monthly and yearly prices on the cards above."
     }
   ],
   "schema": {
@@ -177,7 +177,7 @@
             "name": "How does billing work, and how do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro renews automatically. Cancel anytime and you keep access to the end of the period you paid for."
+              "text": "Pro renews automatically."
             }
           },
           {
