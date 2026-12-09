@@ -30,6 +30,12 @@ function inline(text: string, keyBase: string): ReactNode[] {
   return nodes;
 }
 
+// One run of copy kept on a single line (a section lead): its [label](href)
+// links become anchors, its **bold** and `code` stay, and no <p> is added.
+export function InlineText({ text }: { text: string }) {
+  return <>{inline(text, "inline")}</>;
+}
+
 export function RichText({ text }: { text: string }) {
   const paragraphs = text.split(/\n\n+/);
   return (

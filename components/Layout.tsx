@@ -19,6 +19,7 @@
 
 import { Children } from "react";
 import type { ReactNode } from "react";
+import { InlineText } from "@/components/site/RichText";
 
 const LAYOUT_CSS = `@layer theme, base, components, utilities;
 @layer components {
@@ -91,7 +92,7 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
         {title || lead ? (
           <div className="ss-head">
             {title ? <Heading id={titleId}>{title}</Heading> : null}
-            {lead ? <p className="ss-lead lead">{lead}</p> : null}
+            {lead ? <p className="ss-lead lead">{typeof lead === "string" ? <InlineText text={lead} /> : lead}</p> : null}
           </div>
         ) : null}
         {body.length || aside ? (
