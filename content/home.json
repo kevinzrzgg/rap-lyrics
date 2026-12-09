@@ -65,7 +65,7 @@
     {
       "id": "limitations",
       "title": "What to know before you use it",
-      "body": "Honest limits, so you know what you are holding. Writing a verse stays free; compare plans on the [pricing page](/pricing/) when you want the whole song.",
+      "body": "Honest limits, so you know what you are holding. Writing a verse stays free; age and commercial-use rules are on the [terms of service](/terms/), and plans are compared on the [pricing page](/pricing/).",
       "items": [
         {
           "title": "Clean is not a guarantee",
@@ -84,25 +84,12 @@
           "body": "This site writes words only. Making beats or recording vocals is a different job we do not take on here."
         }
       ]
-    },
-    {
-      "id": "go-pro",
-      "title": "Need the whole song?",
-      "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model — the details are on the [Pro pricing](/pricing/) page."
     }
   ],
   "faq": [
     {
       "question": "Does anything I type get uploaded?",
       "answer": "No. Your topic, style and mood stay in your browser, and the verse is written on your own device. Nothing is sent to a server. The [privacy policy](/privacy/) lists the few things a paid account does store."
-    },
-    {
-      "question": "Can I use the lyrics commercially?",
-      "answer": "The words are yours to edit and use, but they are AI-generated and may resemble other results. Review them carefully before releasing a track, and see the [terms of service](/terms/) for the details."
-    },
-    {
-      "question": "How old do I have to be to use it?",
-      "answer": "At least 13. The site does not knowingly collect anything from children under 13, and accounts on the paid plan are not offered to them."
     },
     {
       "question": "What does the Pro plan add?",
@@ -136,22 +123,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. Your topic, style and mood stay in your browser, and the verse is written on your own device. Nothing is sent to a server."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use the lyrics commercially?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The words are yours to edit and use, but they are AI-generated and may resemble other results. Review them carefully before releasing a track."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How old do I have to be to use it?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "At least 13. The site does not knowingly collect anything from children under 13."
             }
           },
           {

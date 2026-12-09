@@ -103,25 +103,52 @@
         ],
         "lastCheckedAt": "2026-12-06"
       }
+    },
+    {
+      "id": "billing",
+      "title": "Billing at a glance",
+      "table": {
+        "caption": "Billing at a glance",
+        "columns": [
+          "Billing",
+          "How it works"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Renews",
+              "Automatically, at the price you signed up at"
+            ]
+          },
+          {
+            "cells": [
+              "Cancel",
+              "In your account, or by message through the contact page"
+            ]
+          },
+          {
+            "cells": [
+              "Refunds",
+              "A charge that went wrong (billed after cancelling, charged twice) is put right with your receipt. Used generations are not refundable on request."
+            ]
+          },
+          {
+            "cells": [
+              "One generation",
+              "One full-song output from the cloud model. The count resets at the start of each billing period."
+            ]
+          },
+          {
+            "cells": [
+              "Taxes",
+              "Prices are in USD. If tax applies where you are, Stripe shows it at checkout before you pay anything."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
-    {
-      "question": "How does billing work, and how do I cancel?",
-      "answer": "Pro renews automatically at the price you signed up at. Cancellation happens in your account, or by message through the contact form."
-    },
-    {
-      "question": "What is refundable?",
-      "answer": "If a charge went wrong — billed after cancelling, charged twice — write through the contact form with your receipt and it will be put right. Used generations are not refundable on request."
-    },
-    {
-      "question": "What counts as one generation?",
-      "answer": "One full-song output from the cloud model counts as one. The count resets at the start of each billing period."
-    },
-    {
-      "question": "Are taxes included?",
-      "answer": "Prices are in USD. If tax applies where you are, Stripe shows it at checkout before you pay anything."
-    },
     {
       "question": "Do my free verses use the Pro allowance?",
       "answer": "No. Verses written on your own device never touch the allowance, and they stay free either way. See the [terms of service](/terms/)."
@@ -174,34 +201,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does billing work, and how do I cancel?",
+            "name": "Do my free verses use the Pro allowance?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro renews automatically."
+              "text": "No. Verses written on your own device never touch the allowance, and they stay free either way."
             }
           },
           {
             "@type": "Question",
-            "name": "What is refundable?",
+            "name": "Can I write clean lyrics for a class or for younger listeners?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Billing errors are put right through the contact form with your receipt. Used generations are not refundable on request."
+              "text": "Yes. The Clean Rap Lyrics Generator is the same verse engine with clean mode already on: free, on your own device, no sign-up."
             }
           },
           {
             "@type": "Question",
-            "name": "What counts as one generation?",
+            "name": "How much does a rap lyrics generator cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "One full-song output from the cloud model. The count resets at the start of each billing period."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are taxes included?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Prices are in USD. Any tax is shown at Stripe checkout before you pay."
+              "text": "Writing a verse on your own device is free, no sign-up and no daily limit. The Pro full-song plan opens later, at the monthly and yearly prices on the pricing page."
             }
           }
         ]
