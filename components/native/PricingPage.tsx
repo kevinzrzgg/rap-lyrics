@@ -1,7 +1,7 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Cards, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { RichText } from "@/components/site/RichText";
+import { InlineText, RichText } from "@/components/site/RichText";
 import PayCta from "@/components/site/PayCta";
 import OfferProof from "@/components/site/OfferProof";
 
@@ -116,7 +116,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
           <Section
             id="faq"
             title="Pricing questions"
-            aside={billing?.table ? <BillingFacts table={billing.table} /> : undefined}
+            aside={billing?.table ? <div id={billing.id}><BillingFacts table={billing.table} /></div> : undefined}
           >
             <dl className="faq">
               {content.faq.map((f) => (

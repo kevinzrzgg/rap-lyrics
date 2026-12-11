@@ -28,14 +28,22 @@ export async function handleContact(request, env, _ctx) {
 
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
   const recent = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM contact_messages WHERE ip = ?1 AND created_at > datetime('now', '-1 hour')`
-  ).bind(ip).first();
+    `SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE created_at > ?1 AND payload LIKE ?2`
+  ).bind(new Date(Date.now() - 3600 * 1000).toISOString(), `%"ip":${JSON.stringify(ip)}%`).first();
   if (recent && recent.n >= 20) {
     return new Response(JSON.stringify({ error: "rate_limited", stored: false }), { status: 429, headers: { "Content-Type": "application/json; charset=utf-8" } });
   }
 
-  await env.DB.prepare(`INSERT INTO contact_messages (email, message, ip) VALUES (?1, ?2, ?3)`)
-    .bind(email, message.slice(0, 10000), ip).run();
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  const id = `msg_${[...bytes].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+  const path = String(body?.path ?? "/contact/").slice(0, 200);
+  const name = String(body?.name ?? "").trim().slice(0, 200);
+  const createdAt = new Date().toISOString();
+  const payload = JSON.stringify({ name, email, message: message.slice(0, 10000), ip });
+  await env.DB.prepare(
+    `INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?1, ?2, ?3, ?4)`
+  ).bind(id, path, payload, createdAt).run();
   return new Response(JSON.stringify({ ok: true, stored: true }), {
     status: 200,
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
