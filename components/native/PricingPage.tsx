@@ -55,8 +55,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
           ) : null}
         </Section>
         {tierSections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} band>
-            {section.body ? <p className="ss-lead lead"><InlineText text={section.body} /></p> : null}
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body} band>
             <Cards>
               {(section.items ?? []).map((item) => (
                 <article
@@ -86,8 +85,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
           </Section>
         ))}
         {otherSections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title}>
-            {section.body ? <p className="ss-lead lead"><InlineText text={section.body} /></p> : null}
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
             {section.table ? (
               <div className="table-wrap">
                 <table>

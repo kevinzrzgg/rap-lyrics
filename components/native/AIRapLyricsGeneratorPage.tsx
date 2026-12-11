@@ -37,8 +37,7 @@ export default function AIRapLyricsGeneratorPage({
         </Section>
         {content.sections.map((section) =>
           section.items ? (
-            <Section key={section.id} id={section.id} title={section.title}>
-              {section.body ? <p className="ss-lead lead"><InlineText text={section.body} /></p> : null}
+            <Section key={section.id} id={section.id} title={section.title} lead={<InlineText text={section.body ?? ""} />}>
               {section.id === "how-to-use" ? (
                 <ol className="steps flow-steps">
                   {section.items.map((item) => (
