@@ -46,7 +46,8 @@ export default function CleanRapLyricsPage({
           ),
         )}
         {listSections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={<InlineText text={section.body ?? ""} />}>
+          <Section key={section.id} id={section.id} title={section.title}>
+            {section.body ? <p className="ss-lead lead"><InlineText text={section.body} /></p> : null}
             {section.id === "how-it-works" ? (
               <ol className="steps flow-steps">
                 {(section.items ?? []).map((item) => (

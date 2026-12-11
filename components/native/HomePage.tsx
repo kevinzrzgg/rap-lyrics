@@ -18,14 +18,16 @@ export default function HomePage({ content, config, route }: { content: PageCont
         {content.sections.map((section) => {
           if (section.steps) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined} band>
+              <Section key={section.id} id={section.id} title={section.title} band>
+                {section.body ? <p className="ss-lead lead"><InlineText text={section.body} /></p> : null}
                 <Points items={section.steps.map((s) => ({ key: s.title, title: s.title, text: s.body }))} ordered />
               </Section>
             );
           }
           if (section.items) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined}>
+              <Section key={section.id} id={section.id} title={section.title}>
+                {section.body ? <p className="ss-lead lead"><InlineText text={section.body} /></p> : null}
                 <Cards>
                   {section.items.map((item) => (
                     <article key={item.title} className="sheet style-card">
