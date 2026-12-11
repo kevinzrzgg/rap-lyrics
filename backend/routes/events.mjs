@@ -30,29 +30,46 @@ export async function handleEvents(request, env, ctx) {
     });
   }
   if (env.DB) {
-    try {
-      await env.DB.prepare(
+    const props = JSON.stringify({
+      ...(event.props && typeof event.props === "object" ? event.props : {}),
+      ...(event.environment === "production" || event.environment === "preview"
+        ? { environment: event.environment }
+        : {}),
+    });
+    const path = typeof event.path === "string" ? event.path.slice(0, 256) : "";
+    const ts = typeof event.ts === "string" ? event.ts.slice(0, 64) : "";
+    const insert = () =>
+      env.DB.prepare(
         "INSERT INTO shipsite_events (name, path, ts, props) VALUES (?, ?, ?, ?)"
       )
-        .bind(
-          name,
-          typeof event.path === "string" ? event.path.slice(0, 256) : "",
-          typeof event.ts === "string" ? event.ts.slice(0, 64) : "",
-          JSON.stringify({
-            ...(event.props && typeof event.props === "object" ? event.props : {}),
-            ...(event.environment === "production" || event.environment === "preview"
-              ? { environment: event.environment }
-              : {}),
-          })
-        )
+        .bind(name, path, ts, props)
         .run();
+    try {
+      await insert();
     } catch (err) {
-      // A missing table or a rejected insert is not a recorded visit.
-      console.error("event_store_failed", err);
-      return new Response(JSON.stringify({ error: "event_store_failed" }), {
-        status: 500,
-        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
-      });
+      const missing = /no such table/i.test(String(err?.cause?.message || err?.message || err));
+      if (!missing) {
+        console.error("event_store_failed", err);
+        return new Response(JSON.stringify({ error: "event_store_failed" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        });
+      }
+      try {
+        await env.DB.prepare(
+          "CREATE TABLE IF NOT EXISTS shipsite_events (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', ts TEXT NOT NULL, props TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL DEFAULT (datetime('now')))"
+        ).run();
+        await env.DB.prepare(
+          "CREATE INDEX IF NOT EXISTS idx_shipsite_events_name ON shipsite_events (name)"
+        ).run();
+        await insert();
+      } catch (again) {
+        console.error("event_store_failed", again);
+        return new Response(JSON.stringify({ error: "event_store_failed" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        });
+      }
     }
   }
   return new Response(JSON.stringify({ ok: true }), {
