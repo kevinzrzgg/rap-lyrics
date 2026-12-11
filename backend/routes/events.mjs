@@ -47,8 +47,12 @@ export async function handleEvents(request, env, ctx) {
         )
         .run();
     } catch (err) {
-      // Storage never makes the page's reporting fail loudly.
+      // A missing table or a rejected insert is not a recorded visit.
       console.error("event_store_failed", err);
+      return new Response(JSON.stringify({ error: "event_store_failed" }), {
+        status: 500,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+      });
     }
   }
   return new Response(JSON.stringify({ ok: true }), {
