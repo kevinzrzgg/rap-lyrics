@@ -270,6 +270,7 @@ img { max-width: 100%; height: auto; display: block; }
 .link-quiet:hover { color: #e6b73a; }
 .clean-note { display: block; margin-top: 8px; color: var(--text-quiet); font-size: .9rem; }
 .sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.limit-note { margin: 0; color: var(--ink-soft, #3d4a4e); font-size: 0.95rem; line-height: 1.4; }
 .btn-outline {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 10px 20px;

@@ -31,13 +31,18 @@ export async function handleEvents(request, env, ctx) {
   }
   if (env.DB) {
     try {
+      const stamp =
+        typeof event.ts === "string" && event.ts.trim()
+          ? event.ts.slice(0, 64)
+          : new Date().toISOString();
       await env.DB.prepare(
-        "INSERT INTO shipsite_events (name, path, ts, props) VALUES (?, ?, ?, ?)"
+        "INSERT INTO shipsite_events (name, path, ts, occurred_at, props) VALUES (?, ?, ?, ?, ?)"
       )
         .bind(
           name,
           typeof event.path === "string" ? event.path.slice(0, 256) : "",
-          typeof event.ts === "string" ? event.ts.slice(0, 64) : "",
+          stamp,
+          stamp,
           JSON.stringify({
             ...(event.props && typeof event.props === "object" ? event.props : {}),
             ...(event.environment === "production" || event.environment === "preview"

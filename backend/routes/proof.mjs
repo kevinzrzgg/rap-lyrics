@@ -15,7 +15,7 @@ export async function handleProof(request, env) {
   if (env.DB) {
     try {
       const row = await env.DB.prepare(
-        "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'result_shown' AND ts >= ?"
+        "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'result_shown' AND COALESCE(occurred_at, ts) >= ?"
       ).bind(since).first();
       results = Number(row?.n ?? 0);
     } catch {

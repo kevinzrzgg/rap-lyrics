@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "@/lib/shipsite-events";
 import { generateVerse, verseToText, cleanText, type StyleId, type MoodId, type VerseResult } from "@/lib/verse-engine";
 
 const ui = {
@@ -25,6 +26,7 @@ const ui = {
   doneEditing: "Done editing",
   example: "Try an example",
   exampleCredit: "Our example line — free to use and adapt",
+  limitNote: "Free writes 16 bars plus a hook. A full song with a bridge is Pro — coming soon.",
 };
 
 const STYLES: { v: StyleId; label: string }[] = [
@@ -63,6 +65,13 @@ export default function VerseGenerator() {
   const [editing, setEditing] = useState(false);
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | null>(null);
+  const paywallShown = useRef(false);
+
+  useEffect(() => {
+    if (state !== "result" || !verse || paywallShown.current) return;
+    paywallShown.current = true;
+    track("paywall_shown", { reason: "free_16_bars_hook" });
+  }, [state, verse]);
 
   const hasTopic = topic.trim().length > 0;
   const ready = hasTopic && state !== "working";
@@ -309,6 +318,10 @@ export default function VerseGenerator() {
                 <span className="clean-note">Some explicit words were replaced — read before you record.</span>
               )}
             </div>
+            <p className="limit-note" data-shipsite-paywall="free_16_bars_hook" data-shipsite-reason="free_16_bars_hook">
+              {ui.limitNote}{" "}
+              <a href="/pricing/">See Pro</a>
+            </p>
             <div className="sheet-actions">
               <button type="button" className="btn-outline" onClick={copy} aria-label="Copy the verse">
                 {copied ? ui.copied : ui.copy}
