@@ -35,29 +35,22 @@ export async function handleEvents(request, env, ctx) {
         typeof event.ts === "string" && event.ts.trim()
           ? event.ts.slice(0, 64)
           : new Date().toISOString();
-      const pathValue = typeof event.path === "string" ? event.path.slice(0, 256) : "";
-      const props = JSON.stringify({
-        ...(event.props && typeof event.props === "object" ? event.props : {}),
-        ...(event.environment === "production" || event.environment === "preview"
-          ? { environment: event.environment }
-          : {}),
-      });
-      try {
-        await env.DB.prepare(
-          "INSERT INTO shipsite_events (name, path, ts, occurred_at, props) VALUES (?, ?, ?, ?, ?)"
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (name, path, ts, occurred_at, props) VALUES (?, ?, ?, ?, ?)"
+      )
+        .bind(
+          name,
+          typeof event.path === "string" ? event.path.slice(0, 256) : "",
+          stamp,
+          stamp,
+          JSON.stringify({
+            ...(event.props && typeof event.props === "object" ? event.props : {}),
+            ...(event.environment === "production" || event.environment === "preview"
+              ? { environment: event.environment }
+              : {}),
+          })
         )
-          .bind(name, pathValue, stamp, stamp, props)
-          .run();
-      } catch (insertErr) {
-        const message = String(insertErr?.message ?? insertErr);
-        if (!/no such column:\s*occurred_at/i.test(message)) throw insertErr;
-        // A database that has not applied 0003 yet still records the visit on ts.
-        await env.DB.prepare(
-          "INSERT INTO shipsite_events (name, path, ts, props) VALUES (?, ?, ?, ?)"
-        )
-          .bind(name, pathValue, stamp, props)
-          .run();
-      }
+        .run();
     } catch (err) {
       // A missing table or a rejected insert is not a recorded visit.
       console.error("event_store_failed", err);
