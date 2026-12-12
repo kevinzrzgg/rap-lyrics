@@ -5,12 +5,12 @@
   "heroText": "Rap Lyrics pricing is simple: the verse on your device is free, no sign-up and no daily limit, and Pro is for writers who want the whole song, written faster and with tighter rhymes.",
   "ctas": [
     {
-      "label": "Start Pro",
+      "label": "Get Pro — $9.99/month",
       "href": "/pricing/",
       "primary": true
     },
     {
-      "label": "Start Pro yearly",
+      "label": "Get Pro — $9.99/month",
       "href": "/pricing/",
       "primary": false
     }

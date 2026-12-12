@@ -5,10 +5,8 @@ import { InlineText, RichText } from "@/components/site/RichText";
 import PayCta from "@/components/site/PayCta";
 import OfferProof from "@/components/site/OfferProof";
 
-const tierCtas: Record<string, { label: string }> = {
-  Pro: { label: "Start Pro — $9.99/month" },
-  "Pro yearly": { label: "Start Pro yearly" },
-};
+/** Entry offer from the pricing contract: Pro is $9.99/month, then $9.99/month. Every paid control leads with that price; the yearly card's renewal ($89.99/year, $7.50/month) stays in the card body, not as a second lead price. */
+const ENTRY_OFFER = "Get Pro — $9.99/month";
 
 type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 
@@ -50,7 +48,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
         <Section id="plans" level={1} title={content.h1} lead={content.heroText}>
           {primaryCta ? (
             <div className="cta-row">
-              <PayCta className="btn btn-primary" label={primaryCta.label} note={false} />
+              <PayCta className="btn btn-primary" label={ENTRY_OFFER} note={false} />
             </div>
           ) : null}
         </Section>
@@ -69,11 +67,11 @@ export default function PricingPage({ content, config, route }: { content: PageC
                     <a className="btn btn-primary plan-cta" href="/">
                       Open the generator
                     </a>
-                  ) : tierCtas[item.title] ? (
+                  ) : item.title === "Pro" || item.title === "Pro yearly" ? (
                     <>
                       <PayCta
                         className="btn btn-primary plan-cta"
-                        label={tierCtas[item.title].label}
+                        label={ENTRY_OFFER}
                         note={item.title === "Pro"}
                       />
                       {item.title === "Pro" ? <OfferProof /> : null}
