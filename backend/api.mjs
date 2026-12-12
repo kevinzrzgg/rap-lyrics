@@ -8,6 +8,7 @@ import { handleAuth } from "./routes/auth.mjs";
 import { handlePay } from "./routes/pay.mjs";
 import { handleGenerate } from "./routes/generate.mjs";
 import { handleEvents } from "./routes/events.mjs";
+import { handleProof } from "./routes/proof.mjs";
 import { handleShare } from "./routes/share.mjs";
 
 function json(data, status = 200, extra = {}) {
@@ -27,6 +28,7 @@ export async function handleApi(request, env, ctx) {
   try {
     if (path === "/api/_site/contact") return await handleContact(request, env, ctx);
     if (path === "/api/_site/events") return await handleEvents(request, env, ctx);
+    if (path === "/api/conversion-proof") return await handleProof(request, env, ctx);
     if (path === "/api/share") return await handleShare(request, env, ctx);
     if (path.startsWith("/api/auth/")) return await handleAuth(request, env, ctx, path);
     if (path.startsWith("/api/pay/")) return await handlePay(request, env, ctx, path);

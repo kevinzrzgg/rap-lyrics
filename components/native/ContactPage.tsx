@@ -1,7 +1,7 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Points } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { RichText } from "@/components/site/RichText";
+import { InlineText, RichText } from "@/components/site/RichText";
 import ContactForm from "@/components/site/ContactForm";
 
 export default function ContactPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
@@ -25,7 +25,7 @@ export default function ContactPage({ content, config, route }: { content: PageC
                 </div>
               ) : null}
               {firstSection ? (
-                <div>
+                <div id={firstSection.id}>
                   <h2>{firstSection.title}</h2>
                   <RichText text={firstSection.body} />
                   {firstSection.items ? (
@@ -37,7 +37,7 @@ export default function ContactPage({ content, config, route }: { content: PageC
           </div>
         </Section>
         {restSections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Section key={section.id} id={section.id} title={section.title} lead={<InlineText text={section.body ?? ""} />}>
             {section.items ? (
               <Points items={section.items.map((i) => ({ key: i.title, title: i.title, text: i.body }))} />
             ) : null}

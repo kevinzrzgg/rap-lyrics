@@ -42,7 +42,7 @@
       "copyContractRef": "copy:462e04099d6280c92ea0c9f16bc01cc896ea9e3315721c0f19ba8a86bbf5396f",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/pricing/",
@@ -1158,6 +1158,7 @@
     }
   ],
   "footerNote": "Rap Lyrics is an independent site run by its owner. Verses are AI-written and clean mode filters most, not all, explicit language — read a verse before classroom use. Questions: the Contact page reaches the owner directly.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

@@ -1,26 +1,8 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Cards, Points, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { RichText } from "@/components/site/RichText";
+import { InlineText, RichText } from "@/components/site/RichText";
 import VerseGenerator from "@/components/native/VerseGenerator";
-
-/** A section lead that renders [text](href) links the way the page's body copy does, in the same lead paragraph. */
-function LeadWithLinks({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
-  return (
-    <>
-      {parts.map((part, i) => {
-        const match = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
-        if (!match) return part;
-        return (
-          <a key={i} href={match[2]}>
-            {match[1]}
-          </a>
-        );
-      })}
-    </>
-  );
-}
 
 export default function HomePage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const generatorId = "generator";
@@ -36,14 +18,14 @@ export default function HomePage({ content, config, route }: { content: PageCont
         {content.sections.map((section) => {
           if (section.steps) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body} band>
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined} band>
                 <Points items={section.steps.map((s) => ({ key: s.title, title: s.title, text: s.body }))} ordered />
               </Section>
             );
           }
           if (section.items) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined}>
                 <Cards>
                   {section.items.map((item) => (
                     <article key={item.title} className="sheet style-card">
@@ -56,7 +38,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title} lead={<LeadWithLinks text={section.body} />}>
+            <Section key={section.id} id={section.id} title={section.title}>
               {section.table ? (
                 <div className="table-wrap">
                   <table>
@@ -89,6 +71,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
                   </figcaption>
                 </figure>
               ) : null}
+              <p className="ss-lead lead"><InlineText text={section.body} /></p>
             </Section>
           );
         })}

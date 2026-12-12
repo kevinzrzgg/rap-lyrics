@@ -1,13 +1,12 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Cards, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { RichText } from "@/components/site/RichText";
+import { InlineText, RichText } from "@/components/site/RichText";
 import PayCta from "@/components/site/PayCta";
+import OfferProof from "@/components/site/OfferProof";
 
-const tierCtas: Record<string, { label: string }> = {
-  Pro: { label: "Start Pro — $9.99/month" },
-  "Pro yearly": { label: "Start Pro yearly" },
-};
+/** Entry offer from the pricing contract: Pro is $9.99/month, then $9.99/month. Every paid control leads with that price; the yearly card's renewal ($89.99/year, $7.50/month) stays in the card body, not as a second lead price. */
+const ENTRY_OFFER = "Get Pro — $9.99/month";
 
 type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 
@@ -49,7 +48,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
         <Section id="plans" level={1} title={content.h1} lead={content.heroText}>
           {primaryCta ? (
             <div className="cta-row">
-              <PayCta className="btn btn-primary" label={primaryCta.label} note={false} />
+              <PayCta className="btn btn-primary" label={ENTRY_OFFER} note={false} />
             </div>
           ) : null}
         </Section>
@@ -68,12 +67,15 @@ export default function PricingPage({ content, config, route }: { content: PageC
                     <a className="btn btn-primary plan-cta" href="/">
                       Open the generator
                     </a>
-                  ) : tierCtas[item.title] ? (
-                    <PayCta
-                      className="btn btn-primary plan-cta"
-                      label={tierCtas[item.title].label}
-                      note={item.title === "Pro"}
-                    />
+                  ) : item.title === "Pro" || item.title === "Pro yearly" ? (
+                    <>
+                      <PayCta
+                        className="btn btn-primary plan-cta"
+                        label={ENTRY_OFFER}
+                        note={item.title === "Pro"}
+                      />
+                      {item.title === "Pro" ? <OfferProof /> : null}
+                    </>
                   ) : null}
                 </article>
               ))}
@@ -112,7 +114,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
           <Section
             id="faq"
             title="Pricing questions"
-            aside={billing?.table ? <BillingFacts table={billing.table} /> : undefined}
+            aside={billing?.table ? <div id={billing.id}><BillingFacts table={billing.table} /></div> : undefined}
           >
             <dl className="faq">
               {content.faq.map((f) => (
