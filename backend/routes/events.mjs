@@ -1,7 +1,6 @@
 // POST /api/_site/events — anonymous, cookie-free event storage. The client
-// (lib/events.ts) posts one JSON event per call: { name, path, ts, props,
-// environment }.
-// Rows carry no identifier of any kind, so no consent is needed (parity P5).
+// (lib/shipsite-events.ts) posts one JSON event per call: { name, path, props,
+// sid }. Purchase and refund events are reserved for the webhook path.
 export async function handleEvents(request, env, ctx) {
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
   let event;
@@ -31,20 +30,19 @@ export async function handleEvents(request, env, ctx) {
   }
   if (env.DB) {
     try {
+      const path = typeof event.path === "string" ? event.path.slice(0, 256) : "";
+      const occurred = typeof event.ts === "string" && event.ts ? event.ts.slice(0, 64) : new Date().toISOString();
+      const sid = typeof event.sid === "string" ? event.sid.slice(0, 80) : "";
+      const props = JSON.stringify({
+        ...(event.props && typeof event.props === "object" ? event.props : {}),
+        ...(event.environment === "production" || event.environment === "preview"
+          ? { environment: event.environment }
+          : {}),
+      });
       await env.DB.prepare(
-        "INSERT INTO shipsite_events (name, path, ts, props) VALUES (?, ?, ?, ?)"
+        "INSERT INTO shipsite_events (name, path, ts, props, sid, occurred_at) VALUES (?, ?, ?, ?, ?, ?)"
       )
-        .bind(
-          name,
-          typeof event.path === "string" ? event.path.slice(0, 256) : "",
-          typeof event.ts === "string" ? event.ts.slice(0, 64) : "",
-          JSON.stringify({
-            ...(event.props && typeof event.props === "object" ? event.props : {}),
-            ...(event.environment === "production" || event.environment === "preview"
-              ? { environment: event.environment }
-              : {}),
-          })
-        )
+        .bind(name, path, occurred, props, sid, occurred)
         .run();
     } catch (err) {
       // A missing table or a rejected insert is not a recorded visit.
