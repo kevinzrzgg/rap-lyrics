@@ -3,6 +3,8 @@
 // testimonials lists only output_showcase events whose props.consent is true.
 // Both are empty until real use happens; the page renders that honestly.
 
+import { ensureDb } from "../db.mjs";
+
 const WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
 export async function handleProof(request, env) {
@@ -14,6 +16,7 @@ export async function handleProof(request, env) {
   const testimonials = [];
   if (env.DB) {
     try {
+      await ensureDb(env);
       const row = await env.DB.prepare(
         "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'result_shown' AND ts >= ?"
       ).bind(since).first();

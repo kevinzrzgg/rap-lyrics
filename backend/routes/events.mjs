@@ -1,6 +1,8 @@
 // POST /api/_site/events — anonymous, cookie-free event storage. The client
 // (lib/shipsite-events.ts) posts one JSON event per call: { name, path, props,
 // sid }. Purchase and refund events are reserved for the webhook path.
+import { ensureDb } from "../db.mjs";
+
 export async function handleEvents(request, env, ctx) {
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
   let event;
@@ -30,6 +32,7 @@ export async function handleEvents(request, env, ctx) {
   }
   if (env.DB) {
     try {
+      await ensureDb(env);
       const path = typeof event.path === "string" ? event.path.slice(0, 256) : "";
       const occurred = typeof event.ts === "string" && event.ts ? event.ts.slice(0, 64) : new Date().toISOString();
       const sid = typeof event.sid === "string" ? event.sid.slice(0, 80) : "";
