@@ -1,7 +1,7 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Cards, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { RichText } from "@/components/site/RichText";
+import { InlineText, RichText } from "@/components/site/RichText";
 import VerseGenerator from "./VerseGenerator";
 
 // /ai-rap-lyrics-generator/ — the same on-device verse engine as the home
@@ -37,7 +37,7 @@ export default function AIRapLyricsGeneratorPage({
         </Section>
         {content.sections.map((section) =>
           section.items ? (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            <Section key={section.id} id={section.id} title={section.title} lead={<InlineText text={section.body ?? ""} />}>
               {section.id === "how-to-use" ? (
                 <ol className="steps flow-steps">
                   {section.items.map((item) => (

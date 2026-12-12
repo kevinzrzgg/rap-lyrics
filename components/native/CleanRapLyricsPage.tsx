@@ -1,7 +1,7 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Cards, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { RichText } from "@/components/site/RichText";
+import { InlineText, RichText } from "@/components/site/RichText";
 import VerseGenerator from "./VerseGenerator";
 
 // /clean-rap-lyrics/ — the same on-device verse engine as the home page,
@@ -33,7 +33,8 @@ export default function CleanRapLyricsPage({
         </Section>
         {plainSections.map((section) =>
           section.id === "try-it" ? (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            <Section key={section.id} id={section.id} title={section.title}>
+              <RichText text={section.body ?? ""} />
               <div className="tool-frame" id="clean-generator" data-tool="rap-verse-generator" data-clean-preset="on">
                 <VerseGenerator />
               </div>
@@ -45,7 +46,7 @@ export default function CleanRapLyricsPage({
           ),
         )}
         {listSections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Section key={section.id} id={section.id} title={section.title} lead={<InlineText text={section.body ?? ""} />}>
             {section.id === "how-it-works" ? (
               <ol className="steps flow-steps">
                 {(section.items ?? []).map((item) => (

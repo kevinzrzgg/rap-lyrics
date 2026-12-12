@@ -1,8 +1,9 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Cards, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { RichText } from "@/components/site/RichText";
+import { InlineText, RichText } from "@/components/site/RichText";
 import PayCta from "@/components/site/PayCta";
+import OfferProof from "@/components/site/OfferProof";
 
 const tierCtas: Record<string, { label: string }> = {
   Pro: { label: "Start Pro — $9.99/month" },
@@ -69,11 +70,14 @@ export default function PricingPage({ content, config, route }: { content: PageC
                       Open the generator
                     </a>
                   ) : tierCtas[item.title] ? (
-                    <PayCta
-                      className="btn btn-primary plan-cta"
-                      label={tierCtas[item.title].label}
-                      note={item.title === "Pro"}
-                    />
+                    <>
+                      <PayCta
+                        className="btn btn-primary plan-cta"
+                        label={tierCtas[item.title].label}
+                        note={item.title === "Pro"}
+                      />
+                      {item.title === "Pro" ? <OfferProof /> : null}
+                    </>
                   ) : null}
                 </article>
               ))}
@@ -112,7 +116,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
           <Section
             id="faq"
             title="Pricing questions"
-            aside={billing?.table ? <BillingFacts table={billing.table} /> : undefined}
+            aside={billing?.table ? <div id={billing.id}><BillingFacts table={billing.table} /></div> : undefined}
           >
             <dl className="faq">
               {content.faq.map((f) => (

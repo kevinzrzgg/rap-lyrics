@@ -32,7 +32,7 @@ export default function ContactForm() {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, message }),
+        body: JSON.stringify({ email, message, path: "/contact/" }),
       });
       setStatus(response.ok ? ui.stored : ui.failed);
       if (response.ok) {
