@@ -48,7 +48,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
         <Section id="plans" level={1} title={content.h1} lead={content.heroText}>
           {primaryCta ? (
             <div className="cta-row">
-              <PayCta className="btn btn-primary" label="See the plans" note={false} />
+              <PayCta className="btn btn-primary" label={ENTRY_OFFER} note={false} />
             </div>
           ) : null}
         </Section>
@@ -67,14 +67,14 @@ export default function PricingPage({ content, config, route }: { content: PageC
                     <a className="btn btn-primary plan-cta" href="/">
                       Open the generator
                     </a>
-                  ) : item.title === "Pro" || item.title === "Pro yearly" ? (
+                  ) : item.title.startsWith("Pro") ? (
                     <>
                       <PayCta
                         className="btn btn-primary plan-cta"
                         label={ENTRY_OFFER}
-                        note={item.title === "Pro"}
+                        note={!item.title.startsWith("Pro yearly")}
                       />
-                      {item.title === "Pro" ? <OfferProof /> : null}
+                      {!item.title.startsWith("Pro yearly") ? <OfferProof /> : null}
                     </>
                   ) : null}
                 </article>
