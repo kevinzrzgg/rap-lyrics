@@ -9,7 +9,7 @@ export function ensureDb(env) {
     ready = (async () => {
       await env.DB.prepare(
         `CREATE TABLE IF NOT EXISTS shipsite_events (
-          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          id TEXT PRIMARY KEY,
           name TEXT NOT NULL,
           path TEXT NOT NULL DEFAULT '',
           ts TEXT NOT NULL,

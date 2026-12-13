@@ -57,7 +57,7 @@
     {
       "id": "change-a-line",
       "title": "Change a line, then use the tool",
-      "body": "Line 16 was flat. Rewritten: Still on the topic, two shoes and a plan. Same meaning, tighter ending, still clean. On this page, type your own topic, pick a style and a mood, and the rap lyrics tool writes an editable 16-bar verse plus a hook you can copy or download. No separate signup step sits between the example and the box."
+      "body": "Line 16 was flat. Rewritten: Still on the topic, two shoes and a plan. Same meaning, tighter ending, still clean. The example came from the tool above — give it your own topic and you can rework any bar the same way. No separate signup step sits between the example and the box."
     },
     {
       "id": "examples",
@@ -89,7 +89,7 @@
       "items": [
         {
           "title": "Clean is not a guarantee",
-          "body": "Clean mode filters most explicit language, not all of it. Read the verse before classroom or family use, or use the [Clean Rap Lyrics Generator](/clean-rap-lyrics/) for clean bars by default."
+          "body": "Not every explicit word is caught. Read the verse before classroom or family use, or use the [Clean Rap Lyrics Generator](/clean-rap-lyrics/) for clean bars by default."
         },
         {
           "title": "AI-generated words",

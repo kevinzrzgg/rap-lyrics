@@ -15,6 +15,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <a href="#main" className="skip-link">Skip to main content</a>
       <AnalyticsTags />
       <VisitBeacon />
       {children}
