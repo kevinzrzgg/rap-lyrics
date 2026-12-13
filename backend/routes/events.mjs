@@ -36,6 +36,10 @@ export async function handleEvents(request, env, ctx) {
       const path = typeof event.path === "string" ? event.path.slice(0, 256) : "";
       const occurred = typeof event.ts === "string" && event.ts ? event.ts.slice(0, 64) : new Date().toISOString();
       const sid = typeof event.sid === "string" ? event.sid.slice(0, 80) : "";
+      // The contract's id: "evt_" + 16 lowercase hex from the Worker's own CSPRNG.
+      const id =
+        "evt_" +
+        Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
       const props = JSON.stringify({
         ...(event.props && typeof event.props === "object" ? event.props : {}),
         ...(event.environment === "production" || event.environment === "preview"
@@ -43,9 +47,9 @@ export async function handleEvents(request, env, ctx) {
           : {}),
       });
       await env.DB.prepare(
-        "INSERT INTO shipsite_events (name, path, ts, props, sid, occurred_at) VALUES (?, ?, ?, ?, ?, ?)"
+        "INSERT INTO shipsite_events (id, name, path, ts, props, sid, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
       )
-        .bind(name, path, occurred, props, sid, occurred)
+        .bind(id, name, path, occurred, props, sid, occurred)
         .run();
     } catch (err) {
       // A missing table or a rejected insert is not a recorded visit.

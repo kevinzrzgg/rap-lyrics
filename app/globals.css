@@ -199,7 +199,14 @@ img { max-width: 100%; height: auto; display: block; }
   outline: 2px solid var(--accent); outline-offset: 1px;
 }
 .vg select:hover, #topic:hover { border-color: #8fa9ae; }
-.tool-frame { max-width: 900px; }
+/* The tool's card hangs into the gutter by its own padding+border (never more
+   than the gutter minus 6px), so the text inside starts on the same left edge
+   every other section of the page shares (frame.css content-start) instead of
+   29px further in — at 1440 exactly, and within the kit's tolerance everywhere. */
+.tool-frame {
+  max-width: 900px;
+  margin-left: calc(-1 * min(clamp(18px, 3vw, 28px) + 1px, var(--ss-gutter) - 6px));
+}
 .vg-picks { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
 .vg-picks .pick { min-width: 0; }
 .vg select { width: 100%; text-overflow: ellipsis; padding-inline: 8px; }

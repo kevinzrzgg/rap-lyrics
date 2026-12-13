@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { generateVerse, verseToText, cleanText, type StyleId, type MoodId, type VerseResult } from "@/lib/verse-engine";
+import { reportSiteEvent } from "@/lib/site-events";
 
 const ui = {
   topicLabel: "Topic or a sentence",
@@ -76,6 +77,9 @@ export default function VerseGenerator() {
     }
     setHint("");
     setState("working");
+    // The event record gets the start the moment it happens (finding: the
+    // preview's shipsite_events held page views only, no tool events).
+    reportSiteEvent("task_start", { tool: "rap-verse-generator", style, mood, clean });
     setPct(0);
     setStage(0);
     let p = 0;
@@ -88,6 +92,7 @@ export default function VerseGenerator() {
         setVerse(v);
         setBarsText(v.bars.map((b) => b.text).join("\n"));
         setState("result");
+        reportSiteEvent("task_complete", { tool: "rap-verse-generator", style, mood, clean, bars: v.bars.length });
         if (timer.current) window.clearInterval(timer.current);
         timer.current = null;
       } else {
@@ -143,6 +148,7 @@ export default function VerseGenerator() {
       ta.remove();
     }
     setCopied(true);
+    reportSiteEvent("export", { tool: "rap-verse-generator", format: "copy" });
     window.setTimeout(() => setCopied(false), 1400);
   }
 
@@ -159,6 +165,7 @@ export default function VerseGenerator() {
     a.click();
     a.remove();
     URL.revokeObjectURL(a.href);
+    reportSiteEvent("export", { tool: "rap-verse-generator", format: "txt" });
   }
 
   return (
