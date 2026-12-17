@@ -99,7 +99,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
         })}
         {content.faq?.length ? (
           <Section id="faq" title="Pricing questions">
-            <dl className="faq">
+            <dl className="faq" data-one-col="">
               {content.faq.map((f) => (
                 <div key={f.question} className="faq-item">
                   <dt>{f.question}</dt>
