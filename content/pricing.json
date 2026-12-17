@@ -1,18 +1,24 @@
 {
-  "title": "Rap Lyrics Generator Pricing – Free on Device, Pro Coming Soon",
-  "description": "Rap Lyrics Generator pricing: the verse on your device is free, no sign-up and no daily limit. The Pro full-song plan is coming soon.",
+  "title": "Rap Lyrics Generator Pricing – $9.99 Pro, Free on Device",
+  "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, or $89.99 a year. Secure Stripe checkout, cancel anytime.",
   "h1": "Rap Lyrics generator pricing",
   "heroText": "Rap Lyrics pricing is simple: the verse on your device is free, no sign-up and no daily limit, and Pro is for writers who want the whole song, written faster and with tighter rhymes.",
   "ctas": [
     {
-      "label": "Get Pro — $9.99/month",
+      "label": "Start Pro",
       "href": "/pricing/",
-      "primary": true
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
     },
     {
-      "label": "Get Pro — $9.99/month",
+      "label": "Start Pro yearly",
       "href": "/pricing/",
-      "primary": false
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
     }
   ],
   "sections": [
@@ -23,15 +29,15 @@
       "items": [
         {
           "title": "Free",
-          "body": "Write one 16-bar verse with a hook from your topic, style and mood. Six styles (boom-bap, trap, drill, conscious, melodic, battle) and six moods. Clean mode on by default. Edit the bars line by line, regenerate for a new version, then copy or download the verse as a .txt file — no watermark, no sign-in. Runs on your own device; the time it takes is shown as it works. $0."
+          "body": "Write one 16-bar verse with a hook from your topic, style and mood. Clean mode on by default. Edit, regenerate, copy and download, no watermark, no sign-in. Runs on your own device; the time it takes is shown as it works. $0."
         },
         {
           "title": "Pro – Recommended",
-          "body": "A full song in seconds: verses, hook and bridge written by a stronger cloud model. Tighter rhymes and a steadier flow than the on-device writer. Clean mode holds on every generation. Priority generation, first in line. 400 full-song generations a month at $9.99/month. Free stays $0: one 16-bar verse on your device, with no cloud generations. Edit and regenerate keep your previous version."
+          "body": "A full song in seconds: verses, hook and bridge written by a stronger cloud model. Tighter rhymes and a steadier flow than the on-device writer. Clean mode holds on every generation. Priority generation, first in line. 400 full-song generations a month. Edit and regenerate keep your previous version. $9.99 a month."
         },
         {
           "title": "Pro yearly",
-          "body": "Everything in Pro, billed once a year: $7.50 a month, save 25%, billed $89.99 yearly."
+          "body": "Everything in Pro, billed once a year: $7.50 a month, save 25%, billed $89.99 yearly. Cancel anytime, keep access to the end of the period."
         }
       ]
     },
@@ -103,63 +109,28 @@
         ],
         "lastCheckedAt": "2026-12-06"
       }
-    },
-    {
-      "id": "billing",
-      "title": "Billing at a glance",
-      "table": {
-        "caption": "Billing at a glance",
-        "columns": [
-          "Billing",
-          "How it works"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Renews",
-              "Automatically, at the price you signed up at"
-            ]
-          },
-          {
-            "cells": [
-              "Cancel",
-              "In your account, or by message through the contact page"
-            ]
-          },
-          {
-            "cells": [
-              "Refunds",
-              "A charge that went wrong (billed after cancelling, charged twice) is put right with your receipt. Used generations are not refundable on request."
-            ]
-          },
-          {
-            "cells": [
-              "One generation",
-              "One full-song output from the cloud model. The count resets at the start of each billing period."
-            ]
-          },
-          {
-            "cells": [
-              "Taxes",
-              "Prices are in USD. If tax applies where you are, Stripe shows it at checkout before you pay anything."
-            ]
-          }
-        ]
-      }
     }
   ],
   "faq": [
     {
+      "question": "How does billing work, and how do I cancel?",
+      "answer": "Pro renews automatically at the price you signed up at. Cancel anytime and you keep access to the end of the period you paid for. Cancellation happens in your account, or by message through the contact form."
+    },
+    {
+      "question": "What is refundable?",
+      "answer": "If a charge went wrong — billed after cancelling, charged twice — write through the contact form with your receipt and it will be put right. Used generations are not refundable on request."
+    },
+    {
+      "question": "What counts as one generation?",
+      "answer": "One full-song output from the cloud model counts as one. The count resets at the start of each billing period."
+    },
+    {
+      "question": "Are taxes included?",
+      "answer": "Prices are in USD. If tax applies where you are, Stripe shows it at checkout before you pay anything."
+    },
+    {
       "question": "Do my free verses use the Pro allowance?",
       "answer": "No. Verses written on your own device never touch the allowance, and they stay free either way. See the [terms of service](/terms/)."
-    },
-    {
-      "question": "Can I write clean lyrics for a class or for younger listeners?",
-      "answer": "Yes. The [Clean Rap Lyrics Generator](/clean-rap-lyrics/) is the same verse engine with clean mode already on — free, on your own device, no sign-up. For short, punchy bars instead of a full verse, the [Freestyle Rap Generator](/freestyle-rap-generator/) uses the same engine."
-    },
-    {
-      "question": "How much does a rap lyrics generator cost?",
-      "answer": "Most generators charge a subscription. This one prices simply: writing a verse on your own device is free, no sign-up and no daily limit. The Pro full-song plan opens later, at the monthly and yearly prices on the cards above."
     }
   ],
   "schema": {
@@ -201,26 +172,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do my free verses use the Pro allowance?",
+            "name": "How does billing work, and how do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Verses written on your own device never touch the allowance, and they stay free either way."
+              "text": "Pro renews automatically. Cancel anytime and you keep access to the end of the period you paid for."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I write clean lyrics for a class or for younger listeners?",
+            "name": "What is refundable?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The Clean Rap Lyrics Generator is the same verse engine with clean mode already on: free, on your own device, no sign-up."
+              "text": "Billing errors are put right through the contact form with your receipt. Used generations are not refundable on request."
             }
           },
           {
             "@type": "Question",
-            "name": "How much does a rap lyrics generator cost?",
+            "name": "What counts as one generation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Writing a verse on your own device is free, no sign-up and no daily limit. The Pro full-song plan opens later, at the monthly and yearly prices on the pricing page."
+              "text": "One full-song output from the cloud model. The count resets at the start of each billing period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are taxes included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prices are in USD. Any tax is shown at Stripe checkout before you pay."
             }
           }
         ]

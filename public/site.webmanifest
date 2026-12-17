@@ -1,7 +1,7 @@
 {
   "name": "Rap Lyrics",
   "short_name": "Rap Lyrics",
-  "description": "Turn one line into a rap verse with a title and hook. Runs in your browser, clean mode on by default, free with no daily cap, copy and download with no watermark. Pro unlocks full songs on the cloud.",
+  "description": "Turn one line into a rap verse with a title and hook. Runs in your browser, clean mode on by default, edit, copy and download free. Pro adds full songs on a stronger cloud model.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#1c2a2e",

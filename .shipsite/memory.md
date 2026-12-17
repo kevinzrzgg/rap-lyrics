@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-17 · 首页契约要点：空态工具为单列满宽（出结果才分栏，不留空列）；步骤编号用真实 ol 序号，禁自定义 CSS counter；主按钮 hover 加深到 #d9a520、按压 #b8860b+2px 下沉；字段描边 #6a8a92 保 3:1；hairline 分隔线全站禁用；空态不预置结果或下载控件；select 箭头行内 SVG 绘制。 — why: render t1 实测四条 blocking + 本轮复核再发现空列与计数器 0 两处；首页 renders_left=0 不能重画，规则全靠契约传给工程侧。 (from run_66f7f03e-61c-design)
 - 2026-12-07 · 首页渲染测得四条 blocking 已转为契约规则（未重渲染验证，首页 renders_left=0）：字段描边 #6a8a92 保 3:1；主按钮 hover 加深到 #e6b73a、按压加深到 #c9962b+2px 下沉（滤镜提亮量不到可测 ΔE）；working 态需 role=status 百分比+role=progressbar；error 时刻画在首屏（字段下方彩色提示+恢复动作）。工程侧照契约落地并由 build che — why: render t1 render measured_broken 实测四条；首页不能重画，只能靠契约 CSS 传递。 (from run_28c02eca-936-design)
 - 2026-12-06 · rap-lyrics 遗留：rap-verse-generator 的 jtbd 与 PRD 承诺逐字一致（296 字符），校验器同时要求 jtbd≤240，两者矛盾；修复点在构建阶段的 lib/site-config.json——把 runtimeRequirements.toolPromises[0] 与 jtbd 一起改写成 ≤240 的同一句话，多余细节移入页面文案，工具的 inputs/acceptance 不动。 — why: check_design 2026-12-06 连续两轮：jtbd 缩短判 promise-uncovered，逐字引用判 overlong；findings 明确指示改 lib/site-config.json，非契约字段。 (from run_f36ce4ce-a66-design)
 - 2026-12-06 · 首页 draft 首次渲染遗留：手机 390 页面曾 432px 溢出；修复规则已写入 visual_recipe.css（max-width:100%、overflow-wrap:anywhere、900px 以下结果区 order:1 置前），但首页不能重画（renders_left 0），工程侧按契约 CSS 落地。 — why: render t1.14 measured_broken 六条 blocking，本轮已全部转为文档规则，未重渲染验证。 (from run_1f9055f8-342-design)

@@ -27,37 +27,17 @@
         },
         {
           "title": "Choose style and mood",
-          "body": "Old school, boom bap, trap, drill, melodic or battle, then set the mood from hungry to hype."
+          "body": "Old school, boom bap, trap, drill or freestyle, then set the mood from laid-back to aggressive."
         },
         {
           "title": "Keep clean mode on",
-          "body": "Filtered by default. Turn it off when you want freer wordplay."
+          "body": "It filters most explicit language by default. Turn it off when you want freer wordplay."
         },
         {
           "title": "Edit and take it",
           "body": "Rewrite any bar, regenerate the whole verse, then copy it or download it as text. No watermark, no account."
         }
       ]
-    },
-    {
-      "id": "from-one-topic",
-      "title": "From one topic to a full verse",
-      "body": "A free rap lyrics generator is easier to trust when you can see the whole path: one ordinary line in, rap lyrics out, hook included. This walk-through uses the same shape the tool on this page writes: a topic, a style, a mood, then sixteen bars plus a hook you can edit, copy and download."
-    },
-    {
-      "id": "what-went-in",
-      "title": "What went in",
-      "body": "Topic: missed the last bus in the rain. Style: boom bap. Mood: tired, still stubborn. Clean mode: on. Nothing else was added. No character names, no extra plot, no swear list. That is the whole brief a visitor types before the verse starts."
-    },
-    {
-      "id": "sixteen-bars",
-      "title": "Sixteen bars plus a hook",
-      "body": "Hook: Rain on the glass, bus already gone / I keep the same pace, I still walk it home. Bars: 1. Corner light buzzing, my jacket is thin. 2. Schedule said twelve, the street says give in. 3. Puddle by the stop, my shoes take the hit. 4. Nobody waiting, so I stay in it. 5. Phone at two percent, no ride on the screen. 6. I count the blocks out instead of the scene. 7. Wind cuts the alley, I tuck in my chin. 8. Same tired shoulders, the walk still begins. 9. Storefronts go dark, one radio low. 10. Bass in the doorway, I match it and go. 11. Keys in my pocket, they knock like a metronome. 12. Wet steps, dry rhyme, I carry it home. 13. No chorus from traffic, just tires on the lane. 14. I write the next bar in the sound of the rain. 15. Porch light is on, I am later than planned. 16. Still on the topic: I got here on my own two hands. Hook again, then stop. Sixteen bars, one hook, still about the missed bus."
-    },
-    {
-      "id": "change-a-line",
-      "title": "Change a line, then use the tool",
-      "body": "Line 16 was flat. Rewritten: Still on the topic, two shoes and a plan. Same meaning, tighter ending, still clean. The example came from the tool above — give it your own topic and you can rework any bar the same way. No separate signup step sits between the example and the box."
     },
     {
       "id": "examples",
@@ -85,11 +65,11 @@
     {
       "id": "limitations",
       "title": "What to know before you use it",
-      "body": "Honest limits, so you know what you are holding. Writing a verse stays free; age and commercial-use rules are on the [terms of service](/terms/), and plans are compared on the [pricing page](/pricing/).",
+      "body": "Honest limits, so you know what you are holding.",
       "items": [
         {
           "title": "Clean is not a guarantee",
-          "body": "Not every explicit word is caught. Read the verse before classroom or family use, or use the [Clean Rap Lyrics Generator](/clean-rap-lyrics/) for clean bars by default."
+          "body": "Clean mode filters most explicit language, not all of it. Read the verse before classroom or family use."
         },
         {
           "title": "AI-generated words",
@@ -104,12 +84,25 @@
           "body": "This site writes words only. Making beats or recording vocals is a different job we do not take on here."
         }
       ]
+    },
+    {
+      "id": "go-pro",
+      "title": "Need the whole song?",
+      "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model — the details are on the [Pro pricing](/pricing/) page."
     }
   ],
   "faq": [
     {
       "question": "Does anything I type get uploaded?",
       "answer": "No. Your topic, style and mood stay in your browser, and the verse is written on your own device. Nothing is sent to a server. The [privacy policy](/privacy/) lists the few things a paid account does store."
+    },
+    {
+      "question": "Can I use the lyrics commercially?",
+      "answer": "The words are yours to edit and use, but they are AI-generated and may resemble other results. Review them carefully before releasing a track, and see the [terms of service](/terms/) for the details."
+    },
+    {
+      "question": "How old do I have to be to use it?",
+      "answer": "At least 13. The site does not knowingly collect anything from children under 13, and accounts on the paid plan are not offered to them."
     },
     {
       "question": "What does the Pro plan add?",
@@ -143,6 +136,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. Your topic, style and mood stay in your browser, and the verse is written on your own device. Nothing is sent to a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the lyrics commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The words are yours to edit and use, but they are AI-generated and may resemble other results. Review them carefully before releasing a track."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How old do I have to be to use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At least 13. The site does not knowingly collect anything from children under 13."
             }
           },
           {
