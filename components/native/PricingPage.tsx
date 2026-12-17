@@ -2,12 +2,23 @@ import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
-import PayCta from "@/components/site/PayCta";
 import BillingToggle from "@/components/site/BillingToggle";
 import OfferProof from "@/components/site/OfferProof";
 
 type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
+
+/** The tier id the checkout charges for a card: it bills exactly the card's shown price. */
+function planTier(plan: PlanItem): string {
+  if (plan.billing === "year") return "pro-annual";
+  return plan.price === "$19.99" ? "studio-monthly" : "pro-monthly";
+}
+
+/** The card's CTA leads with the offer it buys (Pro/Studio family, shown price, period). */
+function planOffer(plan: PlanItem): string {
+  const family = plan.title.replace(/ (monthly|yearly)$/, "");
+  return `Get ${family} — ${plan.price}${plan.billing === "year" ? "/year" : "/month"}`;
+}
 
 /** A facts table from the content: first column reads as row labels, every other cell carries its column's name for the phone restack. */
 function FactsTableBlock({ table }: { table: FactsTable }) {
@@ -33,10 +44,10 @@ function FactsTableBlock({ table }: { table: FactsTable }) {
 }
 
 /**
- * /pricing/ — four kinds of plan (Free, Pro, Studio, Credit Pack), Pro and
- * Studio with monthly and yearly cards behind one billing toggle. Free-first
- * launch: paid cards are honest "coming soon" controls, never checkout links;
- * the price each card shows is the contract's, with its billing period.
+ * /pricing/ — the plans (Free, Pro monthly, Pro yearly, Studio monthly) behind
+ * one billing toggle. Every paid card's CTA is its own checkout link
+ * (data-shipsite-checkout): /api/pay/checkout charges exactly the price the
+ * card shows, with the card's billing period.
  */
 export default function PricingPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const plansSection = content.sections.find((s) => s.id === "plans");
@@ -76,7 +87,14 @@ export default function PricingPage({ content, config, route }: { content: PageC
                       ) : (
                         <>
                           {!plan.title.startsWith("Pro yearly") ? <OfferProof /> : null}
-                          <PayCta label="Coming soon" note={false} />
+                          <a
+                            className="btn btn-primary plan-cta"
+                            href={`/api/pay/checkout?plan=${planTier(plan)}`}
+                            data-shipsite-checkout
+                            data-product={planTier(plan)}
+                          >
+                            {planOffer(plan)}
+                          </a>
                         </>
                       )}
                     </article>

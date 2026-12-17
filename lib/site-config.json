@@ -773,9 +773,9 @@
       "From a one-line topic plus chosen style, mood and clean toggle, generate on the visitor's device a rap piece with a title, hook and editable, copyable bars"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1005,13 +1005,6 @@
     }
   ],
   "footerNote": "Rap Lyrics is an independent site run by its owner. Verses are AI-written, and clean mode filters most, not all, explicit language — read a verse before classroom use. Questions reach the owner through the Contact page.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-X625EZ30DD",
     "clarity": "zuh493903m",
