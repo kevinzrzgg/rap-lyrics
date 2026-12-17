@@ -117,6 +117,27 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // In production the site lives on its own domain (NEXT_PUBLIC_SITE_URL,
+    // raplyrics.org). The worker's workers.dev host would then duplicate every
+    // page under a second origin, so a request there is moved with 301 to the
+    // same path on the real origin (308 keeps the method for anything else,
+    // like the webhook POSTs). The preview never redirects.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      let host = "";
+      let target = null;
+      try { host = new URL(request.url).hostname.toLowerCase(); } catch { /* unparsable: serve */ }
+      try { target = new URL(env.NEXT_PUBLIC_SITE_URL).hostname.toLowerCase(); } catch { target = null; }
+      const movedToDomain = target && host !== target && (host === "workers.dev" || host.endsWith(".workers.dev"));
+      if (movedToDomain) {
+        const url = new URL(request.url);
+        const siteUrl = new URL(env.NEXT_PUBLIC_SITE_URL);
+        url.protocol = siteUrl.protocol;
+        url.hostname = target;
+        url.port = siteUrl.port;
+        const location = url.toString();
+        return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: location, "Cache-Control": "public, max-age=3600" } });
+      }
+    }
     const pathname = new URL(request.url).pathname;
     if (pathname === "/api" || pathname.startsWith("/api/")) {
       const response = await handleApi(request, env);
