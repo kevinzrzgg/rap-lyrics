@@ -93,7 +93,7 @@
   "faq": [
     {
       "question": "How does billing work, and how do I cancel?",
-      "answer": "Pro and Studio renew automatically at the price you signed up at. Cancel anytime from your account or by message through the contact form, and you keep access to the end of the period you paid for."
+      "answer": "Pro and Studio renew automatically at the price you signed up at. Cancel anytime in the billing portal — the Manage subscription link in the billing section above — or by message through the contact form, and you keep access to the end of the period you paid for."
     },
     {
       "question": "What is refundable?",
@@ -134,7 +134,7 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "How does billing work, and how do I cancel?", "acceptedAnswer": { "@type": "Answer", "text": "Pro and Studio renew automatically at the price you signed up at. Cancel anytime and you keep access to the end of the period you paid for." } },
+          { "@type": "Question", "name": "How does billing work, and how do I cancel?", "acceptedAnswer": { "@type": "Answer", "text": "Pro and Studio renew automatically at the price you signed up at. Cancel anytime in the billing portal, reached from the Manage subscription link in the pricing page's billing section, and you keep access to the end of the period you paid for." } },
           { "@type": "Question", "name": "What is refundable?", "acceptedAnswer": { "@type": "Answer", "text": "Billing errors are put right through the contact form with your receipt. Used generations are not refundable on request." } },
           { "@type": "Question", "name": "What counts as one generation?", "acceptedAnswer": { "@type": "Answer", "text": "One full-song output from the cloud model. A subscription's count resets at the start of each billing period." } },
           { "@type": "Question", "name": "Are taxes included?", "acceptedAnswer": { "@type": "Answer", "text": "Prices are in USD. Any tax is shown at Waffo checkout before you pay." } },

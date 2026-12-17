@@ -92,6 +92,12 @@ export default function PricingPage({ content, config, route }: { content: PageC
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body} band={section.id === "comparison"}>
                 <FactsTableBlock table={section.table} />
+                {section.id === "billing" ? (
+                  <p>
+                    Already on a paid plan? Manage or cancel it in the billing portal:{" "}
+                    <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage subscription</a>
+                  </p>
+                ) : null}
               </Section>
             );
           }
