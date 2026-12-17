@@ -3,448 +3,256 @@
   "description": "Turn one line into a rap verse with a title and hook. Runs in your browser, clean mode on by default, edit, copy and download free. Pro adds full songs on a stronger cloud model.",
   "brandName": "Rap Lyrics",
   "domain": "rap-lyrics.shipsite-preview.dev",
+  "publicDomain": "raplyrics.org",
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Free Rap Lyrics Generator – Clean, No Sign-Up | Rap Lyrics",
-    "description": "Type a topic, get a 16-bar verse with a hook, free on your own device. Clean mode on by default, no sign-up, no daily limit. Edit, copy and download free.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Lyrics Generator",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "c2ecb60d0c5980b1fdb220cd8eaefa0fcb468ccc0070c61eb56b1319d6543a54",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:462e04099d6280c92ea0c9f16bc01cc896ea9e3315721c0f19ba8a86bbf5396f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Rap Lyrics Generator Pricing – $9.99 Pro, Free on Device",
-    "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, or $89.99 a year. Cancel anytime.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "e45f2ea04b0bcf79e051e2e8dc15117591ff97f2c5b150e0c93c8e73a15c2a53",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:527247b7df9dad793ceb61de2cc87efdff8f996aa69ca9cc11910b5af6ee284a",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Rap Lyrics",
-    "description": "What Rap Lyrics collects: nothing on the free device path, an account email and payment reference on Pro, and how to reach us about your data.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a3d246369a7995cd5bf0cf6f8e91aa24b7b26252eced21b3667d625eb487f3a7",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Rap Lyrics",
-    "description": "The rules for using Rap Lyrics: who may use it, what the AI-generated output is and is not, billing, cancellation and refunds.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c049b5471f797489ca5255d7872d5cc30c6e04d06b090230efce74587536cfa7",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact – Rap Lyrics",
-    "description": "Write to Rap Lyrics about a result that looks wrong, a billing question, a feature idea or a privacy request. Independent site run by its owner.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "637359fda38988c3ef994799113310c39acc08b3b69ae874768c0b068e70199a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c034943f5b82d36e507c8a5b8de7121591c6dc038e944b098bff1768bf5aa021",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Rap Lyrics Generator – Clean, No Sign-Up | Rap Lyrics",
+      "description": "Type a topic, get a 16-bar verse with a hook, free on your own device. Clean mode on by default, no sign-up, no daily limit. Edit, copy and download free.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Lyrics Generator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "c2ecb60d0c5980b1fdb220cd8eaefa0fcb468ccc0070c61eb56b1319d6543a54",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:462e04099d6280c92ea0c9f16bc01cc896ea9e3315721c0f19ba8a86bbf5396f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Rap Lyrics Generator Pricing – $9.99 Pro, Free on Device",
+      "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, or $89.99 a year. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "e45f2ea04b0bcf79e051e2e8dc15117591ff97f2c5b150e0c93c8e73a15c2a53",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:527247b7df9dad793ceb61de2cc87efdff8f996aa69ca9cc11910b5af6ee284a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Rap Lyrics",
+      "description": "What Rap Lyrics collects: nothing on the free device path, an account email and payment reference on Pro, and how to reach us about your data.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a3d246369a7995cd5bf0cf6f8e91aa24b7b26252eced21b3667d625eb487f3a7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Rap Lyrics",
+      "description": "The rules for using Rap Lyrics: who may use it, what the AI-generated output is and is not, billing, cancellation and refunds.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c049b5471f797489ca5255d7872d5cc30c6e04d06b090230efce74587536cfa7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact – Rap Lyrics",
+      "description": "Write to Rap Lyrics about a result that looks wrong, a billing question, a feature idea or a privacy request. Independent site run by its owner.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "637359fda38988c3ef994799113310c39acc08b3b69ae874768c0b068e70199a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c034943f5b82d36e507c8a5b8de7121591c6dc038e944b098bff1768bf5aa021",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    }
+  ],
   "nav": [
-  {
-    "label": "Lyrics Generator",
-    "href": "/"
-  }
-],
+    {
+      "label": "Lyrics Generator",
+      "href": "/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#1c2a2e",
-  "surface": "#26373b",
-  "text": "#edf1f0",
-  "accent": "#f2c445",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One dark workbench column down the page: the tool first, the",
-  "navigationModel": "Header holds the mark and three grouped links (Lyrics Genera",
-  "heroComposition": "One compact Anton line that reads as the tool's title, then",
-  "radiusFamily": "14px on the tool card and photographs, 10px on buttons and f",
-  "buttonGeometry": "48px tall, 10px corners, one flat amber fill with dark ink l",
-  "surfaceTreatment": "Panels sit one tone step above the petrol ground (#26373b on",
-  "backgroundTexture": "None: a flat petrol field; the only drawn marks are the rhym",
-  "dataDisplay": "The result is a rhyme sheet: a title line, HOOK, numbered ba",
-  "iconLanguage": "No icon tiles; a single-weight 2px line drawn only where a c",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "examples",
-    "limitations",
-    "go-pro",
-    "faq",
-    "hand-back"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the rhyme sheet enters with a short fade-and-rise when its s",
-    "the working state shows a named stage line plus one progress",
-    "buttons answer hover by deepening and press by a 2px sink"
-  ],
-  "typeScale": 1.45,
-  "headingWeight": 400,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#1c2a2e",
     "surface": "#26373b",
     "text": "#edf1f0",
     "accent": "#f2c445",
-    "secondary": "#a9bcba",
-    "gradient": {
-      "angle": 195,
-      "from": "#363c31",
-      "to": "#5c5835"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One dark workbench column down the page: the tool first, the",
+    "navigationModel": "Header holds the mark and three grouped links (Lyrics Genera",
+    "heroComposition": "One compact Anton line that reads as the tool's title, then",
+    "radiusFamily": "14px on the tool card and photographs, 10px on buttons and f",
+    "buttonGeometry": "48px tall, 10px corners, one flat amber fill with dark ink l",
+    "surfaceTreatment": "Panels sit one tone step above the petrol ground (#26373b on",
+    "backgroundTexture": "None: a flat petrol field; the only drawn marks are the rhym",
+    "dataDisplay": "The result is a rhyme sheet: a title line, HOOK, numbered ba",
+    "iconLanguage": "No icon tiles; a single-weight 2px line drawn only where a c",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "examples",
+      "limitations",
+      "go-pro",
+      "faq",
+      "hand-back"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the rhyme sheet enters with a short fade-and-rise when its s",
+      "the working state shows a named stage line plus one progress",
+      "buttons answer hover by deepening and press by a 2px sink"
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 400,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#1c2a2e",
+      "surface": "#26373b",
+      "text": "#edf1f0",
+      "accent": "#f2c445",
+      "secondary": "#a9bcba",
+      "gradient": {
+        "angle": 195,
+        "from": "#363c31",
+        "to": "#5c5835"
+      },
+      "font": "'Schibsted Grotesk',system-ui,sans-serif",
+      "headingFont": "'Anton','Schibsted Grotesk',sans-serif"
     },
-    "font": "'Schibsted Grotesk',system-ui,sans-serif",
-    "headingFont": "'Anton','Schibsted Grotesk',sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "cards": "titled paragraphs on the surface tone, no icons, no borders",
-    "steps": "plain numbers at text size, one sentence each",
-    "faq": "question in body-bold, answer in reading text, no boxes, ite",
-    "media": "framed photograph at column width, credit in small quiet typ",
-    "actions": "one filled button using the tool's own verb, anchored to thi"
-  },
-  "aestheticDirection": "late-night writing desk",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "cards": "titled paragraphs on the surface tone, no icons, no borders",
+      "steps": "plain numbers at text size, one sentence each",
+      "faq": "question in body-bold, answer in reading text, no boxes, ite",
+      "media": "framed photograph at column width, credit in small quiet typ",
+      "actions": "one filled button using the tool's own verb, anchored to thi"
     },
-    "headingTracking": "0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "One line in, sixteen bars out.",
-    "lede": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "late-night writing desk",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1
       },
-      {
-        "type": "hero",
-        "variant": "one compact Anton line that reads as the tool's title, nothi",
-        "source": "h1",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "one workbench card one tone step above the ground: input col",
-        "label": "Lyrics generator",
-        "capability": "rap-verse-generator"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "plain numbers at text size, one sentence each, no icons",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "framed photograph at column width, credit in small quiet typ",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "variant": "titled paragraphs on the surface tone, no icons",
-        "source": "examples"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "limitations"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "framed photograph at column width, one caption line",
-                "source": "limitations"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "source": "go-pro",
-        "emphasis": "quiet"
-      },
-      {
-        "type": "faq",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "one filled button using the tool's own verb, anchored to #to",
-        "source": "go-pro"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact line naming pricing, with the one-line reassuran",
-          "source": "h1",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan cards side by side at 1440: Free quieter, Pro hig",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "two comparison columns, tabular figures, the Pro column tint",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "one filled button saying Start Pro, anchored to the plan car",
-          "source": "plans"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "One line in, sixteen bars out.",
+      "lede": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "h1",
-          "emphasis": "lead"
-        },
-        {
-          "type": "form",
-          "variant": "message form first, fields stacked, one status line under th",
-          "capability": "contact-message",
-          "children": [
-            {
-              "type": "input",
-              "label": "Your name",
-              "name": "name"
-            },
-            {
-              "type": "input",
-              "label": "Your email",
-              "name": "email",
-              "required": true,
-              "inputType": "email"
-            },
-            {
-              "type": "textarea",
-              "label": "Your message",
-              "name": "message",
-              "required": true
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "source": "what-to-write"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-cannot-help-with"
-        },
-        {
-          "type": "media",
-          "variant": "framed photograph at column width, credit in small quiet typ",
-          "source": "what-to-write"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -540,455 +348,677 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line naming pricing, with the one-line reassuran",
+            "source": "h1",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan cards side by side at 1440: Free quieter, Pro hig",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "two comparison columns, tabular figures, the Pro column tint",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one filled button saying Start Pro, anchored to the plan car",
+            "source": "plans"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "h1",
+            "emphasis": "lead"
+          },
+          {
+            "type": "form",
+            "variant": "message form first, fields stacked, one status line under th",
+            "capability": "contact-message",
+            "children": [
+              {
+                "type": "input",
+                "label": "Your name",
+                "name": "name"
+              },
+              {
+                "type": "input",
+                "label": "Your email",
+                "name": "email",
+                "required": true,
+                "inputType": "email"
+              },
+              {
+                "type": "textarea",
+                "label": "Your message",
+                "name": "message",
+                "required": true
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cannot-help-with"
+          },
+          {
+            "type": "media",
+            "variant": "framed photograph at column width, credit in small quiet typ",
+            "source": "what-to-write"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact Anton line that reads as the tool's title, nothi",
+            "source": "h1",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one workbench card one tone step above the ground: input col",
+            "label": "Lyrics generator",
+            "capability": "rap-verse-generator"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "plain numbers at text size, one sentence each, no icons",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "framed photograph at column width, credit in small quiet typ",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "titled paragraphs on the surface tone, no icons",
+            "source": "examples"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limitations"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "framed photograph at column width, one caption line",
+                    "source": "limitations"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "go-pro",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one filled button using the tool's own verb, anchored to #to",
+            "source": "go-pro"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Send a message",
-    "summary": "Trims and tidies the visitor's message text before it is handed to the contact form.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
-      ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message goes to the site owner's inbox through the site's own form handler; nothing else is stored.",
-    "inputs": [
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true,
-        "multiline": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Tidied message"
-      }
-    ],
-    "states": {
-      "idle": "The form waits with its fields empty.",
-      "working": "The send button reads Sending.",
-      "success": "A status line confirms the message was sent.",
-      "error": "The status line names what went wrong and how to retry.",
-      "empty": "The send action stays not-ready until a message is typed."
-    },
-    "validation": [
-      {
-        "id": "message-required",
-        "rule": "message must not be empty after trimming",
-        "message": "Write a line or two so we know what you need."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "Plain text only."
-    },
-    "telemetry": [
-      "task-start"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "rap-verse-generator",
-    "title": "Rap Lyrics Generator",
-    "jtbd": "From a one-line topic plus chosen style, mood and clean toggle, generate on the visitor's device a rap piece with a title, hook and editable, copyable bars",
-    "inputs": [
-      {
-        "id": "topic",
-        "kind": "text",
-        "label": "Topic or a sentence",
-        "placeholder": "grinding at a night job to fund my music",
-        "required": true,
-        "multiline": true,
-        "typical": {
+    {
+      "id": "contact-message",
+      "title": "Send a message",
+      "summary": "Trims and tidies the visitor's message text before it is handed to the contact form.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes to the site owner's inbox through the site's own form handler; nothing else is stored.",
+      "inputs": [
+        {
+          "id": "message",
           "kind": "text",
-          "profile": "one line, 3-15 words, a feeling, a day or a story"
+          "label": "Your message",
+          "required": true,
+          "multiline": true
         }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Tidied message"
+        }
+      ],
+      "states": {
+        "idle": "The form waits with its fields empty.",
+        "working": "The send button reads Sending.",
+        "success": "A status line confirms the message was sent.",
+        "error": "The status line names what went wrong and how to retry.",
+        "empty": "The send action stays not-ready until a message is typed."
       },
-      {
-        "id": "style",
-        "kind": "select",
-        "label": "Style",
-        "required": true,
-        "options": [
-          {
-            "value": "boom-bap",
-            "label": "Boom bap"
-          },
-          {
-            "value": "trap",
-            "label": "Trap"
-          },
-          {
-            "value": "drill",
-            "label": "Drill"
-          },
-          {
-            "value": "conscious",
-            "label": "Conscious"
-          },
-          {
-            "value": "melodic",
-            "label": "Melodic"
-          },
-          {
-            "value": "battle-rap",
-            "label": "Battle rap"
-          }
-        ]
+      "validation": [
+        {
+          "id": "message-required",
+          "rule": "message must not be empty after trimming",
+          "message": "Write a line or two so we know what you need."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "Plain text only."
       },
-      {
-        "id": "mood",
-        "kind": "select",
-        "label": "Mood",
-        "required": true,
-        "options": [
-          {
-            "value": "hungry",
-            "label": "Hungry"
-          },
-          {
-            "value": "confident",
-            "label": "Confident"
-          },
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "reflective",
-            "label": "Reflective"
-          },
-          {
-            "value": "hype",
-            "label": "Hype"
+      "telemetry": [
+        "task-start"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "rap-verse-generator",
+      "title": "Rap Lyrics Generator",
+      "jtbd": "From a one-line topic plus chosen style, mood and clean toggle, generate on the visitor's device a rap piece with a title, hook and editable, copyable bars",
+      "inputs": [
+        {
+          "id": "topic",
+          "kind": "text",
+          "label": "Topic or a sentence",
+          "placeholder": "grinding at a night job to fund my music",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "one line, 3-15 words, a feeling, a day or a story"
           }
-        ]
+        },
+        {
+          "id": "style",
+          "kind": "select",
+          "label": "Style",
+          "required": true,
+          "options": [
+            {
+              "value": "boom-bap",
+              "label": "Boom bap"
+            },
+            {
+              "value": "trap",
+              "label": "Trap"
+            },
+            {
+              "value": "drill",
+              "label": "Drill"
+            },
+            {
+              "value": "conscious",
+              "label": "Conscious"
+            },
+            {
+              "value": "melodic",
+              "label": "Melodic"
+            },
+            {
+              "value": "battle-rap",
+              "label": "Battle rap"
+            }
+          ]
+        },
+        {
+          "id": "mood",
+          "kind": "select",
+          "label": "Mood",
+          "required": true,
+          "options": [
+            {
+              "value": "hungry",
+              "label": "Hungry"
+            },
+            {
+              "value": "confident",
+              "label": "Confident"
+            },
+            {
+              "value": "dark",
+              "label": "Dark"
+            },
+            {
+              "value": "reflective",
+              "label": "Reflective"
+            },
+            {
+              "value": "hype",
+              "label": "Hype"
+            }
+          ]
+        },
+        {
+          "id": "clean",
+          "kind": "select",
+          "label": "Clean version",
+          "required": true,
+          "options": [
+            {
+              "value": "on",
+              "label": "On — no profanity"
+            },
+            {
+              "value": "off",
+              "label": "Off — freer wordplay"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Lyrics sheet",
+        "description": "A titled rhyme sheet: title line, HOOK section and numbered verse bars, each bar with its syllable count at the line end and rhymes highlighted; editable in place, copyable and downloadable as .txt wi"
       },
-      {
-        "id": "clean",
-        "kind": "select",
-        "label": "Clean version",
-        "required": true,
-        "options": [
-          {
-            "value": "on",
-            "label": "On — no profanity"
+      "acceptance": [
+        {
+          "id": "basic-verse",
+          "given": {
+            "topic": "grinding at a night job to fund my music",
+            "style": "Boom bap",
+            "mood": "Hungry",
+            "clean": "On — no profanity"
           },
-          {
-            "value": "off",
-            "label": "Off — freer wordplay"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "HOOK"
+            },
+            {
+              "kind": "contains",
+              "value": "night"
+            },
+            {
+              "kind": "not-contains",
+              "value": "fuck"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "second-style",
+          "given": {
+            "topic": "first day in a new city, no friends yet",
+            "style": "Drill",
+            "mood": "Dark",
+            "clean": "On — no profanity"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "HOOK"
+            },
+            {
+              "kind": "contains",
+              "value": "city"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "whitespace-topic",
+          "given": {
+            "topic": "  ",
+            "style": "Boom bap",
+            "mood": "Hungry",
+            "clean": "On — no profanity"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Add a topic"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The topic, style, mood and written bars stay in the visitor's browser; nothing is uploaded on the free path."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "From a one-line topic plus chosen style, mood and clean toggle, generate on the visitor's device a rap piece with a title, hook and editable, copyable bars"
     ],
-    "output": {
-      "label": "Lyrics sheet",
-      "description": "A titled rhyme sheet: title line, HOOK section and numbered verse bars, each bar with its syllable count at the line end and rhymes highlighted; editable in place, copyable and downloadable as .txt wi"
-    },
-    "acceptance": [
-      {
-        "id": "basic-verse",
-        "given": {
-          "topic": "grinding at a night job to fund my music",
-          "style": "Boom bap",
-          "mood": "Hungry",
-          "clean": "On — no profanity"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "HOOK"
-          },
-          {
-            "kind": "contains",
-            "value": "night"
-          },
-          {
-            "kind": "not-contains",
-            "value": "fuck"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "second-style",
-        "given": {
-          "topic": "first day in a new city, no friends yet",
-          "style": "Drill",
-          "mood": "Dark",
-          "clean": "On — no profanity"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "HOOK"
-          },
-          {
-            "kind": "contains",
-            "value": "city"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "whitespace-topic",
-        "given": {
-          "topic": "  ",
-          "style": "Boom bap",
-          "mood": "Hungry",
-          "clean": "On — no profanity"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Add a topic"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The topic, style, mood and written bars stay in the visitor's browser; nothing is uploaded on the free path."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["From a one-line topic plus chosen style, mood and clean toggle, generate on the visitor's device a rap piece with a title, hook and editable, copyable bars"],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "870dd9642c05b8291cebf498ffaa7bd4bd33086264b256c8ab2db6fd33ec510b",
   "assetPlan": [
-  {
-    "path": "/images/hero-writer.png",
-    "subject": "A writer drafting bars in a notebook with a pen",
-    "purpose": "",
-    "alt": "A writer drafting bars in a notebook",
-    "source": "https://images.pexels.com/photos/8626375/pexels-photo-8626375.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/person-writing-in-notebook-8626375/",
-    "license": "pexels-license",
-    "attribution": "cottonbro studio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "limitations",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set at the limitations column's width in a 14px-radius frame, credit in small quiet type beneath; the muted warm-dark photo sits naturally on the petrol ground",
-    "caption": "Written on the machine you are using: your bars stay on your device."
-  },
-  {
-    "path": "/images/cypher-session.jpg",
-    "subject": "A rapper performing into a microphone in a dark venue",
-    "purpose": "",
-    "alt": "A rapper performing into a microphone in a dark venue",
-    "source": "https://images.pexels.com/photos/3656773/pexels-photo-3656773.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/man-wearing-hoodie-while-performing-in-front-of-audience-3656773/",
-    "license": "pexels-license",
-    "attribution": "Zachary DeBottis via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set beside the how-it-works steps at column width in a 14px-radius frame; its dark blue-teal palette is the ground the design was chosen against.",
-    "caption": "The sound each style is written to ride."
-  },
-  {
-    "path": "/images/contact-desk.jpg",
-    "subject": "A hand writing with a dip pen on paper, ink bottles beside",
-    "purpose": "",
-    "alt": "A hand writing on paper with a dip pen",
-    "source": "https://images.pexels.com/photos/7333517/pexels-photo-7333517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-paper-7333517/",
-    "license": "pexels-license",
-    "attribution": "MART PRODUCTION via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "what-to-write",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Framed photograph below the what-to-write cards at column width, credit in small quiet type."
-  },
-  {
-    "path": "/images/entities/cmp-price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-output.svg",
-    "subject": "Output",
-    "purpose": "",
-    "alt": "Output",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-output",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-writer.svg",
-    "subject": "Writer",
-    "purpose": "",
-    "alt": "Writer",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-writer",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-allowance.svg",
-    "subject": "Monthly allowance",
-    "purpose": "",
-    "alt": "Monthly allowance",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-allowance",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-clean.svg",
-    "subject": "Clean mode",
-    "purpose": "",
-    "alt": "Clean mode",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-clean",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-cancel.svg",
-    "subject": "Cancel",
-    "purpose": "",
-    "alt": "Cancel",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-cancel",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-writer.png",
+      "subject": "A writer drafting bars in a notebook with a pen",
+      "purpose": "",
+      "alt": "A writer drafting bars in a notebook",
+      "source": "https://images.pexels.com/photos/8626375/pexels-photo-8626375.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-writing-in-notebook-8626375/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "limitations",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set at the limitations column's width in a 14px-radius frame, credit in small quiet type beneath; the muted warm-dark photo sits naturally on the petrol ground",
+      "caption": "Written on the machine you are using: your bars stay on your device."
+    },
+    {
+      "path": "/images/cypher-session.jpg",
+      "subject": "A rapper performing into a microphone in a dark venue",
+      "purpose": "",
+      "alt": "A rapper performing into a microphone in a dark venue",
+      "source": "https://images.pexels.com/photos/3656773/pexels-photo-3656773.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-wearing-hoodie-while-performing-in-front-of-audience-3656773/",
+      "license": "pexels-license",
+      "attribution": "Zachary DeBottis via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set beside the how-it-works steps at column width in a 14px-radius frame; its dark blue-teal palette is the ground the design was chosen against.",
+      "caption": "The sound each style is written to ride."
+    },
+    {
+      "path": "/images/contact-desk.jpg",
+      "subject": "A hand writing with a dip pen on paper, ink bottles beside",
+      "purpose": "",
+      "alt": "A hand writing on paper with a dip pen",
+      "source": "https://images.pexels.com/photos/7333517/pexels-photo-7333517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-paper-7333517/",
+      "license": "pexels-license",
+      "attribution": "MART PRODUCTION via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "what-to-write",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed photograph below the what-to-write cards at column width, credit in small quiet type."
+    },
+    {
+      "path": "/images/entities/cmp-price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-output.svg",
+      "subject": "Output",
+      "purpose": "",
+      "alt": "Output",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-output",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-writer.svg",
+      "subject": "Writer",
+      "purpose": "",
+      "alt": "Writer",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-writer",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-allowance.svg",
+      "subject": "Monthly allowance",
+      "purpose": "",
+      "alt": "Monthly allowance",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-allowance",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-clean.svg",
+      "subject": "Clean mode",
+      "purpose": "",
+      "alt": "Clean mode",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-clean",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-cancel.svg",
+      "subject": "Cancel",
+      "purpose": "",
+      "alt": "Cancel",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-cancel",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": "::root{--background:#1c2a2e;--surface:#26373b;--text:#edf1f0;--accent:#f2c445;--secondary:#a9bcba;--line:#6a8a92;--radius:14px;--radius-small:10px;--on-accent:#1a1e20}\n:root{--background:#1c2a2e;--surface:#26373b;--text:#edf1f0;--accent:#f2c445;--secondary:#a9bcba;--line:#6a8a92;--radius:14px;--radius-small:10px;--on-accent:#1a1e20}\nhtml,body{max-width:100%;overflow-x:hidden;overflow-wrap:anywhere;margin:0}\nbody{background:var(--background);color:var(--text);font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.65}\nh1,h2,h3{font-family:'Anton','Schibsted Grotesk',sans-serif;font-weight:400;line-height:1.1;letter-spacing:.01em;text-wrap:balance}\n \nh1{font-size:clamp(2.4rem,5vw,3.2rem)}\nh2{font-size:2rem}\nh3{font-size:1.25rem}\n.small{font-size:14px}\na{color:var(--accent)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\nimg{max-width:100%;display:block}\n \n.field{width:100%;background:var(--background);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-small);padding:11px 14px;font:inherit;min-height:48px}\n.field:hover{border-color:#8aa9b0}\ntextarea.field{min-height:88px;resize:vertical}\nselect.field{appearance:none;padding-right:36px}\n \ninput[type='checkbox']{accent-color:var(--accent);width:20px;height:20px}\ninput[type='range']{accent-color:var(--accent)}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-small);min-height:48px;min-width:180px;padding:12px 32px;font:inherit;font-weight:700;cursor:pointer;transition:filter .15s ease,transform .1s ease}\n.ss-primary:hover{background:#d9a520;box-shadow:0 3px 0 #b8860b}\n.ss-primary:active{background:#b8860b;box-shadow:none;transform:translateY(2px)}\n.ss-primary[aria-disabled='true']{filter:saturate(.4) brightness(.75);cursor:not-allowed;box-shadow:none}\n.ss-secondary{background:transparent;color:var(--text);border:2px solid var(--secondary);border-radius:var(--radius-small);min-height:44px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}\n.ss-secondary:hover{border-color:var(--text);color:var(--accent);background:#31444a}\n.ss-secondary:active{background:#3a5058;border-color:var(--accent);transform:translateY(2px)}\n.ss-tool{background:var(--surface);border-radius:var(--radius);padding:24px}\n \nhtml[data-state='empty'] .state-working,html[data-state='empty'] .state-done,html[data-state='working'] .state-empty,html[data-state='working'] .state-done,html[data-state='done'] .state-empty,html[data-state='done'] .state-working{display:none}\n.state-done .sheet,.state-working{animation:rise .3s cubic-bezier(.3,0,.2,1)}\n@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n.field-hint{color:var(--secondary);font-size:14px}\n.field-hint.error{color:var(--accent)}\n@media (max-width:900px){.ss-tool-body[data-split] .ss-tool-part:last-child{order:1}.ss-primary,.ss-secondary{width:100%}.ss-header-nav{display:none}.ss-menu-btn{display:inline-flex}}\n@media (min-width:901px){.ss-menu-btn{display:none}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "rap-verse-generator"
+    "executableCapabilityIds": [
+      "contact-message",
+      "rap-verse-generator"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Anton&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anton&display=swap"],
   "ogImage": "/images/hero-writer.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Rap Lyrics Generator",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Rap Lyrics Generator",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Rap Lyrics is an independent site run by its owner. Verses are AI-written, and clean mode filters most, not all, explicit language — read a verse before classroom use. Questions reach the owner through the Contact page.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   },
-  {
-    "title": "Help",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
+  "analyticsTags": {
+    "ga4": "G-X625EZ30DD",
+    "clarity": "zuh493903m",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "raplyrics.org"
+    }
   },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      }
-    ]
-  }
-],
-  "footerNote": "Rap Lyrics is an independent site run by its owner. Verses are AI-written, and clean mode filters most, not all, explicit language — read a verse before classroom use. Questions reach the owner through the Contact page."
+  "googleSiteVerification": "gCZoNMdyz_qBT11sl64ptq5RiVT2wReKGsJ1CcSbej8"
 }

@@ -142,6 +142,10 @@ export type SiteConfig = {
   description: string;
   brandName: string;
   domain: string;
+  /** The owner's bound custom domain, once its zone serves the production
+   *  Worker. A production build falls back to it for canonical/og/sitemap
+   *  URLs when no build-time NEXT_PUBLIC_SITE_URL is set. */
+  publicDomain?: string;
   language: string;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */
@@ -235,6 +239,14 @@ export function siteOrigin(): string {
     } catch {
       // Fall through to the contract domain when the build-time override is invalid.
     }
+  }
+  // A production build gets the owner's bound custom domain (the same origin
+  // the production Worker serves), so a release compiled without the build-time
+  // NEXT_PUBLIC_SITE_URL still bakes raplyrics.org canonical/og/sitemap URLs
+  // instead of the deploy host's workers.dev address. Preview builds keep the
+  // contract preview domain.
+  if (process.env.NEXT_PUBLIC_BUILD_ENV === "production" && siteConfig.publicDomain) {
+    return `https://${siteConfig.publicDomain}`;
   }
   return `https://${siteConfig.domain}`;
 }
