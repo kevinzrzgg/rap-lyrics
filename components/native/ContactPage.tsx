@@ -1,5 +1,5 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
-import { Section, Points } from "@/components/Layout";
+import { Section, Points, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText, RichText } from "@/components/site/RichText";
 import ContactForm from "@/components/site/ContactForm";
@@ -45,6 +45,16 @@ export default function ContactPage({ content, config, route }: { content: PageC
             </Section>
           ))}
         </article>
+        <Closing
+          id="try-while-you-write"
+          title="While your message is on its way"
+          line="The generator answers on your device in seconds — write a verse while you wait."
+          action={
+            <a className="btn btn-primary" href="/">
+              Open the generator
+            </a>
+          }
+        />
       </main>
       <SiteFooter config={config} />
     </>
