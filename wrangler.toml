@@ -55,6 +55,12 @@ NEXT_PUBLIC_SITE_URL = "https://prj-8c528d5e-c0c-rap-lyrics.shipsite-preview.dev
 SHIPSITE_ENVIRONMENT = "preview"
 WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
 SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
+PAYMENT_SALES_OPEN = "1"
+# Waffo product ids this site's own store charges each tier with (test products,
+# metadata shipsite_project_id=prj_8c528d5e-c0c).
+WAFFO_PRODUCT_PRO = "PROD_4MNrpp7apO2uzdkv2pTXqp"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_6SkQX9WYGxO1hSWfDDyoRF"
+WAFFO_PRODUCT_STUDIO = "PROD_37e5zCajEf6P8Iike62bzC"
 
 
 [env.production]

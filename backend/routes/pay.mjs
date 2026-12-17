@@ -25,16 +25,16 @@ const PRICES = {
     id: "free", name: "Free", amount_usd: 0, period: "month",
     device_verses: "unlimited", cloud_generations_per_month: 0,
   },
-  "pro-monthly": {
-    id: "pro-monthly", name: "Pro monthly", amount_usd: 9.99, period: "month",
+  pro: {
+    id: "pro", name: "Pro monthly", amount_usd: 9.99, period: "month",
     intro_first_month_usd: 2.19, cloud_generations_per_month: 400,
   },
   "pro-annual": {
     id: "pro-annual", name: "Pro yearly", amount_usd: 89.99, period: "year",
     cloud_generations_per_month: 400,
   },
-  "studio-monthly": {
-    id: "studio-monthly", name: "Studio monthly", amount_usd: 19.99, period: "month",
+  studio: {
+    id: "studio", name: "Studio monthly", amount_usd: 19.99, period: "month",
     cloud_generations_per_month: 1100,
   },
   "studio-annual": {
@@ -66,7 +66,20 @@ function payMode(env) {
 // Sales stay closed until the owner turns them on; the pages meanwhile mark
 // every paid plan "Coming soon" and nothing links here.
 function salesOpen(env) {
-  return env.PAYMENT_SALES_OPEN === "1" && Boolean(payKey(env));
+  return env.PAYMENT_SALES_OPEN === "1" && Boolean(payKey(env)) && Boolean(env.WAFFO_STORE_ID);
+}
+
+// Tier id → Waffo product id, from the WAFFO_PRODUCT_* vars (test products on
+// the preview, live products on production). A tier with no mapping cannot be
+// bought: checkout answers "coming soon" for it.
+function WAFFO_PRODUCT_IDS(env) {
+  return {
+    pro: env.WAFFO_PRODUCT_PRO ?? null,
+    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL ?? null,
+    studio: env.WAFFO_PRODUCT_STUDIO ?? null,
+    "studio-annual": env.WAFFO_PRODUCT_STUDIO_ANNUAL ?? null,
+    "credit-pack": env.WAFFO_PRODUCT_CREDIT_PACK ?? null,
+  };
 }
 
 function humanPage(title, message, status = 503) {
@@ -139,39 +152,52 @@ async function handlePay(request, env, ctx, pathname) {
       keysBound: Boolean(payKey(env)),
       mode: payMode(env),
       project: env.SHIPSITE_PROJECT_ID ?? null,
-      // Product ids the checkout charges with; the store's products are made
-      // when the owner opens sales, so the catalog is empty until then.
-      products: {},
+      // Product ids the checkout charges with, one per paid tier
+      // (WAFFO_PRODUCT_*); a tier still unmapped is not for sale.
+      products: Object.fromEntries(
+        Object.entries(WAFFO_PRODUCT_IDS(env)).filter(([, id]) => Boolean(id)),
+      ),
       salesOpen: salesOpen(env),
     });
   }
 
   if (pathname === "/api/pay/checkout") {
+    // A browser navigation (a visitor clicking the checkout link) always lands
+    // on a page of this site — a redirect to the next step or a state message —
+    // while the page's own fetch calls keep their JSON answers.
+    const wantsPage =
+      request.headers.get("sec-fetch-mode") === "navigate" ||
+      (request.headers.get("accept") ?? "").includes("text/html");
     if (!salesOpen(env)) {
-      return humanPage(
-        "Paid plans are not on sale yet",
-        "The on-device verse writer is free and needs no account. Pro, Studio and the Credit Pack open soon — the pricing page will say when.",
-        503,
-      );
+      if (wantsPage) return Response.redirect(new URL("/pricing/?coming-soon=1", request.url).toString(), 302);
+      return json({ error: "sales_closed", salesOpen: false }, 503);
     }
     // Sales are open: the visitor signs in first, then Waffo's hosted checkout
     // for the chosen plan. The plan id comes from the checkout link, the
     // project tag from the site's own SHIPSITE_PROJECT_ID var.
     const { getUserFromSession } = await import("../session.mjs");
     const user = await getUserFromSession(env, request);
-    if (!user) return Response.redirect(new URL("/pricing/?signin=required", request.url).toString(), 302);
+    if (!user) {
+      if (wantsPage) return Response.redirect(new URL("/pricing/?signin=required", request.url).toString(), 302);
+      return json({ error: "sign_in_required" }, 401);
+    }
     const planId = new URL(request.url).searchParams.get("plan") ?? "";
     const plan = PRICES[planId];
-    if (!plan || plan.id === "free") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);
+    if (!plan || plan.id === "free") return json({ error: "invalid_plan", plan: planId }, 400);
+    const productId = WAFFO_PRODUCT_IDS(env)[plan.id];
+    if (!productId) {
+      if (wantsPage) return Response.redirect(new URL("/pricing/?coming-soon=1", request.url).toString(), 302);
+      return json({ error: "plan_not_available", plan: planId }, 503);
+    }
     const projectId = env.SHIPSITE_PROJECT_ID;
-    if (!projectId) return humanPage("Not configured", "The site's project id is missing; checkout is disabled.", 503);
+    if (!projectId) return json({ error: "not_configured" }, 503);
     const created = await waffoCall(
       env,
       "/v1/actions/checkout/create-session",
       {
         storeId: env.WAFFO_STORE_ID,
-        productId: planId,
-        amountUsd: plan.id === "pro-monthly" && plan.intro_first_month_usd ? plan.intro_first_month_usd : plan.amount_usd,
+        productId,
+        amountUsd: plan.amount_usd,
         period: plan.period,
         project: projectId,
         tier: plan.id,
@@ -182,7 +208,8 @@ async function handlePay(request, env, ctx, pathname) {
     );
     const checkoutUrl = created.body?.url ?? created.body?.data?.url;
     if (!created.ok || !checkoutUrl) {
-      return humanPage("Checkout could not start", "The payment provider did not return a checkout page. Try again in a minute.");
+      if (wantsPage) return Response.redirect(new URL("/pricing/?checkout-failed=1", request.url).toString(), 302);
+      return json({ error: "checkout_unavailable" }, 502);
     }
     return Response.redirect(checkoutUrl, 302);
   }

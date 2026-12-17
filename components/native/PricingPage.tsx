@@ -8,10 +8,10 @@ import OfferProof from "@/components/site/OfferProof";
 type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
 
-/** The tier id the checkout charges for a card: it bills exactly the card's shown price. */
+/** The tier id the checkout charges for a card: it bills exactly the card's shown price (contract tier ids). */
 function planTier(plan: PlanItem): string {
   if (plan.billing === "year") return "pro-annual";
-  return plan.price === "$19.99" ? "studio-monthly" : "pro-monthly";
+  return plan.price === "$19.99" ? "studio" : "pro";
 }
 
 /** The card's CTA leads with the offer it buys (Pro/Studio family, shown price, period). */
