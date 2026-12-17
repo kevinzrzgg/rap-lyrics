@@ -2,7 +2,6 @@
 
 import { useMemo, useRef, useState } from "react";
 import { generateVerse, verseToText, cleanText, type StyleId, type MoodId, type VerseResult } from "@/lib/verse-engine";
-import { reportSiteEvent } from "@/lib/site-events";
 import type { UiStrings } from "@/lib/ui-strings";
 
 const STYLES: { v: StyleId; label: string }[] = [
@@ -59,9 +58,6 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
     }
     setHint("");
     setState("working");
-    // The event record gets the start the moment it happens (finding: the
-    // preview's shipsite_events held page views only, no tool events).
-    reportSiteEvent("task_start", { tool: "rap-verse-generator", style, mood, clean });
     setPct(0);
     setStage(0);
     let p = 0;
@@ -78,7 +74,6 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
         setBarsText(v.bars.map((b) => b.text).join("\n"));
         setState("result");
         setNote("");
-        reportSiteEvent("task_complete", { tool: "rap-verse-generator", style, mood, clean, bars: v.bars.length });
         if (timer.current) window.clearInterval(timer.current);
         timer.current = null;
       } else {
@@ -143,7 +138,6 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
       ta.remove();
     }
     setCopied(true);
-    reportSiteEvent("export", { tool: "rap-verse-generator", format: "copy" });
     window.setTimeout(() => setCopied(false), 1400);
   }
 
@@ -154,13 +148,13 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
       : verseToText(verse);
     const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
     const a = document.createElement("a");
+    a.setAttribute("data-shipsite-export", "txt");
     a.href = URL.createObjectURL(blob);
     a.download = (verse.title || "verse").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".txt";
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(a.href);
-    reportSiteEvent("export", { tool: "rap-verse-generator", format: "txt" });
   }
 
   return (
@@ -314,7 +308,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
               {sheet.cleanNote && <span className="clean-note">{t.vgCleanNote}</span>}
             </div>
             <div className="sheet-actions">
-              <button type="button" className="btn-outline" onClick={copy} aria-label={t.vgCopyAria}>
+              <button type="button" className="btn-outline" onClick={copy} aria-label={t.vgCopyAria} data-shipsite-export="copy">
                 {copied ? t.vgCopied : t.vgCopy}
               </button>
               <button type="button" className="btn-outline" onClick={download} aria-label={t.vgDownloadAria}>
