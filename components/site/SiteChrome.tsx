@@ -110,7 +110,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
         <div className="footer-smallprint">
           <span>{config.footerNote}</span>
-          <a href="mailto:hello@raplyrics.app">hello@raplyrics.app</a>
+          <a href="mailto:hello@raplyrics.org">hello@raplyrics.org</a>
           <span>© {new Date().getFullYear()} {config.brandName}</span>
         </div>
       </div>

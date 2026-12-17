@@ -16,34 +16,36 @@ export default function PrivacyPage({ content, config, route }: { content: PageC
             </p>
           ) : null}
         </Section>
-        {content.sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} className="doc-section">
-            <RichText text={section.body} />
-            {section.items?.length ? (
-              <ul className="doc-points">
-                {section.items.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong> {item.body}
-                  </li>
+        <article className="doc-body">
+          {content.sections.map((section) => (
+            <Section key={section.id} id={section.id} title={section.title} className="doc-section">
+              <RichText text={section.body} />
+              {section.items?.length ? (
+                <ul className="doc-points">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong> {item.body}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </Section>
+          ))}
+          {content.faq?.length ? (
+            <Section id="faq" title="Privacy questions">
+              <dl className="faq">
+                {content.faq.map((f) => (
+                  <div key={f.question} className="faq-item">
+                    <dt>{f.question}</dt>
+                    <dd>
+                      <RichText text={f.answer} />
+                    </dd>
+                  </div>
                 ))}
-              </ul>
-            ) : null}
-          </Section>
-        ))}
-        {content.faq?.length ? (
-          <Section id="faq" title="Privacy questions">
-            <dl className="faq">
-              {content.faq.map((f) => (
-                <div key={f.question} className="faq-item">
-                  <dt>{f.question}</dt>
-                  <dd>
-                    <RichText text={f.answer} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Section>
-        ) : null}
+              </dl>
+            </Section>
+          ) : null}
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

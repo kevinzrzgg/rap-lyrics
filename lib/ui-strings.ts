@@ -12,13 +12,43 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
-/** Every string the site's code uses, in the primary language. */
+/** Every string the site's code uses, in the primary language.
+ * Keys are prefixed by the writer: vg — the verse generator tool. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  vgTopicLabel: "Topic or a sentence",
+  vgTopicPlaceholder: "grinding at a night job to fund my music",
+  vgStyleLabel: "Style",
+  vgMoodLabel: "Mood",
+  vgCleanLabel: "Clean version",
+  vgCleanOn: "On — no profanity",
+  vgCleanOff: "Off — freer wordplay",
+  vgNotReady: "Add a topic",
+  vgReady: "Write a verse",
+  vgWorking: "Writing your bars",
+  vgErrEmpty: "Add a topic first — one line is enough.",
+  vgErrFix: "Add your topic and write the verse",
+  vgHookLabel: "Hook",
+  vgVerseLabel: "Verse · 16 bars",
+  vgEditAria: "Edit the verse bars, one bar per line",
+  vgCopy: "Copy",
+  vgCopied: "Copied",
+  vgCopyAria: "Copy the verse",
+  vgDownload: "Download .txt",
+  vgDownloadAria: "Download the verse as a text file",
+  vgNewVersion: "New version",
+  vgNewAria: "Write a new version of the verse",
+  vgEditToggle: "Edit bars",
+  vgDoneEditing: "Done editing",
+  vgExample: "Try an example",
+  vgExampleCredit: "Our example line — free to use and adapt",
+  vgWaitingLine: "Your title, hook and 16 bars land here, written on your own device.",
+  vgCleanNote: "Some explicit words were replaced — read before you record.",
+  vgChangeLabel: "What should change?",
+  vgChangePlaceholder: "e.g. more grit, name the corner store",
+  vgChangeGo: "Rewrite it",
+  vgChangeGoAria: "Rewrite the verse with this note",
+  vgPrevLabel: "Previous version",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -36,19 +66,4 @@ export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
   return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

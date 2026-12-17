@@ -21,6 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8c528d5e-c0c-rap-lyrics.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
+SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
 
 [[d1_databases]]
 binding = "DB"
@@ -51,8 +53,9 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8c528d5e-c0c-rap-lyrics.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
-STRIPE_PRICE_PRO_MONTHLY = "price_1UjqeNRw4ltPabws6z6Muogj"
-STRIPE_PRICE_PRO_ANNUAL = "price_1UjqeORw4ltPabwsLevMSQUH"
+WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
+SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
+
 
 [env.production]
 name = "shipsite-site-prj-8c528d5e-c0c-rap-lyrics"
@@ -76,7 +79,8 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-8c528d5e-c0c-rap-lyrics.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://raplyrics.org"
+WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
+SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
 SHIPSITE_ENVIRONMENT = "production"
-STRIPE_PRICE_PRO_MONTHLY = "price_1UjqeORw4ltPabwsFOazx4cT"
-STRIPE_PRICE_PRO_ANNUAL = "price_1UjqePRw4ltPabws9cHmiegx"
+

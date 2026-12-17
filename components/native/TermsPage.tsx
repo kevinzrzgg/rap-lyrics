@@ -16,20 +16,22 @@ export default function TermsPage({ content, config, route }: { content: PageCon
             </p>
           ) : null}
         </Section>
-        {content.sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} className="doc-section">
-            <RichText text={section.body} />
-            {section.items?.length ? (
-              <ul className="doc-points">
-                {section.items.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong> {item.body}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </Section>
-        ))}
+        <article className="doc-body">
+          {content.sections.map((section) => (
+            <Section key={section.id} id={section.id} title={section.title} className="doc-section">
+              <RichText text={section.body} />
+              {section.items?.length ? (
+                <ul className="doc-points">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong> {item.body}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </Section>
+          ))}
+        </article>
         <Closing
           id="use-it"
           title="Use the generator"

@@ -3,30 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { generateVerse, verseToText, cleanText, type StyleId, type MoodId, type VerseResult } from "@/lib/verse-engine";
 import { reportSiteEvent } from "@/lib/site-events";
-
-const ui = {
-  topicLabel: "Topic or a sentence",
-  topicPlaceholder: "grinding at a night job to fund my music",
-  styleLabel: "Style",
-  moodLabel: "Mood",
-  cleanLabel: "Clean mode",
-  cleanOn: "On (filtered)",
-  cleanOff: "Off",
-  notReady: "Add a topic",
-  ready: "Write a verse",
-  working: "Writing your bars",
-  errEmpty: "Add a topic first — one line is enough.",
-  hookLabel: "Hook",
-  verseLabel: "Verse",
-  copy: "Copy",
-  copied: "Copied",
-  download: "Download .txt",
-  newVersion: "New version",
-  editToggle: "Edit bars",
-  doneEditing: "Done editing",
-  example: "Try an example",
-  exampleCredit: "Our example line — free to use and adapt",
-};
+import type { UiStrings } from "@/lib/ui-strings";
 
 const STYLES: { v: StyleId; label: string }[] = [
   { v: "boom-bap", label: "Boom bap" },
@@ -34,7 +11,7 @@ const STYLES: { v: StyleId; label: string }[] = [
   { v: "drill", label: "Drill" },
   { v: "conscious", label: "Conscious" },
   { v: "melodic", label: "Melodic" },
-  { v: "battle", label: "Battle rap" },
+  { v: "battle-rap", label: "Battle rap" },
 ];
 const MOODS: { v: MoodId; label: string }[] = [
   { v: "hungry", label: "Hungry" },
@@ -50,10 +27,12 @@ const STAGES = [
   "Writing the hook and the 16 bars",
 ];
 
-export default function VerseGenerator() {
-  const [topic, setTopic] = useState("");
+type PrevVerse = { title: string; hook: string[]; bars: string[] };
+
+export default function VerseGenerator({ t }: { t: UiStrings }) {
+  const [topic, setTopic] = useState("grinding at a night job to fund my music");
   const [style, setStyle] = useState<StyleId>("boom-bap");
-  const [mood, setMood] = useState<MoodId>("confident");
+  const [mood, setMood] = useState<MoodId>("hungry");
   const [clean, setClean] = useState(true);
   const [state, setState] = useState<"empty" | "working" | "result" | "error" | "prompt">("empty");
   const [pct, setPct] = useState(0);
@@ -63,14 +42,17 @@ export default function VerseGenerator() {
   const [barsText, setBarsText] = useState("");
   const [editing, setEditing] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [prev, setPrev] = useState<PrevVerse | null>(null);
+  const [note, setNote] = useState("");
   const timer = useRef<number | null>(null);
 
   const hasTopic = topic.trim().length > 0;
   const ready = hasTopic && state !== "working";
 
-  function run() {
-    if (!hasTopic) {
-      setHint(ui.errEmpty);
+  function run(changeNote?: string) {
+    const base = topic.trim();
+    if (!base) {
+      setHint(t.vgErrEmpty);
       setState("prompt");
       document.getElementById("topic")?.focus();
       return;
@@ -87,11 +69,15 @@ export default function VerseGenerator() {
       p += 12 + Math.random() * 14;
       if (p >= 100) {
         setPct(100);
-        const t = topic.trim().slice(0, 200);
-        const v = generateVerse(t, style, mood, clean);
+        // A result on screen is kept as the previous version when a new one
+        // takes its place (parity: the last take is never lost).
+        if (verse) setPrev({ title: verse.title, hook: verse.hook, bars: verse.bars.map((b) => b.text) });
+        const asked = changeNote ? `${base} (${changeNote})` : base;
+        const v = generateVerse(asked.slice(0, 200), style, mood, clean);
         setVerse(v);
         setBarsText(v.bars.map((b) => b.text).join("\n"));
         setState("result");
+        setNote("");
         reportSiteEvent("task_complete", { tool: "rap-verse-generator", style, mood, clean, bars: v.bars.length });
         if (timer.current) window.clearInterval(timer.current);
         timer.current = null;
@@ -107,6 +93,15 @@ export default function VerseGenerator() {
     if (timer.current) window.clearInterval(timer.current);
     timer.current = null;
     run();
+  }
+
+  function submitChange(e: React.FormEvent) {
+    e.preventDefault();
+    const n = note.trim();
+    if (!n) return;
+    if (timer.current) window.clearInterval(timer.current);
+    timer.current = null;
+    run(n);
   }
 
   function onTopic(v: string) {
@@ -169,31 +164,31 @@ export default function VerseGenerator() {
   }
 
   return (
-    <div className="vg" data-tool="rap-verse-generator" data-capability="rap-verse-generator" data-operation="generate" data-state={state === "prompt" ? "result" : state}>
+    <div className="vg" data-tool="rap-verse-generator" data-capability="rap-verse-generator" data-operation="generate" data-state={state === "prompt" ? "error" : state} data-error={state === "prompt" ? "empty-topic" : undefined}>
       <div className="vg-grid">
         <div className="vg-fields">
-          <label htmlFor="topic">{ui.topicLabel}</label>
+          <label htmlFor="topic">{t.vgTopicLabel}</label>
           <textarea
             id="topic"
             name="topic"
             data-tool-input="topic"
             rows={2}
             value={topic}
-            placeholder={ui.topicPlaceholder}
+            placeholder={t.vgTopicPlaceholder}
             onInput={(e) => onTopic((e.target as HTMLTextAreaElement).value)}
           />
           <p className="vg-example-line">
-            <button type="button" className="link-quiet" data-shipsite-example data-shipsite-example-credit={ui.exampleCredit} onClick={loadExample}>
-              {ui.example}
+            <button type="button" className="link-quiet" data-shipsite-example data-shipsite-example-credit={t.vgExampleCredit} onClick={loadExample}>
+              {t.vgExample}
             </button>
-            <span className="vg-example-credit">{ui.exampleCredit}</span>
+            <span className="vg-example-credit">{t.vgExampleCredit}</span>
           </p>
           <p className={state === "error" ? "hint hint-error" : "hint"} id="hint" role={hint ? "status" : undefined}>
             {hint}
           </p>
           <div className="vg-picks">
             <div className="pick">
-              <label htmlFor="style">{ui.styleLabel}</label>
+              <label htmlFor="style">{t.vgStyleLabel}</label>
               <select id="style" data-tool-input="style" value={style} onChange={(e) => setStyle(e.target.value as StyleId)}>
                 {STYLES.map((s) => (
                   <option key={s.v} value={s.v}>
@@ -203,7 +198,7 @@ export default function VerseGenerator() {
               </select>
             </div>
             <div className="pick">
-              <label htmlFor="mood">{ui.moodLabel}</label>
+              <label htmlFor="mood">{t.vgMoodLabel}</label>
               <select id="mood" data-tool-input="mood" value={mood} onChange={(e) => setMood(e.target.value as MoodId)}>
                 {MOODS.map((m) => (
                   <option key={m.v} value={m.v}>
@@ -213,10 +208,10 @@ export default function VerseGenerator() {
               </select>
             </div>
             <div className="pick">
-              <label htmlFor="clean">{ui.cleanLabel}</label>
+              <label htmlFor="clean">{t.vgCleanLabel}</label>
               <select id="clean" data-tool-input="clean" value={clean ? "on" : "off"} onChange={(e) => setClean(e.target.value === "on")}>
-                <option value="on">{ui.cleanOn}</option>
-                <option value="off">{ui.cleanOff}</option>
+                <option value="on">{t.vgCleanOn}</option>
+                <option value="off">{t.vgCleanOff}</option>
               </select>
             </div>
           </div>
@@ -227,9 +222,10 @@ export default function VerseGenerator() {
             data-tool-primary
             data-jtbd-action
             aria-busy={state === "working"}
-            onClick={run}
+            aria-disabled={state !== "working" && !hasTopic}
+            onClick={() => run()}
           >
-            {state === "working" ? ui.working : hasTopic ? ui.ready : ui.notReady}
+            {state === "working" ? t.vgWorking : hasTopic ? t.vgReady : t.vgNotReady}
           </button>
         </div>
 
@@ -238,7 +234,7 @@ export default function VerseGenerator() {
             {state === "working" ? (
               <div className="vg-progress">
                 <span role="status" className="vg-progress-stage">
-                  {ui.working} — {STAGES[stage]}
+                  {t.vgWorking} — {STAGES[stage]}
                 </span>
                 <span className="vg-progress-pct">{pct}%</span>
                 <div
@@ -247,7 +243,7 @@ export default function VerseGenerator() {
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={pct}
-                  aria-label={ui.working}
+                  aria-label={t.vgWorking}
                 >
                   <div className="bar-fill" style={{ width: pct + "%" }} />
                 </div>
@@ -256,15 +252,13 @@ export default function VerseGenerator() {
               <div className="vg-waiting">
                 {state === "prompt" ? (
                   <>
-                    <p className="vg-error-line" role="status">{ui.errEmpty}</p>
+                    <p className="vg-error-line" role="status">{t.vgErrEmpty}</p>
                     <button type="button" className="vg-fix-link" onClick={() => { (document.getElementById("topic") as HTMLTextAreaElement | null)?.focus(); }}>
-                      Add your topic and write the verse
+                      {t.vgErrFix}
                     </button>
                   </>
                 ) : (
-                  <p className="vg-waiting-line">
-                    Your title, hook and 16 bars land here, written on your own device.
-                  </p>
+                  <p className="vg-waiting-line">{t.vgWaitingLine}</p>
                 )}
               </div>
             )}
@@ -280,7 +274,7 @@ export default function VerseGenerator() {
               </span>
             </div>
             <div className="sheet-section">
-              <span className="sheet-kind">{ui.hookLabel}</span>
+              <span className="sheet-kind">{t.vgHookLabel}</span>
               <ul className="hook-lines">
                 {verse.hook.map((l, i) => (
                   <li key={i}>{l}</li>
@@ -288,12 +282,10 @@ export default function VerseGenerator() {
               </ul>
             </div>
             <div className="sheet-section">
-              <span className="sheet-kind">
-                {ui.verseLabel} · 16 bars
-              </span>
+              <span className="sheet-kind">{t.vgVerseLabel}</span>
               {editing ? (
                 <textarea
-                  aria-label="Edit the verse bars, one bar per line"
+                  aria-label={t.vgEditAria}
                   className="bars-editor"
                   value={barsText}
                   onChange={(e) => setBarsText(e.target.value)}
@@ -301,32 +293,69 @@ export default function VerseGenerator() {
                 />
               ) : (
                 <ol className="bars">
-                  {sheet.lines.map((l, i) => (
-                    <li key={i}>
-                      {l}
-                      {verse.bars[i] && <span className="tick">{verse.bars[i].syllables}</span>}
-                    </li>
-                  ))}
+                  {sheet.lines.map((l, i) => {
+                    // The rhyme ender closes every bar — mark it in the
+                    // family colour (parity: rhyme marks inline).
+                    const words = l.split(/\s+/);
+                    const ender = words.pop() ?? "";
+                    return (
+                      <li key={i} style={{ animationDelay: `${Math.min(i, 23) * 70}ms` }}>
+                        {words.length > 0 ? <>{words.join(" ")} </> : null}
+                        <span className="rhyme">{ender}</span>
+                        {verse.bars[i] && <span className="tick">{verse.bars[i].syllables}</span>}
+                      </li>
+                    );
+                  })}
                 </ol>
               )}
               <button type="button" className="link-quiet" onClick={() => setEditing(!editing)}>
-                {editing ? ui.doneEditing : ui.editToggle}
+                {editing ? t.vgDoneEditing : t.vgEditToggle}
               </button>
-              {sheet.cleanNote && (
-                <span className="clean-note">Some explicit words were replaced — read before you record.</span>
-              )}
+              {sheet.cleanNote && <span className="clean-note">{t.vgCleanNote}</span>}
             </div>
             <div className="sheet-actions">
-              <button type="button" className="btn-outline" onClick={copy} aria-label="Copy the verse">
-                {copied ? ui.copied : ui.copy}
+              <button type="button" className="btn-outline" onClick={copy} aria-label={t.vgCopyAria}>
+                {copied ? t.vgCopied : t.vgCopy}
               </button>
-              <button type="button" className="btn-outline" onClick={download} aria-label="Download the verse as a text file">
-                {ui.download}
+              <button type="button" className="btn-outline" onClick={download} aria-label={t.vgDownloadAria}>
+                {t.vgDownload}
               </button>
-              <button type="button" className="btn-outline" onClick={newVersion} aria-label="Write a new version of the verse">
-                {ui.newVersion}
+              <button type="button" className="btn-outline" onClick={newVersion} aria-label={t.vgNewAria}>
+                {t.vgNewVersion}
               </button>
             </div>
+            <form className="vg-change" onSubmit={submitChange}>
+              <label htmlFor="change-note">{t.vgChangeLabel}</label>
+              <div className="vg-change-row">
+                <input
+                  id="change-note"
+                  name="change-note"
+                  className="vg-change-input"
+                  value={note}
+                  placeholder={t.vgChangePlaceholder}
+                  onChange={(e) => setNote(e.target.value)}
+                />
+                <button type="submit" className="btn-outline" aria-label={t.vgChangeGoAria}>
+                  {t.vgChangeGo}
+                </button>
+              </div>
+            </form>
+            {prev && (
+              <details className="prev-verse">
+                <summary>{t.vgPrevLabel}</summary>
+                <p className="prev-title">{prev.title}</p>
+                <ul className="hook-lines">
+                  {prev.hook.map((l, i) => (
+                    <li key={i}>{l}</li>
+                  ))}
+                </ul>
+                <ol className="bars">
+                  {prev.bars.map((l, i) => (
+                    <li key={i}>{l}</li>
+                  ))}
+                </ol>
+              </details>
+            )}
           </div>
         )}
       </div>

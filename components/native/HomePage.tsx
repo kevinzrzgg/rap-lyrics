@@ -3,6 +3,49 @@ import { Section, Cards, Points, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText, RichText } from "@/components/site/RichText";
 import VerseGenerator from "@/components/native/VerseGenerator";
+import { uiStringsFor } from "@/lib/ui-strings";
+
+// The two figures the / comp draws beside their sections (site-config images
+// manifest: route "/", sectionId how-it-works and limitations; dimensions
+// measured from the shipped files).
+const SECTION_FIGURES: Record<
+  string,
+  { src: string; alt: string; caption: string; credit: string; sourceUrl: string; width: number; height: number }
+> = {
+  "how-it-works": {
+    src: "/images/cypher-session.jpg",
+    alt: "A rapper performing into a microphone in a dark venue",
+    caption: "",
+    credit: "Zachary DeBottis via Pexels",
+    sourceUrl: "https://www.pexels.com/photo/man-wearing-hoodie-while-performing-in-front-of-audience-3656773/",
+    width: 867,
+    height: 1300,
+  },
+  limitations: {
+    src: "/images/hero-writer.png",
+    alt: "A writer drafting bars in a notebook",
+    caption: "Written on the machine you are using: your bars stay on your device.",
+    credit: "cottonbro studio via Pexels",
+    sourceUrl: "https://www.pexels.com/photo/person-writing-in-notebook-8626375/",
+    width: 1880,
+    height: 1253,
+  },
+};
+
+function SectionFigure({ fig }: { fig: (typeof SECTION_FIGURES)[string] }) {
+  return (
+    <figure className="page-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={fig.src} alt={fig.alt} loading="lazy" width={fig.width} height={fig.height} />
+      <figcaption>
+        {fig.caption ? `${fig.caption} ` : ""}
+        <a href={fig.sourceUrl} rel="noopener">
+          {fig.credit}
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function HomePage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const generatorId = "generator";
@@ -10,12 +53,35 @@ export default function HomePage({ content, config, route }: { content: PageCont
     <>
       <SiteHeader config={config} route={route} />
       <main id="main">
-        <Section id="hero" level={1} title={content.h1} lead={content.heroText} className="home-hero">
+        <Section id="hero" level={1} title={content.h1} className="home-hero">
           <div className="tool-frame" id={generatorId} data-tool="rap-verse-generator">
-            <VerseGenerator />
+            <VerseGenerator t={uiStringsFor(config.language)} />
           </div>
+          <p className="home-intro"><InlineText text={content.heroText} /></p>
         </Section>
         {content.sections.map((section) => {
+          const fig = SECTION_FIGURES[section.id];
+          if (fig) {
+            // The comp's split row: h2, lead and steps in the left column,
+            // the section's photograph in the right one.
+            return (
+              <section key={section.id} id={section.id} className="ss-section ss-lines" aria-labelledby={`${section.id}-title`}>
+                <div className="ss-container ss-cols">
+                  <div>
+                    <h2 id={`${section.id}-title`}>{section.title}</h2>
+                    {section.body ? <p className="ss-lead lead"><InlineText text={section.body} /></p> : null}
+                    {section.steps ? (
+                      <Points items={section.steps.map((s) => ({ key: s.title, title: s.title, text: s.body }))} ordered />
+                    ) : null}
+                    {section.items ? (
+                      <Points items={section.items.map((i) => ({ key: i.title, title: i.title, text: i.body }))} />
+                    ) : null}
+                  </div>
+                  <SectionFigure fig={fig} />
+                </div>
+              </section>
+            );
+          }
           if (section.steps) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined} band>

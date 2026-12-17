@@ -1,28 +1,29 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
-import { Section, Cards, Closing } from "@/components/Layout";
+import { Section, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { InlineText, RichText } from "@/components/site/RichText";
+import { RichText } from "@/components/site/RichText";
 import PayCta from "@/components/site/PayCta";
+import BillingToggle from "@/components/site/BillingToggle";
 import OfferProof from "@/components/site/OfferProof";
 
-/** Entry offer from the pricing contract: Pro is $9.99/month, then $9.99/month. Every paid control leads with that price; the yearly card's renewal ($89.99/year, $7.50/month) stays in the card body, not as a second lead price. */
-const ENTRY_OFFER = "Get Pro — $9.99/month";
-
 type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
+type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
 
-/** The billing facts as a scannable table beside the pricing questions (content section id "billing"). */
-function BillingFacts({ table }: { table: FactsTable }) {
+/** A facts table from the content: first column reads as row labels, every other cell carries its column's name for the phone restack. */
+function FactsTableBlock({ table }: { table: FactsTable }) {
   return (
-    <div className="table-wrap billing-facts">
+    <div className="table-wrap">
       <table>
         {table.caption ? <caption>{table.caption}</caption> : null}
         <thead>
-          <tr>{table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
+          <tr>{table.columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>
         </thead>
         <tbody>
           {table.rows.map((r, i) => (
             <tr key={i}>
-              {r.cells.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>))}
+              {r.cells.map((c, j) =>
+                j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j} data-label={table.columns[j] ?? ""}>{c}</td>
+              )}
             </tr>
           ))}
         </tbody>
@@ -31,91 +32,73 @@ function BillingFacts({ table }: { table: FactsTable }) {
   );
 }
 
-function bigPrice(body: string) {
-  const m = body.match(/\$[\d.]+/);
-  return m ? m[0] : null;
-}
-
+/**
+ * /pricing/ — four kinds of plan (Free, Pro, Studio, Credit Pack), Pro and
+ * Studio with monthly and yearly cards behind one billing toggle. Free-first
+ * launch: paid cards are honest "coming soon" controls, never checkout links;
+ * the price each card shows is the contract's, with its billing period.
+ */
 export default function PricingPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
-  const primaryCta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
-  const tierSections = content.sections.filter((s): s is typeof s & { items: NonNullable<typeof s.items> } => !!s.items);
-  const billing = content.sections.find((s) => s.id === "billing" && s.table);
-  const otherSections = content.sections.filter((s) => !s.items && s !== billing);
+  const plansSection = content.sections.find((s) => s.id === "plans");
   return (
     <>
       <SiteHeader config={config} route={route} />
       <main id="main">
         <Section id="plans" level={1} title={content.h1} lead={content.heroText}>
-          {primaryCta ? (
-            <div className="cta-row">
-              <PayCta className="btn btn-primary" label={ENTRY_OFFER} note={false} />
-            </div>
+          {plansSection ? (
+            <>
+              <h2 className="plans-heading">{plansSection.title}</h2>
+              <p className="plans-intro">{plansSection.body}</p>
+              <BillingToggle>
+                {(plansSection.items ?? []).map((raw) => {
+                  const plan = raw as PlanItem;
+                  const billingClass =
+                    plan.billing === "year"
+                      ? "plan-yearly"
+                      : plan.billing === "month" && plan.price !== "$0"
+                        ? "plan-monthly"
+                        : "plan-once";
+                  return (
+                    <article key={plan.title} className={`sheet plan-card ${billingClass}${plan.featured ? " plan-featured" : ""}`}>
+                      <h3>{plan.title}</h3>
+                      {plan.price ? (
+                        <p className="plan-price">
+                          {plan.price}
+                          {plan.priceWas ? <s className="plan-was">{plan.priceWas}</s> : null}
+                        </p>
+                      ) : null}
+                      {plan.priceNote ? <p className="plan-terms">{plan.priceNote}</p> : null}
+                      <RichText text={plan.body} />
+                      {plan.title === "Free" ? (
+                        <a className="btn btn-primary plan-cta" href="/">
+                          Open the generator
+                        </a>
+                      ) : (
+                        <>
+                          {!plan.title.startsWith("Pro yearly") ? <OfferProof /> : null}
+                          <PayCta label="Coming soon" note={false} />
+                        </>
+                      )}
+                    </article>
+                  );
+                })}
+              </BillingToggle>
+            </>
           ) : null}
         </Section>
-        {tierSections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body} band>
-            <Cards>
-              {(section.items ?? []).map((item) => (
-                <article
-                  key={item.title}
-                  className={item.title.includes("Recommended") ? "sheet plan-card plan-featured" : "sheet plan-card"}
-                >
-                  <h3>{item.title}</h3>
-                  {bigPrice(item.body) ? <p className="plan-price">{bigPrice(item.body)}</p> : null}
-                  <RichText text={item.body} />
-                  {item.title === "Free" ? (
-                    <a className="btn btn-primary plan-cta" href="/">
-                      Open the generator
-                    </a>
-                  ) : item.title.startsWith("Pro") ? (
-                    <>
-                      <PayCta
-                        className="btn btn-primary plan-cta"
-                        label={ENTRY_OFFER}
-                        note={!item.title.startsWith("Pro yearly")}
-                      />
-                      {!item.title.startsWith("Pro yearly") ? <OfferProof /> : null}
-                    </>
-                  ) : null}
-                </article>
-              ))}
-            </Cards>
-          </Section>
-        ))}
-        {otherSections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-            {section.table ? (
-              <div className="table-wrap">
-                <table>
-                  {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-                  <thead>
-                    <tr>{section.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
-                  </thead>
-                  <tbody>
-                    {section.table.rows.map((r, i) => (
-                      <tr key={i}>{r.cells.map((c, j) => <td key={j}>{c}</td>)}</tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
-            {section.steps ? (
-              <ol className="steps flow-steps">
-                {section.steps.map((s) => (
-                  <li key={s.title}>
-                    <strong>{s.title}</strong> {s.body}
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-          </Section>
-        ))}
+        {content.sections.map((section) => {
+          if (section.id === "plans") return null;
+          if (section.table) {
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body} band={section.id === "comparison"}>
+                <FactsTableBlock table={section.table} />
+              </Section>
+            );
+          }
+          return <Section key={section.id} id={section.id} title={section.title} lead={section.body} />;
+        })}
         {content.faq?.length ? (
-          <Section
-            id="faq"
-            title="Pricing questions"
-            aside={billing?.table ? <div id={billing.id}><BillingFacts table={billing.table} /></div> : undefined}
-          >
+          <Section id="faq" title="Pricing questions">
             <dl className="faq">
               {content.faq.map((f) => (
                 <div key={f.question} className="faq-item">

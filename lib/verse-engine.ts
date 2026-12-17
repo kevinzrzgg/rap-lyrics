@@ -3,7 +3,7 @@
 // family, the hook anchor and the title; templates, word banks and a
 // syllable counter do the rest. No network, no model.
 
-export type StyleId = "boom-bap" | "trap" | "drill" | "conscious" | "melodic" | "battle";
+export type StyleId = "boom-bap" | "trap" | "drill" | "conscious" | "melodic" | "battle-rap";
 export type MoodId = "hungry" | "confident" | "dark" | "reflective" | "hype";
 
 export interface VerseResult {
@@ -90,7 +90,7 @@ const NOUNS: Record<StyleId, string[]> = {
   drill: ["slide", "corner store", "block", "replay", "low-end"],
   conscious: ["headline", "morning bus", "rent check", "open mic", "streetlight"],
   melodic: ["autotune", "melody", "chorus swell", "late drive", "moonroof"],
-  battle: ["punchline", "crowd", "callback", "countershot", "acapella"],
+  "battle-rap": ["punchline", "crowd", "callback", "countershot", "acapella"],
 };
 
 const HOOKS: Record<MoodId, (t: string) => string[]> = {
@@ -167,7 +167,7 @@ const BAR_TEMPLATES: Record<StyleId, string[]> = {
     "Sang the hard part pretty till it {R}",
     "Melody held what the words almost {R}",
   ],
-  battle: [
+  "battle-rap": [
     "Your best bar needs a map, mine reads {R}",
     "I eat topics like yours for a warm-up {R}",
     "Brought the counterattack before you {R}",
@@ -183,7 +183,7 @@ const POCKETS: Record<StyleId, string> = {
   drill: "sliding pocket",
   conscious: "even, conversational pocket",
   melodic: "off-beat swing, room between the phrases",
-  battle: "on-beat punches, a stop before every jab",
+  "battle-rap": "on-beat punches, a stop before every jab",
 };
 
 const TITLE_SUFFIX = ["Grind", "Season", "Hours", "Tape", "Blueprint", "Call"];

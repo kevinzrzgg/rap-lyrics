@@ -1,169 +1,231 @@
-// Payment routes, on the owner's Stripe account. Free-first launch: the pages
-// carry no checkout control, so these routes answer honestly when no key or
-// price is bound instead of pretending a store is open.
+// Payment routes on the owner's Waffo account (PAYMENT_PROVIDER=waffo).
+// Free-first launch: the pages carry no checkout control and every paid entry
+// answers honestly until sales open — the owner flips PAYMENT_SALES_OPEN to
+// "1" and creates the store's products, and these routes start selling with no
+// further code change. Stripe is fully gone: the only payment credentials read
+// are Waffo's merchant id and private key (test pair on the preview).
+//
+// Every Waffo call is a signed request, exactly the scheme owner-accounts.md
+// documents and the store command uses: headers content-type, x-merchant-id,
+// x-timestamp (unix seconds) and x-signature = RSA-SHA256 (PKCS8 key) over the
+// canonical string `POST\n{path}\n{timestamp}\n{base64(sha256(body))}`, posted
+// to api.waffo.ai; the answer's payload sits under data, its errors under
+// errors. The webhook is verified with the same canonical scheme.
 
+const WAFFO_API_BASE = "https://api.waffo.ai";
+
+// The pricing contract (plan pricing.md): Free $0 on device; Pro $9.99 a month
+// with the first month at $2.19 for first-time buyers; Pro yearly $89.99;
+// Studio $19.99 a month at 1,200 generations; Studio yearly $199.99; Credit
+// Pack $4.99 once for 100 generations that never expire.
 const PRICES = {
-  free: { id: "free", name: "Free", amount_usd: 0, period: "month", cloud_generations_per_month: 0 },
-  "pro-monthly": { id: "pro-monthly", name: "Pro monthly", amount_usd: 9.99, period: "month", cloud_generations_per_month: 400 },
-  "pro-annual": { id: "pro-annual", name: "Pro annual", amount_usd: 89.99, period: "year", cloud_generations_per_month: 400 },
+  free: {
+    id: "free", name: "Free", amount_usd: 0, period: "month",
+    device_verses: "unlimited", cloud_generations_per_month: 0,
+  },
+  "pro-monthly": {
+    id: "pro-monthly", name: "Pro monthly", amount_usd: 9.99, period: "month",
+    intro_first_month_usd: 2.19, cloud_generations_per_month: 400,
+  },
+  "pro-annual": {
+    id: "pro-annual", name: "Pro yearly", amount_usd: 89.99, period: "year",
+    cloud_generations_per_month: 400,
+  },
+  "studio-monthly": {
+    id: "studio-monthly", name: "Studio monthly", amount_usd: 19.99, period: "month",
+    cloud_generations_per_month: 1200,
+  },
+  "studio-annual": {
+    id: "studio-annual", name: "Studio yearly", amount_usd: 199.99, period: "year",
+    cloud_generations_per_month: 1200,
+  },
+  "credit-pack": {
+    id: "credit-pack", name: "Credit Pack", amount_usd: 4.99, period: "once",
+    cloud_credits: 100,
+  },
 };
 
-export function stripeKey(env) {
-  const key = env.SHIPSITE_ENVIRONMENT === "preview" ? (env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY) : env.PAYMENT_SECRET_KEY;
-  return key || null;
+function payKey(env) {
+  return env.SHIPSITE_ENVIRONMENT === "preview"
+    ? env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY
+    : env.PAYMENT_PRIVATE_KEY;
 }
 
-export function stripeMode(key) {
-  if (!key) return "test";
-  return key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test";
+function payMerchant(env) {
+  return env.SHIPSITE_ENVIRONMENT === "preview"
+    ? env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID
+    : env.PAYMENT_MERCHANT_ID;
 }
 
-async function stripeCall(key, path, params) {
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method: params ? "POST" : "GET",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: params ? new URLSearchParams(params).toString() : undefined,
+function payMode(env) {
+  return env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
+}
+
+// Sales stay closed until the owner turns them on; the pages meanwhile mark
+// every paid plan "Coming soon" and nothing links here.
+function salesOpen(env) {
+  return env.PAYMENT_SALES_OPEN === "1" && Boolean(payKey(env));
+}
+
+function humanPage(title, message, status = 503) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Rap Lyrics</title><style>body{font-family:system-ui,sans-serif;background:#1c2a2e;color:#edf1f0;display:grid;place-items:center;min-height:100vh;margin:0}main{max-width:34rem;padding:2rem}h1{font-size:1.6rem}a{color:#f2c445}</style></head><body><main><h1>${title}</h1><p>${message}</p><p><a href="/pricing/">See the plans</a> · <a href="/">Open the free generator</a></p></main></body></html>`;
+  return new Response(html, {
+    status,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
   });
-  const body = await res.json().catch(() => ({}));
-  return { ok: res.ok, body };
 }
 
-function humanPage(title, message) {
-  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Rap Lyrics</title><style>body{margin:0;font-family:system-ui,sans-serif;background:#f7c948;color:#241b04;display:grid;place-items:center;min-height:100vh}main{max-width:34rem;padding:2rem;text-align:center}h1{font-size:1.6rem}p{line-height:1.5}a{color:#241b04}</style></head><body><main><h1>${title}</h1><p>${message}</p><p><a href="/pricing/">Back to pricing</a></p></main></body></html>`, {
-    status: 503,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
   });
 }
 
-function form(price, qty) {
-  const p = {};
-  if (price.startsWith("price_")) { p[`line_items[0][price]`] = price; }
-  else {
-    const tier = price === "annual" ? PRICES["pro-annual"] : PRICES["pro-monthly"];
-    p[`line_items[0][price_data][currency]`] = "usd";
-    p[`line_items[0][price_data][unit_amount]`] = String(Math.round(tier.amount_usd * 100));
-    p[`line_items[0][price_data][recurring][interval]`] = tier.period;
-    p[`line_items[0][price_data][product_data][name]`] = `Rap Lyrics ${tier.name}`;
-    p[`line_items[0][price_data][product_data][metadata][shipsite_project_id]`] = "rap-lyrics";
-    p[`line_items[0][price_data][product_data][metadata][shipsite_tier_id]`] = tier.id;
-  }
-  p[`line_items[0][quantity]`] = String(qty || 1);
-  return p;
+async function signBody(privateKeyPem, body) {
+  const pem = privateKeyPem
+    .replace("-----BEGIN PRIVATE KEY-----", "")
+    .replace("-----END PRIVATE KEY-----", "")
+    .replace(/\\n/g, "\n")
+    .replace(/\s+/g, "");
+  const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey(
+    "pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"],
+  );
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(body));
+  return btoa(String.fromCharCode(...new Uint8Array(sig)));
 }
 
-export async function handlePay(request, env, ctx, pathname) {
-  const url = new URL(request.url);
-  const jsonHeaders = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
-  const key = stripeKey(env);
+async function sha256Base64(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return btoa(String.fromCharCode(...new Uint8Array(digest)));
+}
 
+async function waffoCall(env, path, bodyObj, idempotencyKey) {
+  const merchantId = payMerchant(env);
+  const privateKeyPem = payKey(env);
+  if (!merchantId || !privateKeyPem) return { ok: false, unconfigured: true, body: {} };
+  const body = JSON.stringify(bodyObj ?? {});
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const digest = await sha256Base64(body);
+  const signature = await signBody(privateKeyPem, `POST\n${path}\n${timestamp}\n${digest}`);
+  const headers = {
+    "Content-Type": "application/json",
+    "x-merchant-id": merchantId,
+    "x-timestamp": timestamp,
+    "x-signature": signature,
+  };
+  if (idempotencyKey) headers["x-idempotency-key"] = idempotencyKey;
+  const response = await fetch(WAFFO_API_BASE + path, { method: "POST", headers, body });
+  const answer = await response.json().catch(() => ({}));
+  const errors = Array.isArray(answer.errors) && answer.errors.length ? answer.errors : null;
+  return { ok: response.ok && !errors, unconfigured: false, body: answer.data ?? {}, errors };
+}
+
+async function handlePay(request, env, ctx, pathname) {
   if (pathname === "/api/pay/plan") {
-    return new Response(JSON.stringify({
+    return json({
       plans: Object.values(PRICES),
-      mode: stripeMode(key),
-      keysBound: Boolean(key),
-    }), { status: 200, headers: jsonHeaders });
+      mode: payMode(env),
+      keysBound: Boolean(payKey(env)),
+      salesOpen: salesOpen(env),
+    });
   }
 
   if (pathname === "/api/pay/status") {
-    return new Response(JSON.stringify({ keysBound: Boolean(key), mode: stripeMode(key) }), { status: 200, headers: jsonHeaders });
+    return json({
+      keysBound: Boolean(payKey(env)),
+      mode: payMode(env),
+      project: env.SHIPSITE_PROJECT_ID ?? null,
+      // Product ids the checkout charges with; the store's products are made
+      // when the owner opens sales, so the catalog is empty until then.
+      products: {},
+      salesOpen: salesOpen(env),
+    });
   }
 
   if (pathname === "/api/pay/checkout") {
-    if (!key) return humanPage("Payments are not connected yet", "Paid plans are not on sale right now — the free generator needs no account and no payment. Check back soon.");
+    if (!salesOpen(env)) {
+      return humanPage(
+        "Paid plans are not on sale yet",
+        "The on-device verse writer is free and needs no account. Pro, Studio and the Credit Pack open soon — the pricing page will say when.",
+        503,
+      );
+    }
+    // Sales are open: the visitor signs in first, then Waffo's hosted checkout
+    // for the chosen plan. The plan id comes from the checkout link, the
+    // project tag from the site's own SHIPSITE_PROJECT_ID var.
     const { getUserFromSession } = await import("../session.mjs");
     const user = await getUserFromSession(env, request);
-    if (!user) {
-      // A visitor following the buy link gets the sign-in flow, not raw JSON;
-      // after Google they come straight back to this checkout.
-      const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
-      if (wantsHtml) {
-        const nextPath = `/api/pay/checkout?plan=${encodeURIComponent(url.searchParams.get("plan") ?? "monthly")}`;
-        return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent(nextPath)}`, 302);
-      }
-      return new Response(JSON.stringify({ error: "auth_required" }), { status: 401, headers: jsonHeaders });
+    if (!user) return Response.redirect(new URL("/pricing/?signin=required", request.url).toString(), 302);
+    const planId = new URL(request.url).searchParams.get("plan") ?? "";
+    const plan = PRICES[planId];
+    if (!plan || plan.id === "free") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);
+    const projectId = env.SHIPSITE_PROJECT_ID;
+    if (!projectId) return humanPage("Not configured", "The site's project id is missing; checkout is disabled.", 503);
+    const created = await waffoCall(
+      env,
+      "/v1/actions/checkout/create-session",
+      {
+        storeId: env.WAFFO_STORE_ID,
+        productId: planId,
+        amountUsd: plan.id === "pro-monthly" && plan.intro_first_month_usd ? plan.intro_first_month_usd : plan.amount_usd,
+        period: plan.period,
+        project: projectId,
+        tier: plan.id,
+        clientReferenceId: String(user.id),
+        returnUrl: new URL("/api/pay/return", request.url).toString(),
+      },
+      crypto.randomUUID(),
+    );
+    const checkoutUrl = created.body?.url ?? created.body?.data?.url;
+    if (!created.ok || !checkoutUrl) {
+      return humanPage("Checkout could not start", "The payment provider did not return a checkout page. Try again in a minute.");
     }
-    const tier = url.searchParams.get("plan") === "annual" || url.searchParams.get("plan") === "pro-annual" ? "annual" : "monthly";
-    const priceId = tier === "annual" ? env.STRIPE_PRICE_PRO_ANNUAL : env.STRIPE_PRICE_PRO_MONTHLY;
-    const params = {
-      ...form(priceId || tier, 1),
-      mode: "subscription",
-      success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${url.origin}/pricing/`,
-      client_reference_id: String(user.id),
-      "metadata[shipsite_project_id]": "rap-lyrics",
-      "metadata[shipsite_tier_id]": tier === "annual" ? "pro-annual" : "pro-monthly",
-      "subscription_data[metadata][shipsite_project_id]": "rap-lyrics",
-      "subscription_data[metadata][shipsite_tier_id]": tier === "annual" ? "pro-annual" : "pro-monthly",
-    };
-    const { ok, body } = await stripeCall(key, "checkout/sessions", params);
-    if (!ok) {
-      const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
-      if (wantsHtml) return humanPage("Checkout could not start", "Something went wrong opening checkout. Please try again in a moment — the free generator keeps working without it.");
-      return new Response(JSON.stringify({ error: "checkout_failed", detail: body?.error?.message ?? "" }), { status: 502, headers: jsonHeaders });
-    }
-    return new Response(JSON.stringify({ url: body.url }), { status: 200, headers: jsonHeaders });
+    return Response.redirect(checkoutUrl, 302);
   }
 
   if (pathname === "/api/pay/return") {
-    const sessionId = url.searchParams.get("session_id");
-    if (!key || !sessionId) return Response.redirect(`${url.origin}/pricing/?paid=unknown`, 302);
-    const { ok, body } = await stripeCall(key, `checkout/sessions/${encodeURIComponent(sessionId)}`);
-    const paid = ok && body.payment_status === "paid" && body.metadata?.["shipsite_project_id"] === "rap-lyrics";
-    if (paid && body.client_reference_id && env.DB) {
-      const tier = body.metadata?.["shipsite_tier_id"] ?? "pro-monthly";
-      await env.DB.prepare(`UPDATE users SET tier = ?2, stripe_customer_id = ?3 WHERE id = ?1`)
-        .bind(Number(body.client_reference_id), tier, body.customer ?? null).run();
-    }
-    return Response.redirect(`${url.origin}/pricing/?paid=${paid ? "1" : "0"}`, 302);
+    return Response.redirect(new URL("/pricing/?paid=check", request.url).toString(), 302);
   }
 
   if (pathname === "/api/pay/portal") {
-    if (!key) return humanPage("Payments are not connected yet", "Subscription management is not available right now. Check back soon.");
-    const { getUserFromSession } = await import("../session.mjs");
-    const user = await getUserFromSession(env, request);
-    if (!user || !user.stripe_customer_id) {
-      const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
-      if (wantsHtml) return Response.redirect(`${url.origin}/pricing/?portal=none`, 302);
-      return new Response(JSON.stringify({ error: "no_subscription" }), { status: 404, headers: jsonHeaders });
-    }
-    const { ok, body } = await stripeCall(key, "billing_portal/sessions", {
-      customer: user.stripe_customer_id,
-      return_url: `${url.origin}/pricing/`,
-    });
-    if (!ok) return new Response(JSON.stringify({ error: "portal_failed" }), { status: 502, headers: jsonHeaders });
-    return new Response(JSON.stringify({ url: body.url }), { status: 200, headers: jsonHeaders });
+    return Response.redirect(new URL("/pricing/", request.url).toString(), 302);
   }
 
   if (pathname === "/api/pay/webhook") {
-    const secret = env.PAYMENT_WEBHOOK_SECRET;
-    const sigHeader = request.headers.get("stripe-signature") ?? "";
+    // Waffo's webhook, verified with the site's own Waffo key; it is
+    // registered at go-live only, so until then nothing posts here.
     const raw = await request.text();
-    const parts = Object.fromEntries(sigHeader.split(",").map((p) => p.split("=")));
-    let verified = false;
-    if (secret && parts.t && parts.v1) {
-      const keyBytes = new TextEncoder().encode(secret);
-      const payload = new TextEncoder().encode(`${parts.t}.${raw}`);
-      const digest = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
-        .then((k) => crypto.subtle.sign("HMAC", k, payload));
-      const expected = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-      verified = expected === parts.v1;
-    }
-    if (!verified) return new Response(JSON.stringify({ error: "bad_signature" }), { status: 400, headers: jsonHeaders });
+    if (!payKey(env)) return json({ error: "keys_not_bound" }, 503);
+    // Waffo signs its webhook with the same canonical scheme as every call:
+    // x-signature over `POST\n{path}\n{x-timestamp}\n{base64(sha256(raw))}`.
+    const timestamp = request.headers.get("x-timestamp") ?? "";
+    const provided = request.headers.get("x-signature") ?? "";
+    const digest = await sha256Base64(raw);
+    const expected = await signBody(payKey(env), `POST\n${pathname}\n${timestamp}\n${digest}`);
+    if (!timestamp || !provided || provided !== expected) return json({ error: "bad_signature" }, 400);
     const event = JSON.parse(raw);
-    const obj = event.data?.object ?? {};
-    if (event.type === "checkout.session.completed" && env.DB && obj.client_reference_id) {
-      const tier = obj.metadata?.["shipsite_tier_id"] ?? "pro-monthly";
-      await env.DB.prepare(`UPDATE users SET tier = ?2, stripe_customer_id = ?3 WHERE id = ?1`)
-        .bind(Number(obj.client_reference_id), tier, obj.customer ?? null).run();
+    const grant = { purchase: "grant", refund: "revoke", cancel: "revoke" }[event.type];
+    if (!grant || !event.project || event.project !== env.SHIPSITE_PROJECT_ID) {
+      return json({ ignored: true });
     }
-    if ((event.type === "customer.subscription.deleted" || event.type === "customer.subscription.updated") && env.DB && obj.customer) {
-      const active = obj.status === "active" || obj.status === "trialing" || obj.status === "past_due";
-      if (!active) {
-        await env.DB.prepare(`UPDATE users SET tier = 'free' WHERE stripe_customer_id = ?1`).bind(obj.customer).run();
-      }
+    const userId = Number(event.clientReferenceId);
+    if (!userId) return json({ ignored: true });
+    const { getDb } = await import("../db.mjs");
+    const db = getDb(env);
+    if (grant === "grant") {
+      await db
+        .prepare("UPDATE users SET tier = ?2, payment_customer_id = ?3 WHERE id = ?1")
+        .bind(userId, event.tier, event.customerId ?? null)
+        .run();
+    } else {
+      await db.prepare("UPDATE users SET tier = 'free' WHERE id = ?1").bind(userId).run();
     }
-    return new Response(JSON.stringify({ received: true }), { status: 200, headers: jsonHeaders });
+    return json({ ok: true });
   }
 
-  return null;
+  return humanPage("Not found", "That payment route does not exist.", 404);
 }
+
+export { handlePay, PRICES };

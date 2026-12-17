@@ -12,37 +12,39 @@ export default function ContactPage({ content, config, route }: { content: PageC
     <>
       <SiteHeader config={config} route={route} />
       <main id="main">
-        <Section id="contact" level={1} title={content.h1} lead={content.heroText} className="contact-head">
-          <div className="contact-grid">
-            <div className="contact-form-col">
-              <ContactForm />
+        <article>
+          <Section id="contact" level={1} title={content.h1} lead={content.heroText} className="contact-head">
+            <div className="contact-grid">
+              <div className="contact-form-col">
+                <ContactForm />
+              </div>
+              <aside className="contact-aside">
+                {emailSection ? (
+                  <div className="sheet" id={emailSection.id}>
+                    <h2>{emailSection.title}</h2>
+                    <RichText text={emailSection.body} />
+                  </div>
+                ) : null}
+                {firstSection ? (
+                  <div id={firstSection.id}>
+                    <h2>{firstSection.title}</h2>
+                    <RichText text={firstSection.body} />
+                    {firstSection.items ? (
+                      <Points items={firstSection.items.map((i) => ({ key: i.title, title: i.title, text: i.body }))} />
+                    ) : null}
+                  </div>
+                ) : null}
+              </aside>
             </div>
-            <aside className="contact-aside">
-              {emailSection ? (
-                <div className="sheet" id={emailSection.id}>
-                  <h2>{emailSection.title}</h2>
-                  <RichText text={emailSection.body} />
-                </div>
-              ) : null}
-              {firstSection ? (
-                <div id={firstSection.id}>
-                  <h2>{firstSection.title}</h2>
-                  <RichText text={firstSection.body} />
-                  {firstSection.items ? (
-                    <Points items={firstSection.items.map((i) => ({ key: i.title, title: i.title, text: i.body }))} />
-                  ) : null}
-                </div>
-              ) : null}
-            </aside>
-          </div>
-        </Section>
-        {restSections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={<InlineText text={section.body ?? ""} />}>
-            {section.items ? (
-              <Points items={section.items.map((i) => ({ key: i.title, title: i.title, text: i.body }))} />
-            ) : null}
           </Section>
-        ))}
+          {restSections.map((section) => (
+            <Section key={section.id} id={section.id} title={section.title} lead={<InlineText text={section.body ?? ""} />}>
+              {section.items ? (
+                <Points items={section.items.map((i) => ({ key: i.title, title: i.title, text: i.body }))} />
+              ) : null}
+            </Section>
+          ))}
+        </article>
       </main>
       <SiteFooter config={config} />
     </>
