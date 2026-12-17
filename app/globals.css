@@ -28,6 +28,11 @@
 /* ink tuned for the accent ground only; scoped to where the accent fill paints */
 .btn-primary, .site-nav .nav-cta, .sheet .rhyme, .plan-card .btn-primary, .vg .btn-go, .bt-btn.bt-active { --accent-ink: #1a1e20; }
 
+/* reading rhythm, whole site: break headings and leads between phrases,
+   keep paragraph raggedness even so no last line hangs tiny */
+h1, h2, h3, .ss-lead { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
 :root {
   --surface-alt: #1f2e32;
   --text-muted: var(--text-quiet, #a9bcba);
@@ -139,6 +144,8 @@ img { max-width: 100%; height: auto; display: block; }
 .prose a:hover, .rich p a:hover { color: var(--accent); }
 .doc-page h1 { font-size: clamp(2.2rem, 5vw, 3rem); }
 .doc-meta { color: var(--text-quiet); font-size: .9rem; margin-bottom: var(--space-group); }
+/* privacy and terms read as long documents: one narrower, scannable measure */
+.doc-body { --ss-measure: 64ch; }
 .faq-list { display: grid; gap: var(--space-group); max-width: 72ch; }
 .faq-list h3 { color: var(--accent); }
 .pricing-grid { display: grid; gap: var(--space-group); }
@@ -407,7 +414,8 @@ dl.faq dd { margin: 0; max-width: 80ch; }
 .bt-btn.bt-active { background: var(--accent); color: var(--accent-ink); }
 .billing-toggle-wrap[data-billing="month"] .plan-yearly { display: none; }
 .billing-toggle-wrap[data-billing="year"] .plan-monthly { display: none; }
-.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: stretch; margin: 0; padding: 0; }
+.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; align-items: stretch; margin: 0; padding: 0; }
+.plan-card p { max-width: 68ch; }
 .plans-heading { margin: 0 0 8px; }
 .plans-intro { margin: 0 0 20px; color: var(--secondary); max-width: 68ch; }
 .plan-card { display: flex; flex-direction: column; gap: 10px; }

@@ -41,7 +41,7 @@
           "billing": "year",
           "price": "$89.99",
           "priceNote": "a year, billed once",
-          "body": "Everything in Pro, billed once a year instead of monthly: the same stronger cloud model, 400 full-song generations a month, the same clean version and priority lane. Cancel anytime and keep access to the end of the year you paid for. Coming soon."
+          "body": "Everything in Pro, billed once a year instead of monthly: the same stronger cloud model, the same clean version and priority lane. Cancel anytime and keep access to the end of the year you paid for. Coming soon."
         },
         {
           "title": "Studio monthly",
@@ -113,7 +113,7 @@
     },
     {
       "question": "When do the paid plans open?",
-      "answer": "Paid plans are coming soon. They open once the cloud lane is connected, and this page says when. Until then nothing is charged, and the on-device writer stays free with no daily limit."
+      "answer": "Paid plans are coming soon. Until then nothing is charged, and the on-device writer stays free with no daily limit."
     }
   ],
   "schema": {
@@ -138,7 +138,7 @@
           { "@type": "Question", "name": "What is refundable?", "acceptedAnswer": { "@type": "Answer", "text": "Billing errors are put right through the contact form with your receipt. Used generations are not refundable on request." } },
           { "@type": "Question", "name": "What counts as one generation?", "acceptedAnswer": { "@type": "Answer", "text": "One full-song output from the cloud model. A subscription's count resets at the start of each billing period." } },
           { "@type": "Question", "name": "Are taxes included?", "acceptedAnswer": { "@type": "Answer", "text": "Prices are in USD. Any tax is shown at Waffo checkout before you pay." } },
-          { "@type": "Question", "name": "When do the paid plans open?", "acceptedAnswer": { "@type": "Answer", "text": "Paid plans are coming soon. They open once the cloud lane is connected, and the pricing page says when. Until then nothing is charged." } }
+          { "@type": "Question", "name": "When do the paid plans open?", "acceptedAnswer": { "@type": "Answer", "text": "Paid plans are coming soon. Until then nothing is charged." } }
         ]
       },
       {
