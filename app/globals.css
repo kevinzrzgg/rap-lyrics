@@ -245,7 +245,11 @@ img { max-width: 100%; height: auto; display: block; }
 .btn-primary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .btn-primary[aria-disabled="true"] { filter: saturate(.4) brightness(.75); box-shadow: none; cursor: not-allowed; }
 .btn-primary[aria-busy="true"] { background: #d9ad34; }
-.vg .btn-primary { width: 100%; }
+/* The primary action is a button, not a banner: natural width beside the
+   fields it starts (full-width stretch only on phone, where the tap target
+   spans the card). */
+.vg .btn-primary { width: fit-content; }
+@media (max-width: 899px) { .vg .btn-primary { width: 100%; } }
 .vg-result {
   background: var(--surface-alt);
   border-radius: var(--radius); padding: clamp(16px, 2.5vw, 24px);
