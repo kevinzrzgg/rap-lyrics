@@ -402,6 +402,10 @@ dl.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column
 dl.faq .faq-item { padding: 18px 0; }
 dl.faq dt { margin: 0 0 6px; font-weight: 700; color: var(--accent); }
 dl.faq dd { margin: 0; max-width: 80ch; }
+/* Long answers read in one scannable column: two columns of a reading section
+   leave each answer about 40 characters a line (too narrow to scan). */
+dl.faq[data-one-col] { grid-template-columns: 1fr; }
+dl.faq[data-one-col] dd { max-width: 60ch; }
 @media (max-width: 720px) { dl.faq { grid-template-columns: 1fr; } }
 
 /* hero intro: the comp puts heroText under the tool (.ss-hero-intro) */
