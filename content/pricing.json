@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Three ways to use Rap Lyrics. The big figure on each card is what you pay per billing period. Paid plans are coming soon — nothing is charged before they open.",
+      "body": "Four kinds of plan. The big figure on each card is what you pay per billing period. Paid plans are coming soon — nothing is charged before they open.",
       "items": [
         {
           "title": "Free",
@@ -49,6 +49,20 @@
           "price": "$19.99",
           "priceNote": "a month",
           "body": "Everything in Pro, three times the volume: 1,100 full-song generations a month for daily writers, teachers and creators who batch full songs every week. Priority generation, first in line, and clean version holds on every generation. Coming soon."
+        },
+        {
+          "title": "Studio yearly",
+          "billing": "year",
+          "price": "$199.99",
+          "priceNote": "a year, billed once",
+          "body": "Everything in Studio monthly, billed once a year instead of monthly at the same 1,100-songs-a-month allowance. Cancel anytime and keep access to the end of the year you paid for. Coming soon."
+        },
+        {
+          "title": "Credit Pack",
+          "billing": "once",
+          "price": "$4.99",
+          "priceNote": "once",
+          "body": "100 cloud credits for full songs, one payment, no subscription. Credits never expire — use them whenever you want a few full songs without a recurring plan. Coming soon."
         }
       ]
     },
@@ -60,7 +74,7 @@
         "caption": "Free vs Pro vs Studio",
         "columns": ["", "Free", "Pro", "Studio"],
         "rows": [
-          { "cells": ["Price", "$0", "$9.99/mo or $89.99/yr", "$19.99/mo"] },
+          { "cells": ["Price", "$0", "$9.99/mo or $89.99/yr", "$19.99/mo or $199.99/yr"] },
           { "cells": ["Output", "One 16-bar verse with a hook", "Full song: verses, hook and bridge", "Full song: verses, hook and bridge"] },
           { "cells": ["Writer", "On your own device", "Stronger cloud model", "Stronger cloud model"] },
           { "cells": ["Allowance", "No daily limit on device-written verses", "400 songs a month", "1,100 songs a month"] },
@@ -80,7 +94,9 @@
           { "cells": ["Free", "$0", "Nothing to renew"] },
           { "cells": ["Pro monthly", "$9.99", "$9.99/month"] },
           { "cells": ["Pro yearly", "$89.99", "$89.99/year"] },
-          { "cells": ["Studio monthly", "$19.99", "$19.99/month"] }
+          { "cells": ["Studio monthly", "$19.99", "$19.99/month"] },
+          { "cells": ["Studio yearly", "$199.99", "$199.99/year"] },
+          { "cells": ["Credit Pack", "$4.99", "Nothing to renew; credits never expire"] }
         ]
       }
     },
@@ -128,7 +144,9 @@
           { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
           { "@type": "Offer", "name": "Pro", "price": "9.99", "priceCurrency": "USD", "description": "per month" },
           { "@type": "Offer", "name": "Pro yearly", "price": "89.99", "priceCurrency": "USD", "description": "per year, billed yearly" },
-          { "@type": "Offer", "name": "Studio", "price": "19.99", "priceCurrency": "USD", "description": "per month" }
+          { "@type": "Offer", "name": "Studio", "price": "19.99", "priceCurrency": "USD", "description": "per month" },
+          { "@type": "Offer", "name": "Studio yearly", "price": "199.99", "priceCurrency": "USD", "description": "per year, billed yearly" },
+          { "@type": "Offer", "name": "Credit Pack", "price": "4.99", "priceCurrency": "USD", "description": "one-time purchase of 100 credits" }
         ]
       },
       {
