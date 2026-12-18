@@ -3,8 +3,8 @@
 // Live trust proof beside the offer. Counts come only from GET
 // /api/conversion-proof (real events stored on this site); this component
 // never invents a number, a review or a refund promise. With no consented
-// reviews it says so. Refund and cancel are stated as the real terms: Pro
-// is not on sale yet, so there is nothing to cancel and nothing charged.
+// reviews it says so. Refund and cancel are stated as the real terms of the
+// sale.
 import { useEffect, useState } from "react";
 
 type Proof = {
@@ -39,9 +39,22 @@ export default function OfferProof() {
 
   return (
     <aside className="offer-proof" role="region" data-conversion-proof="usage" aria-label="Offer terms and recent results">
-      <p className="offer-proof-terms">
-        <strong>Refund and cancel.</strong> Cancel any time from your account or through the contact form, and you keep access to the end of the period you paid for. A billing error is put right through the contact form with your receipt. The Pro $2 first month is for first-time buyers only.
-      </p>
+      <table className="offer-terms">
+        <tbody>
+          <tr>
+            <th scope="row">Cancel</th>
+            <td>Any time, in the billing portal (Manage or cancel your plan on this page) or through the contact form — access runs to the end of the period you paid for.</td>
+          </tr>
+          <tr>
+            <th scope="row">Refund</th>
+            <td>A billing error is put right through the contact form with your receipt.</td>
+          </tr>
+          <tr>
+            <th scope="row">First month</th>
+            <td>The Pro $2 first month is for first-time buyers only.</td>
+          </tr>
+        </tbody>
+      </table>
       <p className="offer-proof-count" data-results-7d={results ?? ""}>
         {results === null
           ? "Recent results are counted on this site and shown here once the count loads."

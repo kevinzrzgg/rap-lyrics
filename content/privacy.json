@@ -18,7 +18,17 @@
     {
       "id": "retention-rights",
       "title": "How long, and your choices",
-      "body": "Account data is kept until you ask for deletion; billing records are kept as tax law requires. To delete your account or ask about your data, write through the contact form. Personal information is never sold or shared for advertising."
+      "body": "Account data is kept until you ask for deletion; billing records are kept as tax law requires. To delete your account or ask about your data, write through the contact form. Personal information is never sold or shared for advertising.",
+      "table": {
+        "caption": "What is stored, for how long, and your choice",
+        "columns": ["Data", "Kept", "Your choice"],
+        "rows": [
+          { "cells": ["Free verse content", "On your device only; the site stores nothing", "Nothing to delete"] },
+          { "cells": ["Account email and sign-in identifier", "Until you ask for deletion", "Delete through the contact form"] },
+          { "cells": ["Subscription status and customer reference", "As tax law requires for billing records", "Cancel in the billing portal"] },
+          { "cells": ["Server error logs", "30 days", "Deleted automatically"] }
+        ]
+      }
     },
     {
       "id": "children",

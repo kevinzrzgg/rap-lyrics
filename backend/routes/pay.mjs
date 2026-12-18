@@ -208,7 +208,31 @@ async function handlePay(request, env, ctx, pathname) {
   }
 
   if (pathname === "/api/pay/portal") {
-    return Response.redirect(new URL("/pricing/", request.url).toString(), 302);
+    // The billing portal: a signed-in buyer lands on a page that names their
+    // plan and the way to cancel it; anyone else is sent to sign-in (browser)
+    // or asked to sign in (script). Never an error page.
+    const { getUserFromSession, paidTier } = await import("../session.mjs");
+    const user = await getUserFromSession(env, request);
+    if (!user) {
+      const wantsPage = (request.headers.get("Sec-Fetch-Mode") ?? "navigate") === "navigate";
+      if (wantsPage) {
+        return Response.redirect(new URL("/api/auth/google/start?returnTo=/api/pay/portal", request.url).toString(), 302);
+      }
+      return json({ error: "signin_required" }, 401);
+    }
+    const tier = paidTier(user);
+    if (tier) {
+      return humanPage(
+        "Billing portal",
+        "You are signed in. Your plan: " + tier + ". To cancel, use the contact form with the email you subscribed with — cancellation is honoured any time and your access runs to the end of the period you paid for. A billing error is put right with your receipt.",
+        200,
+      );
+    }
+    return humanPage(
+      "Billing portal",
+      "You are signed in, but no active paid plan is on this account. If you have paid and the plan is not showing, use the contact form with your receipt and it will be put right.",
+      200,
+    );
   }
 
   if (pathname === "/api/pay/webhook") {

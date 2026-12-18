@@ -2,6 +2,7 @@ import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
+import FactsTable from "@/components/site/FactsTable";
 
 export default function PrivacyPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const updated = content.description?.match(/\d{4}-\d{2}-\d{2}/)?.[0];
@@ -20,6 +21,7 @@ export default function PrivacyPage({ content, config, route }: { content: PageC
           {content.sections.map((section) => (
             <Section key={section.id} id={section.id} title={section.title} className="doc-section">
               <RichText text={section.body} />
+              {section.table ? <FactsTable table={section.table} /> : null}
               {section.items?.length ? (
                 <ul className="doc-points">
                   {section.items.map((item) => (

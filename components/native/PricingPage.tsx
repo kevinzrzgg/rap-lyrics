@@ -104,6 +104,13 @@ export default function PricingPage({ content, config, route }: { content: PageC
                   );
                 })}
               </BillingToggle>
+              <p className="plans-manage">
+                Already on a paid plan?{" "}
+                <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+                  Manage or cancel your plan
+                </a>{" "}
+                in the billing portal — cancelling keeps your access to the end of the period you paid for.
+              </p>
             </>
           ) : null}
         </Section>

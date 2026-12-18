@@ -381,6 +381,39 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* Pricing: comparison table and FAQ read as scannable blocks */
+/* One reading measure for the page's prose, one width for its headings
+   (QA page-order on / and /pricing/): every stacked paragraph and FAQ entry
+   reads at the kit's content measure; headings stay on the kit's lead width.
+   .doc-body keeps its own narrower measure, so its FAQ entries follow it. */
+main .ss-section p.lead,
+main .ss-section .ss-flow > p,
+main .ss-section .faq dt,
+main .ss-section .faq dd,
+main .ss-section .home-intro,
+main .ss-section .plans-intro {
+  max-inline-size: var(--ss-measure);
+}
+
+/* The offer's terms as a small definition table beside the offer card
+   (QA route-2 page-order at p.offer-proof-terms). */
+.offer-terms {
+  max-inline-size: var(--ss-measure);
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.offer-terms th[scope="row"] {
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+  padding: 6px 16px 6px 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.offer-terms td {
+  vertical-align: top;
+  padding: 6px 0;
+}
+
 /* Pricing comparison table: every cell reads as its own (Free vs Pro) */
 .table-wrap { overflow-x: auto; }
 .table-wrap table { width: 100%; min-width: 560px; border-collapse: collapse; }
