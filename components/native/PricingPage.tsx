@@ -2,12 +2,21 @@ import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
-import PayCta from "@/components/site/PayCta";
 import BillingToggle from "@/components/site/BillingToggle";
 import OfferProof from "@/components/site/OfferProof";
 
 type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
-type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
+type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean; tier?: string };
+
+// Checkout label per tier id. Pro monthly leads with the intro price, the
+// others with the renewal or one-time price the card shows.
+const CHECKOUT_LABELS: Record<string, string> = {
+  "pro-monthly": "Get Pro — $2.19 first month",
+  "pro-annual": "Get Pro — $89.99/year",
+  "studio-monthly": "Get Studio — $19.99/month",
+  "studio-annual": "Get Studio — $199.99/year",
+  "credit-pack": "Buy 100 credits — $4.99",
+};
 
 /** A facts table from the content: first column reads as row labels, every other cell carries its column's name for the phone restack. */
 function FactsTableBlock({ table }: { table: FactsTable }) {
@@ -34,9 +43,9 @@ function FactsTableBlock({ table }: { table: FactsTable }) {
 
 /**
  * /pricing/ — four kinds of plan (Free, Pro, Studio, Credit Pack), Pro and
- * Studio with monthly and yearly cards behind one billing toggle. Free-first
- * launch: paid cards are honest "coming soon" controls, never checkout links;
- * the price each card shows is the contract's, with its billing period.
+ * Studio with monthly and yearly cards behind one billing toggle. Sales are
+ * open: every paid card carries its checkout link and leads with the price
+ * the card shows — Pro's first month at $2.19 included.
  */
 export default function PricingPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const plansSection = content.sections.find((s) => s.id === "plans");
@@ -76,7 +85,16 @@ export default function PricingPage({ content, config, route }: { content: PageC
                       ) : (
                         <>
                           {!plan.title.startsWith("Pro yearly") ? <OfferProof /> : null}
-                          <PayCta label="Coming soon" note={false} />
+                          {plan.tier ? (
+                            <a
+                              className="btn btn-primary plan-cta"
+                              href={`/api/pay/checkout?plan=${plan.tier}`}
+                              data-shipsite-checkout
+                              data-product={plan.tier}
+                            >
+                              {CHECKOUT_LABELS[plan.tier] ?? "Buy now"}
+                            </a>
+                          ) : null}
                         </>
                       )}
                     </article>

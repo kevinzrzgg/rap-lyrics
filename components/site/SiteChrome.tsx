@@ -8,6 +8,18 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { normalizeRoutePath, type Route, type SiteConfig } from "@/lib/site-config";
+import { AccountArea } from "@/components/AccountArea";
+
+// The plan names the header's account menu shows for a tier id: the pricing
+// contract's names, monthly/annual ids and the credit pack included.
+const PLAN_NAMES: Record<string, string> = {
+  pro: "Pro", "pro-monthly": "Pro", "pro-annual": "Pro",
+  studio: "Studio", "studio-monthly": "Studio", "studio-annual": "Studio",
+  "credit-pack": "Credit Pack",
+};
+function planName(planId: string): string {
+  return PLAN_NAMES[planId] ?? planId.charAt(0).toUpperCase() + planId.slice(1);
+}
 
 const CHROME_LINKS = [
   { label: "Pricing", href: "/pricing/" },
@@ -78,6 +90,8 @@ export function SiteHeader({
             Write a verse
           </a>
         </nav>
+        {/* The account area at the header's right end: Sign in with Google, then the account menu. */}
+        <AccountArea planName={planName} />
       </div>
     </header>
   );

@@ -23,6 +23,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-8c528d5e-c0c-rap-lyrics.shipsite-preview.dev
 SHIPSITE_ENVIRONMENT = "production"
 WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
 SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
+# Sales open (this change): /api/pay/* leave their honest not-connected state.
+PAYMENT_SALES_OPEN = "1"
 
 [[d1_databases]]
 binding = "DB"
@@ -53,8 +55,10 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8c528d5e-c0c-rap-lyrics.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
-WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
-SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
+  WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
+  SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
+  # Sales open (this change): the preview takes test payments.
+  PAYMENT_SALES_OPEN = "1"
 
 
 [env.production]
@@ -82,5 +86,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://raplyrics.org"
 WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
 SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
-SHIPSITE_ENVIRONMENT = "production"
+  SHIPSITE_ENVIRONMENT = "production"
+  # Sales open (this change): production charges with the live keys.
+  PAYMENT_SALES_OPEN = "1"
 

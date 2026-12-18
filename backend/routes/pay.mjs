@@ -47,6 +47,19 @@ const PRICES = {
   },
 };
 
+// Tier id → the Waffo var that carries that tier's product id in this
+// environment (the test products on the preview, their prod versions on
+// production). The ids are recorded in wrangler.toml's [env.preview.vars] and
+// [env.production.vars] once the store's products are created; /api/pay/status
+// reports them so Shipsite and QA can see what checkout charges with.
+const WAFFO_PRODUCT_VARS = {
+  "pro-monthly": "WAFFO_PRODUCT_PRO_MONTHLY",
+  "pro-annual": "WAFFO_PRODUCT_PRO_ANNUAL",
+  "studio-monthly": "WAFFO_PRODUCT_STUDIO_MONTHLY",
+  "studio-annual": "WAFFO_PRODUCT_STUDIO_ANNUAL",
+  "credit-pack": "WAFFO_PRODUCT_CREDIT_PACK",
+};
+
 function payKey(env) {
   return env.SHIPSITE_ENVIRONMENT === "preview"
     ? env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY
@@ -139,9 +152,12 @@ async function handlePay(request, env, ctx, pathname) {
       keysBound: Boolean(payKey(env)),
       mode: payMode(env),
       project: env.SHIPSITE_PROJECT_ID ?? null,
-      // Product ids the checkout charges with; the store's products are made
-      // when the owner opens sales, so the catalog is empty until then.
-      products: {},
+      // The product ids checkout charges with, from this environment's vars.
+      products: Object.fromEntries(
+        Object.entries(WAFFO_PRODUCT_VARS)
+          .map(([tier, v]) => [tier, env[v] ?? null])
+          .filter(([, id]) => id),
+      ),
       salesOpen: salesOpen(env),
     });
   }
