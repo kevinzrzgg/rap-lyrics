@@ -15,7 +15,8 @@
 const WAFFO_API_BASE = "https://api.waffo.ai";
 
 // The pricing contract (plan pricing.md): Free $0 on device; Pro $9.99 a month
-// with the first month at $2.19 for first-time buyers; Pro yearly $89.99;
+// with the first month at $2.00 for first-time buyers (owner's decision: exactly
+// $2 — it renews at the regular $9.99/month); Pro yearly $89.99;
 // Studio $19.99 a month at 1,100 generations (kept at or below 1,139 so the
 // tier's gross margin stays at or above 50% at the contract's provider cost);
 // Studio yearly $199.99; Credit Pack $4.99 once for 100 generations that never
@@ -27,7 +28,7 @@ const PRICES = {
   },
   "pro-monthly": {
     id: "pro-monthly", name: "Pro monthly", amount_usd: 9.99, period: "month",
-    intro_first_month_usd: 2.19, cloud_generations_per_month: 400,
+    intro_first_month_usd: 2.00, cloud_generations_per_month: 400,
   },
   "pro-annual": {
     id: "pro-annual", name: "Pro yearly", amount_usd: 89.99, period: "year",
