@@ -40,7 +40,7 @@ export default function OfferProof() {
   return (
     <aside className="offer-proof" role="region" data-conversion-proof="usage" aria-label="Offer terms and recent results">
       <p className="offer-proof-terms">
-        <strong>Refund and cancel.</strong> Pro is not on sale yet, so nothing is charged and there is nothing to cancel. When Pro opens, you cancel any time and a refund follows the terms on this page — no charge before that.
+        <strong>Refund and cancel.</strong> Cancel any time from your account or through the contact form, and you keep access to the end of the period you paid for. A billing error is put right through the contact form with your receipt. The Pro $2 first month is for first-time buyers only.
       </p>
       <p className="offer-proof-count" data-results-7d={results ?? ""}>
         {results === null

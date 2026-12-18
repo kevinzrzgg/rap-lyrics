@@ -2,16 +2,24 @@ import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
-import PayCta from "@/components/site/PayCta";
+
 import BillingToggle from "@/components/site/BillingToggle";
 import OfferProof from "@/components/site/OfferProof";
 
 type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
 
-/** Entry-offer label per plan (keys are the content card titles, kebab-cased). The owner sets Pro's first month at exactly $2, renews at the regular $9.99/month. */
+/** Checkout tier per paid plan card (keys are the content card titles, kebab-cased) — the plan= of its checkout link — and the label its control leads with. The owner sets Pro's first month at exactly $2, renewing at the regular $9.99/month; the yearly and Studio cards carry no intro offer. */
+const CHECKOUT_TIERS: Record<string, string> = {
+  "pro-monthly": "pro",
+  "pro-yearly": "pro-annual",
+  "studio-monthly": "studio",
+};
+
 const CHECKOUT_LABELS: Record<string, string> = {
   "pro-monthly": "Get Pro — $2 first month",
+  "pro-yearly": "Get Pro yearly — $89.99/year",
+  "studio-monthly": "Get Studio — $19.99/month",
 };
 
 /** A facts table from the content: first column reads as row labels, every other cell carries its column's name for the phone restack. */
@@ -39,9 +47,9 @@ function FactsTableBlock({ table }: { table: FactsTable }) {
 
 /**
  * /pricing/ — four kinds of plan (Free, Pro, Studio, Credit Pack), Pro and
- * Studio with monthly and yearly cards behind one billing toggle. Free-first
- * launch: paid cards are honest "coming soon" controls, never checkout links;
- * the price each card shows is the contract's, with its billing period.
+ * Studio with monthly and yearly cards behind one billing toggle. Selling is
+ * on: every paid card carries its real checkout link, and the price each card
+ * shows is the contract's, with its billing period.
  */
 export default function PricingPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const plansSection = content.sections.find((s) => s.id === "plans");
@@ -57,6 +65,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
               <BillingToggle>
                 {(plansSection.items ?? []).map((raw) => {
                   const plan = raw as PlanItem;
+                  const tierKey = plan.title.toLowerCase().replace(/\s+/g, "-");
                   const billingClass =
                     plan.billing === "year"
                       ? "plan-yearly"
@@ -81,7 +90,14 @@ export default function PricingPage({ content, config, route }: { content: PageC
                       ) : (
                         <>
                           {!plan.title.startsWith("Pro yearly") ? <OfferProof /> : null}
-                          <PayCta label={CHECKOUT_LABELS[plan.title.toLowerCase().replace(/\s+/g, "-")] ?? "Coming soon"} note={false} />
+                          <a
+                            className="btn btn-primary plan-cta"
+                            href={`/api/pay/checkout?plan=${CHECKOUT_TIERS[tierKey]}`}
+                            data-shipsite-checkout="true"
+                            data-product={CHECKOUT_TIERS[tierKey]}
+                          >
+                            {CHECKOUT_LABELS[tierKey] ?? "Buy this plan"}
+                          </a>
                         </>
                       )}
                     </article>

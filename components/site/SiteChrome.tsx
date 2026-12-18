@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { normalizeRoutePath, type Route, type SiteConfig } from "@/lib/site-config";
+import { AccountArea } from "@/components/AccountArea";
 
 const CHROME_LINKS = [
   { label: "Pricing", href: "/pricing/" },
@@ -77,6 +78,7 @@ export function SiteHeader({
           <a className="nav-cta" href="/#generator" onClick={() => setOpen(false)}>
             Write a verse
           </a>
+          <AccountArea />
         </nav>
       </div>
     </header>

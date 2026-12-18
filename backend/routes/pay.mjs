@@ -26,16 +26,16 @@ const PRICES = {
     id: "free", name: "Free", amount_usd: 0, period: "month",
     device_verses: "unlimited", cloud_generations_per_month: 0,
   },
-  "pro-monthly": {
-    id: "pro-monthly", name: "Pro monthly", amount_usd: 9.99, period: "month",
+  pro: {
+    id: "pro", name: "Pro monthly", amount_usd: 9.99, period: "month",
     intro_first_month_usd: 2.00, cloud_generations_per_month: 400,
   },
   "pro-annual": {
     id: "pro-annual", name: "Pro yearly", amount_usd: 89.99, period: "year",
     cloud_generations_per_month: 400,
   },
-  "studio-monthly": {
-    id: "studio-monthly", name: "Studio monthly", amount_usd: 19.99, period: "month",
+  studio: {
+    id: "studio", name: "Studio monthly", amount_usd: 19.99, period: "month",
     cloud_generations_per_month: 1100,
   },
   "studio-annual": {
@@ -68,6 +68,20 @@ function payMode(env) {
 // every paid plan "Coming soon" and nothing links here.
 function salesOpen(env) {
   return env.PAYMENT_SALES_OPEN === "1" && Boolean(payKey(env));
+}
+
+// The Waffo product id per tier, from the site's own WAFFO_PRODUCT_* vars
+// (recorded in wrangler.toml per environment, created in this site's store
+// with the store command). Checkout charges with these, never with the tier
+// id itself, and /api/pay/status reports them so the catalog is checkable.
+function products(env) {
+  const ids = {};
+  for (const tier of Object.keys(PRICES)) {
+    if (tier === "free") continue;
+    const value = env[`WAFFO_PRODUCT_${tier.toUpperCase().replace(/-/g, "_")}`];
+    if (value) ids[tier] = value;
+  }
+  return ids;
 }
 
 function humanPage(title, message, status = 503) {
@@ -140,9 +154,8 @@ async function handlePay(request, env, ctx, pathname) {
       keysBound: Boolean(payKey(env)),
       mode: payMode(env),
       project: env.SHIPSITE_PROJECT_ID ?? null,
-      // Product ids the checkout charges with; the store's products are made
-      // when the owner opens sales, so the catalog is empty until then.
-      products: {},
+      // Product ids the checkout charges with, per tier (WAFFO_PRODUCT_*).
+      products: products(env),
       salesOpen: salesOpen(env),
     });
   }
@@ -166,13 +179,15 @@ async function handlePay(request, env, ctx, pathname) {
     if (!plan || plan.id === "free") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);
     const projectId = env.SHIPSITE_PROJECT_ID;
     if (!projectId) return humanPage("Not configured", "The site's project id is missing; checkout is disabled.", 503);
+    const productId = products(env)[plan.id];
+    if (!productId) return humanPage("Checkout unavailable", "This plan is not open for sale yet. The pricing page shows what is on sale today.", 503);
     const created = await waffoCall(
       env,
       "/v1/actions/checkout/create-session",
       {
         storeId: env.WAFFO_STORE_ID,
-        productId: planId,
-        amountUsd: plan.id === "pro-monthly" && plan.intro_first_month_usd ? plan.intro_first_month_usd : plan.amount_usd,
+        productId,
+        amountUsd: plan.id === "pro" && plan.intro_first_month_usd ? plan.intro_first_month_usd : plan.amount_usd,
         period: plan.period,
         project: projectId,
         tier: plan.id,
