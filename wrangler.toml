@@ -25,6 +25,15 @@ WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
 SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
 # Sales open (this change): /api/pay/* leave their honest not-connected state.
 PAYMENT_SALES_OPEN = "1"
+# Each paid tier's product id in the site's own Waffo store (checkout charges
+# with these; /api/pay/status reports them).
+WAFFO_PRODUCT_PRO = "PROD_08jIHPbaAfoZnA8vKjuQPB"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_6Pd8jhcEsFWJMUgJMItwhd"
+WAFFO_PRODUCT_STUDIO = "PROD_16lJhfr3INLWJkfPSgSqAb"
+WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_05QSriTMNrETZ7iG8KtWdb"
+WAFFO_PRODUCT_CREDIT_PACK = "PROD_4y7K97RoEjIVwwZF4AstFn"
+# Pro's first-month intro: first-time-only promotion code on the pro product.
+WAFFO_PROMO_PRO = "PROFIRST"
 
 [[d1_databases]]
 binding = "DB"
@@ -59,6 +68,12 @@ SHIPSITE_ENVIRONMENT = "preview"
   SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
   # Sales open (this change): the preview takes test payments.
   PAYMENT_SALES_OPEN = "1"
+  WAFFO_PRODUCT_PRO = "PROD_08jIHPbaAfoZnA8vKjuQPB"
+  WAFFO_PRODUCT_PRO_ANNUAL = "PROD_6Pd8jhcEsFWJMUgJMItwhd"
+  WAFFO_PRODUCT_STUDIO = "PROD_16lJhfr3INLWJkfPSgSqAb"
+  WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_05QSriTMNrETZ7iG8KtWdb"
+  WAFFO_PRODUCT_CREDIT_PACK = "PROD_4y7K97RoEjIVwwZF4AstFn"
+  WAFFO_PROMO_PRO = "PROFIRST"
 
 
 [env.production]
@@ -89,4 +104,10 @@ SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
   SHIPSITE_ENVIRONMENT = "production"
   # Sales open (this change): production charges with the live keys.
   PAYMENT_SALES_OPEN = "1"
+  WAFFO_PRODUCT_PRO = "PROD_08jIHPbaAfoZnA8vKjuQPB"
+  WAFFO_PRODUCT_PRO_ANNUAL = "PROD_6Pd8jhcEsFWJMUgJMItwhd"
+  WAFFO_PRODUCT_STUDIO = "PROD_16lJhfr3INLWJkfPSgSqAb"
+  WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_05QSriTMNrETZ7iG8KtWdb"
+  WAFFO_PRODUCT_CREDIT_PACK = "PROD_4y7K97RoEjIVwwZF4AstFn"
+  WAFFO_PROMO_PRO = "PROFIRST"
 

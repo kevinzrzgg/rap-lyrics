@@ -35,7 +35,7 @@
           "priceWas": "$9.99",
           "priceNote": "first month, then $9.99/month",
           "featured": true,
-          "tier": "pro-monthly",
+          "tier": "pro",
           "body": "A full song in seconds: verses, hook and bridge written by a stronger cloud model. Tighter rhymes and a steadier flow than the on-device writer. Clean version holds on every generation. Priority generation, first in line. 400 full-song generations a month. Edit and regenerate keep your previous version. Cancel anytime, keep access to the end of the period."
         },
         {
@@ -51,7 +51,7 @@
           "billing": "month",
           "price": "$19.99",
           "priceNote": "a month",
-          "tier": "studio-monthly",
+          "tier": "studio",
           "body": "Everything in Pro, three times the volume: 1,100 full-song generations a month for daily writers, teachers and creators who batch full songs every week. Priority generation, first in line, and clean version holds on every generation."
         },
         {
@@ -114,7 +114,7 @@
   "faq": [
     {
       "question": "How does billing work, and how do I cancel?",
-      "answer": "Pro and Studio renew automatically at the price you signed up at. Cancel anytime from your account or by message through the contact form, and you keep access to the end of the period you paid for."
+      "answer": "Pro and Studio renew automatically at the price you signed up at. Cancel with the \"Manage or cancel your plan\" link on this page: it opens your billing portal at the payment provider, and cancelling keeps your access to the end of the period you paid for."
     },
     {
       "question": "What is refundable?",
@@ -157,7 +157,7 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "How does billing work, and how do I cancel?", "acceptedAnswer": { "@type": "Answer", "text": "Pro and Studio renew automatically at the price you signed up at. Cancel anytime and you keep access to the end of the period you paid for." } },
+          { "@type": "Question", "name": "How does billing work, and how do I cancel?", "acceptedAnswer": { "@type": "Answer", "text": "Pro and Studio renew automatically at the price you signed up at. Cancel with the Manage or cancel your plan link on the pricing page, which opens your billing portal at the payment provider; cancelling keeps access to the end of the period you paid for." } },
           { "@type": "Question", "name": "What is refundable?", "acceptedAnswer": { "@type": "Answer", "text": "Billing errors are put right through the contact form with your receipt. Used generations are not refundable on request." } },
           { "@type": "Question", "name": "What counts as one generation?", "acceptedAnswer": { "@type": "Answer", "text": "One full-song output from the cloud model. A subscription's count resets at the start of each billing period." } },
           { "@type": "Question", "name": "Are taxes included?", "acceptedAnswer": { "@type": "Answer", "text": "Prices are in USD. Any tax is shown at Waffo checkout before you pay." } },

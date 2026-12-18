@@ -25,16 +25,16 @@ const PRICES = {
     id: "free", name: "Free", amount_usd: 0, period: "month",
     device_verses: "unlimited", cloud_generations_per_month: 0,
   },
-  "pro-monthly": {
-    id: "pro-monthly", name: "Pro monthly", amount_usd: 9.99, period: "month",
+  pro: {
+    id: "pro", name: "Pro monthly", amount_usd: 9.99, period: "month",
     intro_first_month_usd: 2.19, cloud_generations_per_month: 400,
   },
   "pro-annual": {
     id: "pro-annual", name: "Pro yearly", amount_usd: 89.99, period: "year",
     cloud_generations_per_month: 400,
   },
-  "studio-monthly": {
-    id: "studio-monthly", name: "Studio monthly", amount_usd: 19.99, period: "month",
+  studio: {
+    id: "studio", name: "Studio monthly", amount_usd: 19.99, period: "month",
     cloud_generations_per_month: 1100,
   },
   "studio-annual": {
@@ -53,9 +53,9 @@ const PRICES = {
 // [env.production.vars] once the store's products are created; /api/pay/status
 // reports them so Shipsite and QA can see what checkout charges with.
 const WAFFO_PRODUCT_VARS = {
-  "pro-monthly": "WAFFO_PRODUCT_PRO_MONTHLY",
+  pro: "WAFFO_PRODUCT_PRO",
   "pro-annual": "WAFFO_PRODUCT_PRO_ANNUAL",
-  "studio-monthly": "WAFFO_PRODUCT_STUDIO_MONTHLY",
+  studio: "WAFFO_PRODUCT_STUDIO",
   "studio-annual": "WAFFO_PRODUCT_STUDIO_ANNUAL",
   "credit-pack": "WAFFO_PRODUCT_CREDIT_PACK",
 };
@@ -181,26 +181,42 @@ async function handlePay(request, env, ctx, pathname) {
     if (!plan || plan.id === "free") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);
     const projectId = env.SHIPSITE_PROJECT_ID;
     if (!projectId) return humanPage("Not configured", "The site's project id is missing; checkout is disabled.", 503);
-    const created = await waffoCall(
-      env,
-      "/v1/actions/checkout/create-session",
-      {
-        storeId: env.WAFFO_STORE_ID,
-        productId: planId,
-        amountUsd: plan.id === "pro-monthly" && plan.intro_first_month_usd ? plan.intro_first_month_usd : plan.amount_usd,
-        period: plan.period,
-        project: projectId,
-        tier: plan.id,
-        clientReferenceId: String(user.id),
-        returnUrl: new URL("/api/pay/return", request.url).toString(),
-      },
-      crypto.randomUUID(),
-    );
-    const checkoutUrl = created.body?.url ?? created.body?.data?.url;
-    if (!created.ok || !checkoutUrl) {
+    // The tier's product id in this environment (test products on the preview,
+    // live ones on production) comes from the var wrangler.toml records.
+    const productId = env[WAFFO_PRODUCT_VARS[planId] ?? ""];
+    if (!productId) {
+      return humanPage("Plan not on sale yet", "This plan's checkout is not set up yet. The pricing page says which plans are on sale.", 503);
+    }
+    // Waffo's authenticated checkout: a session token bound to this signed-in
+    // buyer (issue-session-token), then the checkout session for the plan's
+    // product. The project, tier and user id ride in metadata for the webhook.
+    const [tokenResult, sessionResult] = await Promise.all([
+      waffoCall(env, "/v1/actions/auth/issue-session-token", {
+        productId,
+        buyerIdentity: String(user.id),
+      }),
+      waffoCall(
+        env,
+        "/v1/actions/checkout/create-session",
+        {
+          productId,
+          currency: "USD",
+          successUrl: new URL("/api/pay/return", request.url).toString(),
+          ...(user.email ? { buyerEmail: user.email } : {}),
+          metadata: { project: projectId, tier: plan.id, userId: String(user.id) },
+          // Pro's intro first month rides on the first-time-only promotion code
+          // the pricing contract sets; every other tier charges its full price.
+          ...(plan.id === "pro" && env.WAFFO_PROMO_PRO ? { promotionCode: env.WAFFO_PROMO_PRO } : {}),
+        },
+        crypto.randomUUID(),
+      ),
+    ]);
+    const checkoutUrl = sessionResult.body?.checkoutUrl;
+    const token = tokenResult.body?.token;
+    if (!sessionResult.ok || !tokenResult.ok || !checkoutUrl || !token) {
       return humanPage("Checkout could not start", "The payment provider did not return a checkout page. Try again in a minute.");
     }
-    return Response.redirect(checkoutUrl, 302);
+    return Response.redirect(checkoutUrl + "#token=" + token, 302);
   }
 
   if (pathname === "/api/pay/return") {
@@ -208,7 +224,36 @@ async function handlePay(request, env, ctx, pathname) {
   }
 
   if (pathname === "/api/pay/portal") {
-    return Response.redirect(new URL("/pricing/", request.url).toString(), 302);
+    // The way to manage or cancel a subscription. A script caller gets a JSON
+    // answer, a browser the page it needs — never a bare error.
+    const wantsJson = (request.headers.get("accept") ?? "").includes("application/json");
+    const { getUserFromSession } = await import("../session.mjs");
+    const user = await getUserFromSession(env, request);
+    if (!user) {
+      if (wantsJson) return json({ error: "sign_in_required" }, 401);
+      return Response.redirect(new URL("/pricing/?signin=required", request.url).toString(), 302);
+    }
+    if (!user.tier || user.tier === "free") {
+      return humanPage(
+        "Nothing to manage",
+        "Your account is on the free plan, so there is no subscription to manage or cancel. Pro, Studio and the Credit Pack are on the pricing page.",
+        200,
+      );
+    }
+    // A signed-in buyer: the provider's own billing portal for their
+    // subscription, where they change the card, read invoices and cancel.
+    const portal = await waffoCall(env, "/v1/actions/auth/issue-session-token", {
+      storeId: env.WAFFO_STORE_ID,
+      buyerIdentity: String(user.id),
+      purpose: "portal",
+    });
+    const portalUrl = portal.body?.portalUrl;
+    if (portal.ok && portalUrl) return Response.redirect(portalUrl, 302);
+    return humanPage(
+      "Manage or cancel your plan",
+      "You are signed in and your plan is active. To change your card or read your invoices, open the payment provider's billing portal from your checkout receipt. To cancel, say so through the contact form with your receipt and your plan runs to the end of the period you paid for.",
+      200,
+    );
   }
 
   if (pathname === "/api/pay/webhook") {
@@ -224,18 +269,20 @@ async function handlePay(request, env, ctx, pathname) {
     const expected = await signBody(payKey(env), `POST\n${pathname}\n${timestamp}\n${digest}`);
     if (!timestamp || !provided || provided !== expected) return json({ error: "bad_signature" }, 400);
     const event = JSON.parse(raw);
+    const meta = event.metadata ?? {};
     const grant = { purchase: "grant", refund: "revoke", cancel: "revoke" }[event.type];
-    if (!grant || !event.project || event.project !== env.SHIPSITE_PROJECT_ID) {
+    const project = event.project ?? meta.project;
+    if (!grant || !project || project !== env.SHIPSITE_PROJECT_ID) {
       return json({ ignored: true });
     }
-    const userId = Number(event.clientReferenceId);
+    const userId = Number(event.clientReferenceId ?? meta.userId);
     if (!userId) return json({ ignored: true });
     const { getDb } = await import("../db.mjs");
     const db = getDb(env);
     if (grant === "grant") {
       await db
         .prepare("UPDATE users SET tier = ?2, payment_customer_id = ?3 WHERE id = ?1")
-        .bind(userId, event.tier, event.customerId ?? null)
+        .bind(userId, event.tier ?? meta.tier, event.customerId ?? null)
         .run();
     } else {
       await db.prepare("UPDATE users SET tier = 'free' WHERE id = ?1").bind(userId).run();

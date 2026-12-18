@@ -11,9 +11,9 @@ type PlanItem = { title: string; body: string; billing?: string; price?: string;
 // Checkout label per tier id. Pro monthly leads with the intro price, the
 // others with the renewal or one-time price the card shows.
 const CHECKOUT_LABELS: Record<string, string> = {
-  "pro-monthly": "Get Pro — $2.19 first month",
+  pro: "Get Pro — $2.19 first month",
   "pro-annual": "Get Pro — $89.99/year",
-  "studio-monthly": "Get Studio — $19.99/month",
+  studio: "Get Studio — $19.99/month",
   "studio-annual": "Get Studio — $199.99/year",
   "credit-pack": "Buy 100 credits — $4.99",
 };
@@ -91,6 +91,9 @@ export default function PricingPage({ content, config, route }: { content: PageC
                               href={`/api/pay/checkout?plan=${plan.tier}`}
                               data-shipsite-checkout
                               data-product={plan.tier}
+                              data-shipsite-cta
+                              data-shipsite-moment="page"
+                              data-shipsite-offer={plan.tier === "pro" ? "pro-first-month" : undefined}
                             >
                               {CHECKOUT_LABELS[plan.tier] ?? "Buy now"}
                             </a>
@@ -101,6 +104,12 @@ export default function PricingPage({ content, config, route }: { content: PageC
                   );
                 })}
               </BillingToggle>
+              <p className="plan-manage">
+                <a href="/api/pay/portal" data-shipsite-billing-portal>
+                  Manage or cancel your plan
+                </a>
+                — opens your billing portal; cancelling keeps access to the end of the period you paid for.
+              </p>
             </>
           ) : null}
         </Section>
