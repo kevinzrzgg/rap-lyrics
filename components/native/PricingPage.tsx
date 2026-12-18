@@ -9,6 +9,11 @@ import OfferProof from "@/components/site/OfferProof";
 type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
 
+/** Entry-offer label per plan (keys are the content card titles, kebab-cased). The owner sets Pro's first month at exactly $2, renews at the regular $9.99/month. */
+const CHECKOUT_LABELS: Record<string, string> = {
+  "pro-monthly": "Get Pro — $2 first month",
+};
+
 /** A facts table from the content: first column reads as row labels, every other cell carries its column's name for the phone restack. */
 function FactsTableBlock({ table }: { table: FactsTable }) {
   return (
@@ -76,7 +81,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
                       ) : (
                         <>
                           {!plan.title.startsWith("Pro yearly") ? <OfferProof /> : null}
-                          <PayCta label="Coming soon" note={false} />
+                          <PayCta label={CHECKOUT_LABELS[plan.title.toLowerCase().replace(/\s+/g, "-")] ?? "Coming soon"} note={false} />
                         </>
                       )}
                     </article>
