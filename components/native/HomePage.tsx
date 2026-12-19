@@ -4,6 +4,10 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText, RichText } from "@/components/site/RichText";
 import VerseGenerator from "@/components/native/VerseGenerator";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { generateVerse } from "@/lib/verse-engine";
+
+const NIGHT_SHIFT_TOPIC = "grinding at a night job to fund my music";
+const NIGHT_SHIFT_HOOK = generateVerse(NIGHT_SHIFT_TOPIC, "boom-bap", "hungry", true, 1).hook[0];
 
 // The two figures the / comp draws beside their sections (site-config images
 // manifest: route "/", sectionId how-it-works and limitations; dimensions
@@ -32,11 +36,18 @@ const SECTION_FIGURES: Record<
   },
 };
 
-function SectionFigure({ fig }: { fig: (typeof SECTION_FIGURES)[string] }) {
+function SectionFigure({ fig, eager }: { fig: (typeof SECTION_FIGURES)[string]; eager?: boolean }) {
   return (
     <figure className="page-figure">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={fig.src} alt={fig.alt} loading="lazy" width={fig.width} height={fig.height} />
+      <img
+        src={fig.src}
+        alt={fig.alt}
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
+        width={fig.width}
+        height={fig.height}
+      />
       <figcaption>
         {fig.caption ? `${fig.caption} ` : ""}
         <a href={fig.sourceUrl} rel="noopener">
@@ -77,9 +88,60 @@ export default function HomePage({ content, config, route }: { content: PageCont
                       <Points items={section.items.map((i) => ({ key: i.title, title: i.title, text: i.body }))} />
                     ) : null}
                   </div>
-                  <SectionFigure fig={fig} />
+                  <SectionFigure fig={fig} eager={section.id === "how-it-works"} />
                 </div>
               </section>
+            );
+          }
+          if (section.id === "night-shift-prompt") {
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined}>
+                <p className="example-reuse">
+                  <a href="#topic">{uiStringsFor(config.language).vgExample}</a>
+                  {" "}loads this topic with Boom bap, Hungry and clean mode, then writes 16 bars and a hook.
+                </p>
+              </Section>
+            );
+          }
+          if (section.id === "vague-to-scene") {
+            const [vague, rewrite] = section.items ?? [];
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined}>
+                <div className="ss-switcher rewrite-pair">
+                  {vague ? (
+                    <article className="ss-card">
+                      <h3>{vague.title}</h3>
+                      <RichText text={vague.body} />
+                    </article>
+                  ) : null}
+                  {rewrite ? (
+                    <article className="ss-card">
+                      <h3>{rewrite.title}</h3>
+                      <RichText text={rewrite.body} />
+                    </article>
+                  ) : null}
+                </div>
+              </Section>
+            );
+          }
+          if (section.id === "hook-callback") {
+            const hook = section.items?.[0];
+            const answer = section.items?.[1];
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined}>
+                {hook ? (
+                  <blockquote className="hook-quote">
+                    <p>{NIGHT_SHIFT_HOOK}</p>
+                    <footer>{hook.title}</footer>
+                  </blockquote>
+                ) : null}
+                {answer ? (
+                  <p className="hook-answer">
+                    <strong>{answer.title}. </strong>
+                    <RichText text={answer.body} />
+                  </p>
+                ) : null}
+              </Section>
             );
           }
           if (section.steps) {
@@ -160,7 +222,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
           title="Write a verse now"
           line="One line about your day is enough — the bars come back in seconds, and clean mode is already on."
           action={
-            <a className="btn btn-primary" href={`#${generatorId}`}>
+            <a className="btn btn-primary" href="#topic">
               Write a verse
             </a>
           }

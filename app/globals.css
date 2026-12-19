@@ -196,7 +196,6 @@ img { max-width: 100%; height: auto; display: block; }
   .vg[data-state="error"] .vg-grid,
   .vg[data-state="result"] .vg-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
 }
-@media (max-width: 899px) { .vg-grid .vg-result { order: -1; } }
 .vg-fields { display: grid; gap: 14px; align-content: start; }
 .vg-fields > label, .pick > label {
   font-weight: 700; font-size: .95rem; color: var(--text);
@@ -410,6 +409,15 @@ dl.faq[data-one-col] dd { max-width: 60ch; }
 
 /* hero intro: the comp puts heroText under the tool (.ss-hero-intro) */
 .home-intro { margin-top: 18px; color: var(--secondary); max-width: 68ch; }
+/* Same-level sections share one gap from the section token. The kit already
+   drops the next section's top padding when two plain sections meet; the
+   closing band keeps its own padding, so pull it up by one token. */
+.ss-section + .ss-section { margin-top: 0; }
+.ss-section.ss-lines + .ss-section.ss-closing { margin-top: calc(-1 * var(--space-section)); }
+.rewrite-pair { align-items: stretch; }
+.hook-quote { margin: 0; padding: 16px 20px; border-left: 4px solid var(--accent); background: var(--surface); }
+.hook-quote p { margin: 0 0 8px; font-weight: 700; }
+.hook-quote footer { color: var(--text-quiet); font-size: 0.9rem; }
 
 /* pricing: billing toggle, card grid, plan price figure */
 .billing-toggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-alt); margin: 0 0 24px; }

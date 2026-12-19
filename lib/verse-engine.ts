@@ -209,9 +209,15 @@ export function generateVerse(
   topic: string,
   style: StyleId,
   mood: MoodId,
-  clean: boolean
+  clean: boolean,
+  seed?: number
 ): VerseResult {
-  let s = (topic.length * 31 + style.length * 17 + mood.length + (Date.now() % 9973)) || 1;
+  // Default seed is deterministic so the same topic, style and mood always
+  // print the same verse (the homepage quotes one of those lines). Pass a
+  // seed only when a later click should print a different take.
+  let s =
+    seed ??
+    ((topic.length * 31 + style.length * 17 + mood.length * 13 + (clean ? 7 : 3)) || 1);
   const rand = () => {
     s = (s * 1103515245 + 12345) % 2147483648;
     return s / 2147483648;

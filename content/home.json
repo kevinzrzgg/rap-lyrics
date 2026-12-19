@@ -1,8 +1,8 @@
 {
   "title": "Free Rap Lyrics Generator – Clean, No Sign-Up | Rap Lyrics",
-  "description": "Type a topic, get a 16-bar verse with a hook, free on your own device. Clean mode on by default, no sign-up, no daily limit. Edit, copy and download free.",
+  "description": "Type a topic, get a 16-bar verse with a hook, free on your own device. No sign-up, no daily limit. Edit, copy and download free.",
   "h1": "Rap Lyrics Generator",
-  "heroText": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download. This free rap lyrics generator runs entirely on your own device: no sign-up, no daily limit, no watermark. Clean mode is on by default and filters most explicit language.",
+  "heroText": "An ai lyric generator rap and ai lyric maker rap writers open with no account: type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download.",
   "ctas": [
     {
       "label": "Write a verse now",
@@ -19,23 +19,58 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Everything happens in your browser. Four steps, start to finish.",
+      "body": "Everything happens in your browser. The styles and moods named here are the ones the tool's own lists offer.",
       "steps": [
         {
           "title": "Give the topic",
-          "body": "One line is enough: a feeling, a day, a story. The writer turns it into bars that stay on your subject."
+          "body": "One line is enough: a feeling, a day, a story. The writer turns it into bars that stay on your subject. The box already holds the night-shift line so you can see a finished verse before you type."
         },
         {
           "title": "Choose style and mood",
-          "body": "Old school, boom bap, trap, drill or freestyle, then set the mood from laid-back to aggressive."
+          "body": "Styles: Boom bap, Trap, Drill, Conscious, Melodic, Battle rap. Moods: Hungry, Confident, Dark, Reflective, Hype. Nothing else is on the lists."
         },
         {
-          "title": "Keep clean mode on",
-          "body": "It filters most explicit language by default. Turn it off when you want freer wordplay."
+          "title": "Set clean version",
+          "body": "Leave it on \"On — no profanity\" when you want clean rap lyrics, or switch it to \"Off — freer wordplay\" for the wider vocabulary. Read the verse either way before you record it."
         },
         {
           "title": "Edit and take it",
           "body": "Rewrite any bar, regenerate the whole verse, then copy it or download it as text. No watermark, no account."
+        }
+      ]
+    },
+    {
+      "id": "night-shift-prompt",
+      "title": "Try the night-shift prompt",
+      "body": "The same example the tool opens on: topic \"grinding at a night job to fund my music\", style Boom bap, mood Hungry, clean version on. Press the example link under the topic, or leave the defaults and the page already shows it. The run titled Grinding Night Tape returns a hook and 16 bars, all on your own device."
+    },
+    {
+      "id": "vague-to-scene",
+      "title": "From a vague line to a scene",
+      "body": "Same night-shift example, measured against a hand rewrite. The original vague line is \"grinding at a night job to fund my music\". The rewrite is \"third-shift warehouse, funding the studio rent with overtime on the loading dock\".",
+      "items": [
+        {
+          "title": "What the vague line says",
+          "body": "A job, at night, and a reason (music). No place, no clock, no object a listener can see."
+        },
+        {
+          "title": "What the rewrite changes",
+          "body": "Place: a warehouse loading dock. Clock: third shift, overtime. Object: studio rent. Those three night-shift details are what the scene adds; the funding-music motive stays."
+        }
+      ]
+    },
+    {
+      "id": "hook-callback",
+      "title": "Bring it back in the hook",
+      "body": "One hook line from that same generation, Boom bap and Hungry with clean mode on: \"grinding night job — I'm hungry, I want the whole plate\". The rewrite answers it by naming the plate. Third-shift overtime on a loading dock is the hunger with a clock on it, and studio rent is the whole plate the hook asks for. The rest of the verse stays in the tool; this page quotes the one line the rewrite has to answer.",
+      "items": [
+        {
+          "title": "Hook line",
+          "body": "grinding night job — I'm hungry, I want the whole plate"
+        },
+        {
+          "title": "How the rewrite answers it",
+          "body": "The whole plate is studio rent, paid from third-shift overtime on a loading dock. Those are the night-shift facts the hook only named as hunger."
         }
       ]
     },

@@ -28,17 +28,25 @@ const STAGES = [
 
 type PrevVerse = { title: string; hook: string[]; bars: string[] };
 
+// The example the homepage opens on: the night-shift topic with the tool's
+// visible defaults (Boom bap, Hungry, clean on). Computed once at module scope,
+// used as the arrival result and restored by the example button.
+const NIGHT_SHIFT_TOPIC = "grinding at a night job to fund my music";
+const EXAMPLE_VERSE = generateVerse(NIGHT_SHIFT_TOPIC, "boom-bap", "hungry", true, 1);
+
 export default function VerseGenerator({ t }: { t: UiStrings }) {
-  const [topic, setTopic] = useState("grinding at a night job to fund my music");
+  const [topic, setTopic] = useState(NIGHT_SHIFT_TOPIC);
   const [style, setStyle] = useState<StyleId>("boom-bap");
   const [mood, setMood] = useState<MoodId>("hungry");
   const [clean, setClean] = useState(true);
-  const [state, setState] = useState<"empty" | "working" | "result" | "error" | "prompt">("empty");
+  const [state, setState] = useState<"empty" | "working" | "result" | "error" | "prompt">("result");
   const [pct, setPct] = useState(0);
   const [stage, setStage] = useState(0);
   const [hint, setHint] = useState("");
-  const [verse, setVerse] = useState<VerseResult | null>(null);
-  const [barsText, setBarsText] = useState("");
+  // The visible defaults already answer the page, so the first screen shows
+  // that verse instead of an empty sheet.
+  const [verse, setVerse] = useState<VerseResult | null>(EXAMPLE_VERSE);
+  const [barsText, setBarsText] = useState(EXAMPLE_VERSE.bars.map((b) => b.text).join("\n"));
   const [editing, setEditing] = useState(false);
   const [copied, setCopied] = useState(false);
   const [prev, setPrev] = useState<PrevVerse | null>(null);
@@ -69,7 +77,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
         // takes its place (parity: the last take is never lost).
         if (verse) setPrev({ title: verse.title, hook: verse.hook, bars: verse.bars.map((b) => b.text) });
         const asked = changeNote ? `${base} (${changeNote})` : base;
-        const v = generateVerse(asked.slice(0, 200), style, mood, clean);
+        const v = generateVerse(asked.slice(0, 200), style, mood, clean, Date.now());
         setVerse(v);
         setBarsText(v.bars.map((b) => b.text).join("\n"));
         setState("result");
@@ -108,9 +116,11 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
   }
 
   function loadExample() {
+    // The homepage night-shift entry: Boom bap + Hungry + clean, not Trap.
     setTopic("grinding at a night job to fund my music");
-    setStyle("trap");
+    setStyle("boom-bap");
     setMood("hungry");
+    setClean(true);
     setHint("");
     if (state === "prompt") setState("empty");
     document.getElementById("topic")?.focus();
