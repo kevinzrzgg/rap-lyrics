@@ -2,16 +2,22 @@ import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
-import PayCta from "@/components/site/PayCta";
 import BillingToggle from "@/components/site/BillingToggle";
 import OfferProof from "@/components/site/OfferProof";
 
 type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
 
-/** Entry-offer label per plan (keys are the content card titles, kebab-cased). The owner sets Pro's first month at exactly $2, renews at the regular $9.99/month. */
-const CHECKOUT_LABELS: Record<string, string> = {
-  "pro-monthly": "Get Pro — $2 first month",
+/**
+ * Checkout control per plan card (keys are the content card titles). The tier
+ * ids are the approved pricing contract's; the labels lead with the entry
+ * offer. Pro monthly's first month is the owner's exact $2 and renews at the
+ * regular $9.99/month — the card's body and the checkout charge agree.
+ */
+const CHECKOUT: Record<string, { tier: string; label: string }> = {
+  "Pro monthly": { tier: "pro", label: "Get Pro — $2 first month" },
+  "Pro yearly": { tier: "pro-annual", label: "Get Pro yearly — $89.99/year" },
+  "Studio monthly": { tier: "studio", label: "Get Studio — $19.99/month" },
 };
 
 /** A facts table from the content: first column reads as row labels, every other cell carries its column's name for the phone restack. */
@@ -81,7 +87,18 @@ export default function PricingPage({ content, config, route }: { content: PageC
                       ) : (
                         <>
                           {!plan.title.startsWith("Pro yearly") ? <OfferProof /> : null}
-                          <PayCta label={CHECKOUT_LABELS[plan.title.toLowerCase().replace(/\s+/g, "-")] ?? "Coming soon"} note={false} />
+                          {CHECKOUT[plan.title] ? (
+                            <a
+                              className="btn btn-primary plan-cta"
+                              href={`/api/pay/checkout?plan=${CHECKOUT[plan.title].tier}`}
+                              data-shipsite-checkout
+                              data-product={CHECKOUT[plan.title].tier}
+                            >
+                              {CHECKOUT[plan.title].label}
+                            </a>
+                          ) : (
+                            <span className="plan-cta-soon">Coming soon</span>
+                          )}
                         </>
                       )}
                     </article>
