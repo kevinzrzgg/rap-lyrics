@@ -2,7 +2,7 @@
   "title": "Free Rap Lyrics Generator – Clean, No Sign-Up | Rap Lyrics",
   "description": "Type a topic, get a 16-bar verse with a hook, free on your own device. Clean mode on by default, no sign-up, no daily limit. Edit, copy and download free.",
   "h1": "Rap Lyrics Generator",
-  "heroText": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download. This free rap lyrics generator runs entirely on your own device: no sign-up, no daily limit, no watermark. Clean mode is on by default and filters most explicit language.",
+  "heroText": "Type a topic, pick a style and a mood — 16 editable bars and a hook come back on your own device. Answer the first two bars with lines of your own to practise your flow.",
   "ctas": [
     {
       "label": "Write a verse now",
@@ -27,11 +27,11 @@
         },
         {
           "title": "Choose style and mood",
-          "body": "Old school, boom bap, trap, drill or freestyle, then set the mood from laid-back to aggressive."
+          "body": "Boom bap, trap, drill, conscious, melodic or battle rap — then set the mood: hungry, confident, dark, reflective or hype."
         },
         {
-          "title": "Keep clean mode on",
-          "body": "It filters most explicit language by default. Turn it off when you want freer wordplay."
+          "title": "Practise answering lines",
+          "body": "Take the first two bars the writer gives you and answer them with two of your own, without stopping. Their rhyme enders are marked on screen, so you land on the same sound and keep going."
         },
         {
           "title": "Edit and take it",
@@ -53,8 +53,8 @@
           "body": "Hard-hitting patterns with tight syllable counts that ride a modern beat."
         },
         {
-          "title": "Freestyle practice",
-          "body": "Short punchy bars to riff over when you are training your flow."
+          "title": "Hook and chorus",
+          "body": "A four-line hook rides on top of every verse, ready to sing before you touch a single line."
         },
         {
           "title": "Wordplay and punchlines",

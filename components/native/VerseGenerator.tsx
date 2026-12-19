@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { generateVerse, verseToText, cleanText, type StyleId, type MoodId, type VerseResult } from "@/lib/verse-engine";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -115,6 +115,21 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
     if (state === "prompt") setState("empty");
     document.getElementById("topic")?.focus();
   }
+
+  // The first screen arrives with a real result, not an empty shell: on mount
+  // the verse is computed from the visible defaults (topic pre-filled, boom
+  // bap, hungry, clean on) with no progress run to sit through. Client-only
+  // because generateVerse seeds from Date.now().
+  const firstMount = useRef(true);
+  useEffect(() => {
+    if (!firstMount.current) return;
+    firstMount.current = false;
+    const v = generateVerse(topic.slice(0, 200), style, mood, clean);
+    setVerse(v);
+    setBarsText(v.bars.map((b) => b.text).join("\n"));
+    setState("result");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const sheet = useMemo(() => {
     if (!verse) return null;
