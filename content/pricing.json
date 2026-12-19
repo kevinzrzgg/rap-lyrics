@@ -87,7 +87,13 @@
     {
       "id": "launch",
       "title": "Pro and Studio are on sale",
-      "body": "The on-device verse writer is live and free today: it runs the whole loop in your browser, no sign-up and no daily limit. Pro and Studio are on sale now at the prices shown: sign in with Google, pay at checkout and the cloud lane unlocks on your account right away. Cancel anytime from your account menu — Manage plan — and you keep the plan to the end of the period you paid for."
+      "body": "The on-device verse writer is live and free today: it runs the whole loop in your browser, no sign-up and no daily limit. Pro and Studio are on sale now at the prices shown: sign in with Google, pay at checkout and the cloud lane unlocks on your account right away. Cancel anytime from your account menu — Manage plan — and you keep the plan to the end of the period you paid for.",
+      "steps": [
+        { "title": "Press the plan's button", "body": "Checkout opens on the price the card shows." },
+        { "title": "Sign in with Google", "body": "The plan lands on that account." },
+        { "title": "Confirm at Waffo checkout", "body": "The price and any tax are on the screen you confirm." },
+        { "title": "Write", "body": "The cloud lane unlocks right away; Manage plan and cancel sit in your account menu." }
+      ]
     }
   ],
   "faq": [
@@ -113,7 +119,7 @@
     },
     {
       "question": "How do I buy Pro or Studio?",
-      "answer": "Sign in with Google and press the plan's button: Waffo checkout takes the payment and the cloud lane unlocks on the account you signed in with. Pro's first month costs $2, then $9.99 a month."
+      "answer": "Sign in with Google and press the plan's button: Waffo checkout takes the payment and the cloud lane unlocks on the account you signed in with."
     }
   ],
   "schema": {
@@ -138,7 +144,7 @@
           { "@type": "Question", "name": "What is refundable?", "acceptedAnswer": { "@type": "Answer", "text": "Billing errors are put right through the contact form with your receipt. Used generations are not refundable on request." } },
           { "@type": "Question", "name": "What counts as one generation?", "acceptedAnswer": { "@type": "Answer", "text": "One full-song output from the cloud model. A subscription's count resets at the start of each billing period." } },
           { "@type": "Question", "name": "Are taxes included?", "acceptedAnswer": { "@type": "Answer", "text": "Prices are in USD. Any tax is shown at Waffo checkout before you pay." } },
-          { "@type": "Question", "name": "How do I buy Pro or Studio?", "acceptedAnswer": { "@type": "Answer", "text": "Sign in with Google and press the plan's button: Waffo checkout takes the payment and the cloud lane unlocks on the account you signed in with. Pro's first month costs $2, then $9.99 a month." } }
+          { "@type": "Question", "name": "How do I buy Pro or Studio?", "acceptedAnswer": { "@type": "Answer", "text": "Sign in with Google and press the plan's button: Waffo checkout takes the payment and the cloud lane unlocks on the account you signed in with." } }
         ]
       },
       {

@@ -64,10 +64,31 @@ function payMode(env) {
   return env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
 }
 
-// Sales stay closed until the owner turns them on; the pages meanwhile mark
-// every paid plan "Coming soon" and nothing links here.
+// The store's verified Waffo products, one per paid tier of the pricing
+// contract, tagged shipsite_project_id=<SHIPSITE_PROJECT_ID> and
+// shipsite_tier_id=<tier id>. Their ids are declared per environment as
+// WAFFO_PRODUCT_<TIER> vars (preview: the test products; production: the live
+// ids at go-live), so checkout always charges the product that matches the
+// tier, price and interval instead of the raw plan id.
+function productIdFor(env, tierId) {
+  const key = "WAFFO_PRODUCT_" + tierId.toUpperCase().replaceAll("-", "_");
+  return env[key] ?? "";
+}
+
+function productMap(env) {
+  const products = {};
+  for (const tierId of Object.keys(PRICES)) {
+    if (tierId === "free") continue;
+    const id = productIdFor(env, tierId);
+    if (id) products[tierId] = id;
+  }
+  return products;
+}
+
+// Sales are open exactly when the environment can charge: the pricing pages
+// link real checkout controls, so the gate must never say closed while they do.
 function salesOpen(env) {
-  return env.PAYMENT_SALES_OPEN === "1" && Boolean(payKey(env));
+  return Boolean(payKey(env));
 }
 
 function humanPage(title, message, status = 503) {
@@ -140,30 +161,37 @@ async function handlePay(request, env, ctx, pathname) {
       keysBound: Boolean(payKey(env)),
       mode: payMode(env),
       project: env.SHIPSITE_PROJECT_ID ?? null,
-      // Product ids the checkout charges with; the store's products are made
-      // when the owner opens sales, so the catalog is empty until then.
-      products: {},
+      // The active Waffo product ids the checkout charges with, keyed by the
+      // pricing contract's tier ids (empty when an environment has no product
+      // for a tier yet).
+      products: productMap(env),
       salesOpen: salesOpen(env),
     });
   }
 
   if (pathname === "/api/pay/checkout") {
-    if (!salesOpen(env)) {
-      return humanPage(
-        "Paid plans are not on sale yet",
-        "The on-device verse writer is free and needs no account. Pro, Studio and the Credit Pack open soon — the pricing page will say when.",
-        503,
-      );
-    }
     // Sales are open: the visitor signs in first, then Waffo's hosted checkout
     // for the chosen plan. The plan id comes from the checkout link, the
-    // project tag from the site's own SHIPSITE_PROJECT_ID var.
+    // project tag from the site's own SHIPSITE_PROJECT_ID var. A signed-out
+    // browser press goes through sign-in and straight back into this checkout
+    // (auth.mjs stores ?next= and returns there after the round trip);
+    // non-browser callers get a 401 JSON.
     const { getUserFromSession } = await import("../session.mjs");
     const user = await getUserFromSession(env, request);
-    if (!user) return Response.redirect(new URL("/pricing/?signin=required", request.url).toString(), 302);
+    if (!user) {
+      const after = `/api/pay/checkout${new URL(request.url).search}`;
+      if ((request.headers.get("Accept") ?? "").includes("text/html")) {
+        return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(after)}`, request.url).toString(), 302);
+      }
+      return json({ error: "sign_in_required" }, 401);
+    }
     const planId = new URL(request.url).searchParams.get("plan") ?? "";
     const plan = PRICES[planId];
     if (!plan || plan.id === "free") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);
+    const productId = productIdFor(env, planId);
+    if (!productId) {
+      return humanPage("Not configured", "This plan has no payment product on this environment yet; checkout is disabled.", 503);
+    }
     const projectId = env.SHIPSITE_PROJECT_ID;
     if (!projectId) return humanPage("Not configured", "The site's project id is missing; checkout is disabled.", 503);
     const created = await waffoCall(
@@ -171,7 +199,7 @@ async function handlePay(request, env, ctx, pathname) {
       "/v1/actions/checkout/create-session",
       {
         storeId: env.WAFFO_STORE_ID,
-        productId: planId,
+        productId,
         amountUsd: plan.id === "pro-monthly" && plan.intro_first_month_usd ? plan.intro_first_month_usd : plan.amount_usd,
         period: plan.period,
         project: projectId,

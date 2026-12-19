@@ -88,7 +88,16 @@
     {
       "id": "go-pro",
       "title": "Need the whole song?",
-      "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model — the details are on the [Pro pricing](/pricing/) page."
+      "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model — the details are on the [Pro pricing](/pricing/) page.",
+      "table": {
+        "caption": "Free verse and Pro, side by side",
+        "columns": ["", "Free verse", "Pro"],
+        "rows": [
+          { "cells": ["What you get", "One 16-bar verse with a hook", "Full song: verses, hook and bridge"] },
+          { "cells": ["Where it runs", "On your own device", "On a stronger cloud model"] },
+          { "cells": ["Allowance", "No daily limit", "400 songs a month"] }
+        ]
+      }
     }
   ],
   "faq": [

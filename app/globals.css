@@ -170,7 +170,7 @@ img { max-width: 100%; height: auto; display: block; }
 .home-hero { padding-block: clamp(20px, 2vw, 24px); }
 .home-hero .ss-head { gap: 6px; }
 .home-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
-.home-hero .ss-lead { font-size: var(--type-lead); line-height: 1.45; color: var(--text-quiet); max-width: 1000px; margin: 0; }
+.home-hero .ss-lead { font-size: var(--type-lead); line-height: 1.45; color: var(--text-quiet); max-width: var(--ss-lead); margin: 0; }
 
 /* ---------- split rows (the / comp): prose 7 / figure 5, one column on a phone ---------- */
 .ss-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-group); align-items: start; }
@@ -327,7 +327,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .plan-card .btn.btn-quiet:hover { border-color: var(--accent); color: var(--accent); }
 .offer-proof { margin: 12px 0 0; }
-.offer-proof p { margin: 0 0 6px; font-size: 0.875rem; }
+.offer-proof p { margin: 0 0 12px; font-size: 0.875rem; }
 .plan-featured { border: 2px solid var(--accent); }
 .plan-featured .plan-cta { min-height: 52px; }
 .hint-error { color: var(--accent); }
@@ -408,8 +408,16 @@ dl.faq[data-one-col] { grid-template-columns: 1fr; }
 dl.faq[data-one-col] dd { max-width: 60ch; }
 @media (max-width: 720px) { dl.faq { grid-template-columns: 1fr; } }
 
+/* Buy flow: the numbered diagram the pricing launch section shows; one
+   reading measure, kit tokens only. */
+.buy-steps { list-style: none; counter-reset: step; margin: var(--space-group, 24px) 0 0; padding: 0; display: grid; gap: 12px; max-width: var(--ss-lead); }
+.buy-steps li { counter-increment: step; position: relative; padding-left: 44px; min-height: 32px; }
+.buy-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; }
+.buy-steps strong { display: inline; }
+.buy-steps span { color: var(--text-quiet); }
+
 /* hero intro: the comp puts heroText under the tool (.ss-hero-intro) */
-.home-intro { margin-top: 18px; color: var(--secondary); max-width: 68ch; }
+.home-intro { margin-top: 18px; color: var(--secondary); max-width: var(--ss-lead); }
 
 /* pricing: billing toggle, card grid, plan price figure */
 .billing-toggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-alt); margin: 0 0 24px; }

@@ -117,7 +117,19 @@ export default function PricingPage({ content, config, route }: { content: PageC
               </Section>
             );
           }
-          return <Section key={section.id} id={section.id} title={section.title} lead={section.body} />;
+  return (
+    <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+      {section.steps?.length ? (
+        <ol className="buy-steps">
+          {section.steps.map((s) => (
+            <li key={s.title}>
+              <strong>{s.title}</strong> <span>{s.body}</span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </Section>
+  );
         })}
         {content.faq?.length ? (
           <Section id="faq" title="Pricing questions">
