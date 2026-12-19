@@ -65,7 +65,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
       <SiteHeader config={config} route={route} />
       <main id="main">
         <Section id="hero" level={1} title={content.h1} className="home-hero">
-          <div className="tool-frame" id={generatorId} data-tool="rap-verse-generator">
+          <div className="tool-frame" id={generatorId}>
             <VerseGenerator t={uiStringsFor(config.language)} />
           </div>
           <p className="home-intro"><InlineText text={content.heroText} /></p>
@@ -138,7 +138,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
                 {answer ? (
                   <p className="hook-answer">
                     <strong>{answer.title}. </strong>
-                    <RichText text={answer.body} />
+                    <InlineText text={answer.body} />
                   </p>
                 ) : null}
               </Section>
