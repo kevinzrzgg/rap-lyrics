@@ -1012,9 +1012,11 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-X625EZ30DD",
     "clarity": "zuh493903m",
+    "gtm": "GTM-MRPV9KTB",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "raplyrics.org"
