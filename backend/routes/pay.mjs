@@ -15,8 +15,10 @@
 const WAFFO_API_BASE = "https://api.waffo.ai";
 
 // The pricing contract (plan pricing.md): Free $0 on device; Pro $9.99 a month
-// with the first month at $2.00 for first-time buyers (owner's decision: exactly
-// $2 — it renews at the regular $9.99/month); Pro yearly $89.99;
+// with the first month at $2.19 for first-time buyers (the owner's $2 ask
+// cannot clear the $0.50 fixed charge fee, so pricing.md raises the intro to
+// exactly cover cost — it renews at the regular $9.99/month); Pro yearly
+// $89.99;
 // Studio $19.99 a month at 1,100 generations (kept at or below 1,139 so the
 // tier's gross margin stays at or above 50% at the contract's provider cost);
 // Studio yearly $199.99; Credit Pack $4.99 once for 100 generations that never
@@ -28,7 +30,7 @@ const PRICES = {
   },
   "pro-monthly": {
     id: "pro-monthly", name: "Pro monthly", amount_usd: 9.99, period: "month",
-    intro_first_month_usd: 2.00, cloud_generations_per_month: 400,
+    intro_first_month_usd: 2.19, cloud_generations_per_month: 400,
   },
   "pro-annual": {
     id: "pro-annual", name: "Pro yearly", amount_usd: 89.99, period: "year",
@@ -62,6 +64,19 @@ function payMerchant(env) {
 
 function payMode(env) {
   return env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
+}
+
+// This store's product ids, bound per tier in wrangler.toml (WAFFO_PRODUCT_*).
+// Only ids actually present in the environment are mapped: checkout never
+// charges a plan id that is not a verified product of this store.
+function productMap(env) {
+  return {
+    "pro-monthly": env.WAFFO_PRODUCT_PRO_MONTHLY ?? null,
+    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL ?? null,
+    "studio-monthly": env.WAFFO_PRODUCT_STUDIO_MONTHLY ?? null,
+    "studio-annual": env.WAFFO_PRODUCT_STUDIO_ANNUAL ?? null,
+    "credit-pack": env.WAFFO_PRODUCT_CREDIT_PACK ?? null,
+  };
 }
 
 // Sales stay closed until the owner turns them on; the pages meanwhile mark
@@ -130,19 +145,19 @@ async function handlePay(request, env, ctx, pathname) {
     return json({
       plans: Object.values(PRICES),
       mode: payMode(env),
-      keysBound: Boolean(payKey(env)),
+      keysBound: Boolean(payMerchant(env) && payKey(env)),
       salesOpen: salesOpen(env),
     });
   }
 
   if (pathname === "/api/pay/status") {
     return json({
-      keysBound: Boolean(payKey(env)),
+      keysBound: Boolean(payMerchant(env) && payKey(env)),
       mode: payMode(env),
       project: env.SHIPSITE_PROJECT_ID ?? null,
-      // Product ids the checkout charges with; the store's products are made
-      // when the owner opens sales, so the catalog is empty until then.
-      products: {},
+      // The product ids checkout charges with, one per paid tier, bound in
+      // wrangler.toml (WAFFO_PRODUCT_*) to this store's verified products.
+      products: Object.fromEntries(Object.entries(productMap(env)).filter(([, id]) => id)),
       salesOpen: salesOpen(env),
     });
   }
@@ -164,6 +179,8 @@ async function handlePay(request, env, ctx, pathname) {
     const planId = new URL(request.url).searchParams.get("plan") ?? "";
     const plan = PRICES[planId];
     if (!plan || plan.id === "free") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);
+    const productId = productMap(env)[planId];
+    if (!productId) return humanPage("Not configured", "That plan has no product bound yet, so its checkout is disabled.", 503);
     const projectId = env.SHIPSITE_PROJECT_ID;
     if (!projectId) return humanPage("Not configured", "The site's project id is missing; checkout is disabled.", 503);
     const created = await waffoCall(
@@ -171,7 +188,7 @@ async function handlePay(request, env, ctx, pathname) {
       "/v1/actions/checkout/create-session",
       {
         storeId: env.WAFFO_STORE_ID,
-        productId: planId,
+        productId,
         amountUsd: plan.id === "pro-monthly" && plan.intro_first_month_usd ? plan.intro_first_month_usd : plan.amount_usd,
         period: plan.period,
         project: projectId,

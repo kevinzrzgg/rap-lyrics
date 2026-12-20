@@ -39,6 +39,26 @@ function FactsTableBlock({ table }: { table: FactsTable }) {
   );
 }
 
+/** The buying path, drawn in code: three numbered stages between the copy and the questions below. */
+function BuyFlow({ steps }: { steps: { title: string; body: string }[] }) {
+  return (
+    <figure className="buy-flow">
+      <ol>
+        {steps.map((step, i) => (
+          <li key={step.title} className="sheet">
+            <span className="buy-flow-num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span>
+              <strong>{step.title}</strong> {step.body}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}
+
 /**
  * /pricing/ — four kinds of plan (Free, Pro, Studio, Credit Pack), Pro and
  * Studio with monthly and yearly cards behind one billing toggle. Free-first
@@ -102,11 +122,15 @@ export default function PricingPage({ content, config, route }: { content: PageC
               </Section>
             );
           }
-          return <Section key={section.id} id={section.id} title={section.title} lead={section.body} />;
+          return (
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body} band={section.id === "comparison"}>
+              {section.steps ? <BuyFlow steps={section.steps} /> : null}
+            </Section>
+          );
         })}
         {content.faq?.length ? (
           <Section id="faq" title="Pricing questions">
-            <dl className="faq" data-one-col="">
+            <dl className="faq">
               {content.faq.map((f) => (
                 <div key={f.question} className="faq-item">
                   <dt>{f.question}</dt>

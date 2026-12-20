@@ -414,7 +414,18 @@ dl.faq[data-one-col] dd { max-width: 60ch; }
 @media (max-width: 720px) { dl.faq { grid-template-columns: 1fr; } }
 
 /* hero intro: the comp puts heroText under the tool (.ss-hero-intro) */
-.home-intro { margin-top: 18px; color: var(--secondary); max-width: 68ch; }
+.home-intro { margin-top: 18px; color: var(--secondary); max-width: var(--ss-measure); }
+
+/* the buying path, drawn in code: three numbered stages, one row on desktop */
+.buy-flow { margin: var(--space-related) 0 0; }
+.buy-flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.buy-flow li { position: relative; display: flex; gap: 12px; align-items: baseline; padding: 14px 16px; }
+.buy-flow li:not(:last-child)::after { content: "\\2192"; position: absolute; right: -19px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 18px; z-index: 1; }
+.buy-flow-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-contrast, #fff); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+@media (max-width: 899px) {
+  .buy-flow ol { grid-template-columns: 1fr; }
+  .buy-flow li:not(:last-child)::after { content: none; }
+}
 
 /* pricing: billing toggle, card grid, plan price figure */
 .billing-toggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-alt); margin: 0 0 24px; }

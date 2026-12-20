@@ -1,6 +1,6 @@
 {
   "title": "Rap Lyrics Generator Pricing – $9.99 Pro, Free on Device",
-  "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, $89.99 a year. Studio is $19.99 a month for 1,100 songs. Pro and Studio are on sale now — checkout opens from this page.",
+  "description": "Free rap verses on your device. Pro full songs at $9.99 a month ($89.99 a year); Studio $19.99 for 1,100 songs a month. On sale from this page.",
   "h1": "Rap Lyrics generator pricing",
   "heroText": "Rap Lyrics pricing is simple: the verse on your device is free, no sign-up and no daily limit, and Pro is for writers who want the whole song, written faster and with tighter rhymes.",
   "ctas": [
@@ -86,7 +86,12 @@
     {
       "id": "launch",
       "title": "Buy Pro and Studio today",
-      "body": "The on-device verse writer stays live and free: it runs the whole loop in your browser, no sign-up and no daily limit. Pro and Studio are on sale from this page — pick a plan above and checkout opens for that plan. Pro's first month is $2 for first-time buyers, then $9.99 a month; you can cancel any time and keep access to the end of the period you paid for."
+      "body": "The on-device verse writer stays live and free: it runs the whole loop in your browser, no sign-up and no daily limit. Pro and Studio are on sale from this page — pick a plan above and checkout opens for that plan. Pro's first month is $2 for first-time buyers, then $9.99 a month; you can cancel any time and keep access to the end of the period you paid for.",
+      "steps": [
+        { "title": "Pick a plan", "body": "Pro or Studio, monthly or yearly — the cards above." },
+        { "title": "Checkout opens", "body": "For that exact plan, at the price its card shows." },
+        { "title": "You stay in control", "body": "Cancel any time from your account." }
+      ]
     }
   ],
   "faq": [
