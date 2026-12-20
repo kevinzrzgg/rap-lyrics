@@ -1,0 +1,63 @@
+{
+  "title": "Freestyle Rap Generator: Free Bars and Topics to Practice Over",
+  "description": "Use this free freestyle rap generator workflow: pull a topic, get sixteen bars in seconds, and drill the delivery until any topic turns into bars on command.",
+  "h1": "Freestyle Rap Generator: Free Bars and Topics to Practice Over",
+  "eyebrow": "Guide",
+  "heroText": "Freestyle is a reps game: a topic, sixteen bars, again. This generator hands you both — a random-feeling topic and a ready verse — free in your browser, no sign-up, nothing sent anywhere.",
+  "ctas": [
+    {
+      "label": "Get bars to freestyle over",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-a-generator",
+      "title": "What a freestyle rap generator is for",
+      "body": "Two things stall a freestyle session: a blank topic, and nothing to compare your run against. A generator fixes both. Type anything — or grab its suggested topic — and you have sixteen bars in seconds: run your own freestyle over the same topic first, then read the generated verse and steal the angles you missed.\n\nThat compare-and-steal loop is the fastest way to build the reflex that separates a practiced freestyler from a first-timer: hearing a topic and instantly having three places to take it."
+    },
+    {
+      "id": "practice-routine",
+      "title": "A ten-minute daily routine",
+      "body": "Short and daily beats long and weekly.",
+      "steps": [
+        {
+          "title": "Pull a topic (1 minute)",
+          "body": "Type whatever is in front of you — a job, a bus ride, an argument you won earlier. Specific and ordinary is better than grand and vague."
+        },
+        {
+          "title": "Freestyle it cold (3 minutes)",
+          "body": "Over any beat or a metronome, run the topic until you stall. Stalling is the point: it shows you exactly where your vocabulary runs out."
+        },
+        {
+          "title": "Read the generated verse (2 minutes)",
+          "body": "Generate on the style you were running. Mark every angle the verse took that you did not — that list is your new ammunition."
+        },
+        {
+          "title": "Run it again (4 minutes)",
+          "body": "Same topic, second attempt, using at least two of the marked angles. When the second run clears the first, switch style and do the whole loop once more."
+        }
+      ]
+    },
+    {
+      "id": "from-practice-to-verses",
+      "title": "From practice to written verses",
+      "body": "The same generator doubles as a verse writer when a session lands on something worth keeping: edit the bars, keep the ones that sound like you, and you have a written verse. What happens next depends on where it is going — the [AI rap lyrics generator](/ai-rap-lyrics-generator/) guide covers editing and using a finished verse, and the [free lyric video maker guide](/ai-lyric-music-video-generator-free/) covers putting the words on screen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does freestyling over generated bars still count as freestyle?",
+      "answer": "Reading them does not; using them as a topic and an angle bank does. The skill you are building is turning any subject into bars on the spot, and the generator is the sparring partner, not the output."
+    },
+    {
+      "question": "Is it free to use?",
+      "answer": "Yes — it runs on your own device, so there is no sign-up, no daily limit and nothing sent to a server."
+    },
+    {
+      "question": "Can it generate a beat to freestyle over?",
+      "answer": "No. It generates lyrics. Freestyle over any instrumental you have, a metronome, or an acapella loop — the topic and the bars are the part this tool covers."
+    }
+  ]
+}
