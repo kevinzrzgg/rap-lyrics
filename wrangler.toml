@@ -23,6 +23,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-8c528d5e-c0c-rap-lyrics.shipsite-preview.dev
 SHIPSITE_ENVIRONMENT = "production"
 WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
 SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
+PAYMENT_SALES_OPEN = "1"
 
 [[d1_databases]]
 binding = "DB"
@@ -55,7 +56,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-8c528d5e-c0c-rap-lyrics.shipsite-preview.dev
 SHIPSITE_ENVIRONMENT = "preview"
 WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
 SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
-
+PAYMENT_SALES_OPEN = "1"
 
 [env.production]
 name = "shipsite-site-prj-8c528d5e-c0c-rap-lyrics"
@@ -83,4 +84,5 @@ NEXT_PUBLIC_SITE_URL = "https://raplyrics.org"
 WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
 SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"
 SHIPSITE_ENVIRONMENT = "production"
+PAYMENT_SALES_OPEN = "1"
 

@@ -74,6 +74,16 @@ export function SiteHeader({
               {link.label}
             </a>
           ))}
+          {/* Sign in with Google: the Worker starts the OAuth flow and returns
+              the visitor to the page they were on. */}
+          <a
+            className="nav-signin"
+            href={`/api/auth/google/start?next=${encodeURIComponent(here)}`}
+            data-shipsite-google-login
+            onClick={() => setOpen(false)}
+          >
+            Sign in with Google
+          </a>
           <a className="nav-cta" href="/#generator" onClick={() => setOpen(false)}>
             Write a verse
           </a>

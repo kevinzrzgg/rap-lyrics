@@ -1,6 +1,6 @@
 {
   "title": "Rap Lyrics Generator Pricing – $9.99 Pro, Free on Device",
-  "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, $89.99 a year. Studio is $19.99 a month for 1,100 songs. Paid plans are coming soon — nothing is charged before they open.",
+  "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, $89.99 a year. Studio is $19.99 a month for 1,100 songs. Pro and Studio are on sale now — checkout opens from this page.",
   "h1": "Rap Lyrics generator pricing",
   "heroText": "Rap Lyrics pricing is simple: the verse on your device is free, no sign-up and no daily limit, and Pro is for writers who want the whole song, written faster and with tighter rhymes.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Three ways to use Rap Lyrics. The big figure on each card is what you pay per billing period. Paid plans are coming soon — nothing is charged before they open.",
+      "body": "Three ways to use Rap Lyrics. The big figure on each card is what you pay per billing period; the button on a paid card opens checkout for that plan.",
       "items": [
         {
           "title": "Free",
@@ -34,21 +34,21 @@
           "price": "$9.99",
           "priceNote": "a month",
           "featured": true,
-          "body": "A full song in seconds: verses, hook and bridge written by a stronger cloud model. Tighter rhymes and a steadier flow than the on-device writer. Clean version holds on every generation. Priority generation, first in line. 400 full-song generations a month. Edit and regenerate keep your previous version. Coming soon."
+          "body": "A full song in seconds: verses, hook and bridge written by a stronger cloud model. Tighter rhymes and a steadier flow than the on-device writer. Clean version holds on every generation. Priority generation, first in line. 400 full-song generations a month. Edit and regenerate keep your previous version."
         },
         {
           "title": "Pro yearly",
           "billing": "year",
           "price": "$89.99",
           "priceNote": "a year, billed once",
-          "body": "Everything in Pro, billed once a year instead of monthly: the same stronger cloud model, the same clean version and priority lane. Coming soon."
+          "body": "Everything in Pro, billed once a year instead of monthly: the same stronger cloud model, the same clean version and priority lane."
         },
         {
           "title": "Studio monthly",
           "billing": "month",
           "price": "$19.99",
           "priceNote": "a month",
-          "body": "Everything in Pro, three times the volume: 1,100 full-song generations a month for daily writers, teachers and creators who batch full songs every week. Priority generation, first in line, and clean version holds on every generation. Coming soon."
+          "body": "Everything in Pro, three times the volume: 1,100 full-song generations a month for daily writers, teachers and creators who batch full songs every week. Priority generation, first in line, and clean version holds on every generation."
         }
       ]
     },
@@ -77,7 +77,7 @@
         "columns": ["Plan", "You pay first", "Then"],
         "rows": [
           { "cells": ["Free", "$0", "Nothing to renew"] },
-          { "cells": ["Pro monthly", "$9.99", "$9.99/month"] },
+          { "cells": ["Pro monthly", "$2.00 first month", "$9.99/month"] },
           { "cells": ["Pro yearly", "$89.99", "$89.99/year"] },
           { "cells": ["Studio monthly", "$19.99", "$19.99/month"] }
         ]
@@ -85,8 +85,8 @@
     },
     {
       "id": "launch",
-      "title": "Paid plans are coming soon",
-      "body": "The on-device verse writer is live and free today: it runs the whole loop in your browser, no sign-up and no daily limit. The cloud plans — Pro and Studio — are built and priced as shown on this page; they open once the cloud lane is connected, and this page will say so when they do. Until then nothing is charged."
+      "title": "Buy Pro and Studio today",
+      "body": "The on-device verse writer stays live and free: it runs the whole loop in your browser, no sign-up and no daily limit. Pro and Studio are on sale from this page — pick a plan above and checkout opens for that plan. Pro's first month is $2 for first-time buyers, then $9.99 a month; you can cancel any time and keep access to the end of the period you paid for."
     }
   ],
   "faq": [
@@ -111,8 +111,8 @@
       "answer": "No. Verses written on your own device never touch the allowance, and they stay free either way. See the [terms of service](/terms/)."
     },
     {
-      "question": "When do the paid plans open?",
-      "answer": "Paid plans are coming soon. Until then nothing is charged, and the on-device writer stays free with no daily limit."
+      "question": "Are the paid plans open now?",
+      "answer": "Yes — Pro and Studio are on sale from this page. Pick a plan and checkout opens for it. Pro's first month is $2 for first-time buyers, then $9.99 a month. Until you pay, the on-device writer stays free with no daily limit."
     }
   ],
   "schema": {
@@ -137,7 +137,7 @@
           { "@type": "Question", "name": "What is refundable?", "acceptedAnswer": { "@type": "Answer", "text": "Billing errors are put right through the contact form with your receipt. Used generations are not refundable on request." } },
           { "@type": "Question", "name": "What counts as one generation?", "acceptedAnswer": { "@type": "Answer", "text": "One full-song output from the cloud model. A subscription's count resets at the start of each billing period." } },
           { "@type": "Question", "name": "Are taxes included?", "acceptedAnswer": { "@type": "Answer", "text": "Prices are in USD. Any tax is shown at Waffo checkout before you pay." } },
-          { "@type": "Question", "name": "When do the paid plans open?", "acceptedAnswer": { "@type": "Answer", "text": "Paid plans are coming soon. Until then nothing is charged." } }
+          { "@type": "Question", "name": "Are the paid plans open now?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — Pro and Studio are on sale from this page. Pro's first month is $2 for first-time buyers, then $9.99 a month." } }
         ]
       },
       {

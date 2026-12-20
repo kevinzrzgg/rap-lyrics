@@ -1,14 +1,22 @@
-// Free-first launch: sign-in and payments are not connected yet, so there is
-// nothing to buy today. Every plan CTA is an honest "coming soon" button —
-// never a checkout link. A later change turns sign-in and payments on and
-// replaces this component with the real checkout control.
-export default function PayCta({ label, className, note = true, noteText }: { label: string; className?: string; note?: boolean; noteText?: string }) {
+// A paid plan's call to action: the site's own checkout route, marked for the
+// selling funnel. Signed-out visitors are sent to sign in first and come
+// straight back to checkout for the same plan; the Worker opens the payment
+// provider's hosted checkout for the tier. The class keeps the name the
+// pricing page's controls have always carried so the entry-offer text stays
+// measurable where the conversion check reads it.
+export default function PayCta({ plan, className, label }: { plan: string; className?: string; label: string }) {
   return (
-    <span className={`pay-cta-soon ${className ?? ""}`}>
-      <span className="btn btn-primary btn-ghost-disabled" aria-disabled="true">
-        {label}
-      </span>
-      {note ? <span className="pay-cta-note">{noteText ?? "Paid plans are coming soon — the on-device verse is free today."}</span> : null}
-    </span>
+    <a
+      className={`pay-cta-soon plan-cta ${className ?? ""}`}
+      href={`/api/pay/checkout?plan=${plan}`}
+      data-shipsite-checkout
+      data-product={plan}
+      data-shipsite-cta
+      data-shipsite-moment="page"
+      data-shipsite-offer={plan}
+      rel="nofollow"
+    >
+      {label}
+    </a>
   );
 }

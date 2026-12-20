@@ -857,9 +857,9 @@
       "From a one-line topic plus chosen style, mood and clean toggle, generate on the visitor's device a rap piece with a title, hook and editable, copyable bars"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1055,9 +1055,18 @@
     {
       "title": "Guides",
       "links": [
-        { "label": "Free lyric video maker guide", "href": "/ai-lyric-music-video-generator-free/" },
-        { "label": "AI rap lyrics generator", "href": "/ai-rap-lyrics-generator/" },
-        { "label": "Freestyle rap generator", "href": "/freestyle-rap-generator/" }
+        {
+          "label": "Free lyric video maker guide",
+          "href": "/ai-lyric-music-video-generator-free/"
+        },
+        {
+          "label": "AI rap lyrics generator",
+          "href": "/ai-rap-lyrics-generator/"
+        },
+        {
+          "label": "Freestyle rap generator",
+          "href": "/freestyle-rap-generator/"
+        }
       ]
     },
     {
@@ -1098,13 +1107,6 @@
   ],
   "footerNote": "Rap Lyrics is an independent site run by its owner. Verses are AI-written, and clean mode filters most, not all, explicit language — read a verse before classroom use. Questions reach the owner through the Contact page.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-X625EZ30DD",
     "clarity": "zuh493903m",
