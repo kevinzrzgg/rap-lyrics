@@ -82,6 +82,41 @@ export default function HomePage({ content, config, route }: { content: PageCont
               </section>
             );
           }
+          if (section.outro) {
+            // The worked example: the body as the lead, a real (unedited)
+            // engine excerpt drawn as the tool's own result sheet, then the
+            // outro paragraph under it.
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+                <figure className="sheet style-card worked-figure">
+                  <div className="sheet-head">
+                    <span className="sheet-title">Grinding Night Season</span>
+                    <span className="readout">13.5 syllables per bar · steady pocket</span>
+                  </div>
+                  <div className="sheet-section">
+                    <span className="sheet-kind">Hook — first two lines</span>
+                    <ul className="hook-lines">
+                      <li>{"grinding night job — I'm hungry, I want the whole plate"}</li>
+                      <li>{"Been eating crumbs my whole life, now I don't wait"}</li>
+                    </ul>
+                  </div>
+                  <div className="sheet-section">
+                    <span className="sheet-kind">Bars 1–4 of 16</span>
+                    <ol className="bars">
+                      <li>{"Every dollar earned is a promise that I height"}</li>
+                      <li>{"Head down in the work but the pen don't flight"}</li>
+                      <li>{"grinding night job — Boom bap in my walk, cadence sitting tight"}</li>
+                      <li>{"Boombox in the frame, sunrise on the pavement, city still right"}</li>
+                    </ol>
+                  </div>
+                  <figcaption>
+                    {"A real run, unedited: topic “grinding at a night job to fund my music”, boom bap style, hungry mood, clean mode on. The forced rhyme on “height” stays in on purpose — this is the machine's first draft, and the editing pen stays yours."}
+                  </figcaption>
+                </figure>
+                {section.outro ? <p className="lead"><InlineText text={section.outro} /></p> : null}
+              </Section>
+            );
+          }
           if (section.steps) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined} band>
@@ -142,7 +177,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
           );
         })}
         {content.faq?.length ? (
-          <Section id="faq" title="Questions people ask">
+          <Section id="faq" title="AI rap lyrics questions">
             <dl className="faq">
               {content.faq.map((f) => (
                 <div key={f.question} className="faq-item">

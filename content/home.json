@@ -86,6 +86,48 @@
       ]
     },
     {
+      "id": "how-the-ai-writes",
+      "title": "How the AI writes your verse",
+      "body": "Plenty of pages promise an AI lyric generator for rap and hide the machinery. This one writes in four visible passes, all in your browser.",
+      "items": [
+        { "title": "It reads your topic", "body": "Your line is reduced to the words that carry meaning — the nouns, the verbs, the feeling — and those become the verse's spine." },
+        { "title": "Rhymes are picked first", "body": "The writer chooses rhyme families before it writes, so every bar lands on the same sounds instead of drifting off them." },
+        { "title": "Bars are counted, not guessed", "body": "Each line is measured against a syllable target for the style you picked, and the read-out under the verse shows the average per bar." },
+        { "title": "Hook, then sixteen bars", "body": "The hook repeats your topic so the verse has a chorus to hang on; the sixteen bars then vary around it, in the mood you set." }
+      ]
+    },
+    {
+      "id": "clean-mode",
+      "title": "What clean mode filters",
+      "body": "Clean rap lyrics are what this page produces by default — and the filter works at four points, not one:",
+      "table": {
+        "columns": ["Where it applies", "What happens"],
+        "rows": [
+          { "cells": ["The writer's word banks", "They are clean lists in the first place, so a verse never draws explicit language to begin with."] },
+          { "cells": ["Your topic", "An explicit word in the topic is swapped for a plain one, and the verse notes the change."] },
+          { "cells": ["Bars you edit", "Your text is re-checked as you rewrite, and a note appears beside the verse while a flagged word is still there."] },
+          { "cells": ["Clean turned off", "Nothing is added — the filter simply steps aside, so family-safe wording becomes your job."] }
+        ]
+      }
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: one line to 16 bars",
+      "body": "Here is a real run, printed exactly as it came back. The input was one line — “grinding at a night job to fund my music” — with boom bap and hungry picked, clean mode on.",
+      "outro": "The read-out under the title is the part to trust: 13.5 syllables per bar, a steady pocket, and seams a human would smooth — a forced rhyme like “height”. That is the deal this AI lyric maker for rap makes: it hands you a counted, rhymed sixteen-bar draft in seconds, and the editing stays with you."
+    },
+    {
+      "id": "classroom",
+      "title": "Classroom and family use",
+      "body": "Because the output starts from clean rap lyrics, teachers and parents put it to work in rooms where language matters.",
+      "items": [
+        { "title": "A warm-up with numbers in it", "body": "Set a topic from the lesson, project the verse, and mark the rhymes and syllable counts together — the read-out gives the class something to measure, not just read." },
+        { "title": "A family freestyle game", "body": "Pass one device around the table: each person adds a topic, the verse comes back in seconds, and everyone takes a turn reading it aloud." },
+        { "title": "Media-literacy practice", "body": "The worked example above keeps its rough seams on purpose. Comparing machine output with a human-written verse is a lesson in what editing adds." },
+        { "title": "An adult reads first", "body": "The minimum age on this site is 13, so for a class of younger students the teacher drives the tool and reads every verse aloud first." }
+      ]
+    },
+    {
       "id": "go-pro",
       "title": "Need the whole song?",
       "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model — the details are on the [Pro pricing](/pricing/) page."
@@ -111,6 +153,18 @@
     {
       "question": "A verse came out wrong. Can I tell someone?",
       "answer": "Yes. Send the topic, the style you picked and what you expected through the [contact page](/contact/) and it will be looked at. There is no sign-up needed to report a problem."
+    },
+    {
+      "question": "Is this AI rap lyric generator really free?",
+      "answer": "Yes. Every verse on this page is written free, on your own device, with no sign-up and no daily cap. The paid plan on [pricing](/pricing/) adds full songs on a stronger cloud model and is marked coming soon until it opens."
+    },
+    {
+      "question": "What are clean rap lyrics?",
+      "answer": "A radio-safe version of a verse: no profanity, no slurs, no explicit descriptions. Clean mode is on by default here — the writer's word banks are clean lists, an explicit word in your topic is swapped with a note, and bars you edit are re-checked."
+    },
+    {
+      "question": "How many bars is the verse?",
+      "answer": "Sixteen bars plus a four-line hook that repeats your topic. The read-out under the verse shows the average syllables per bar, so you can check the fit before you start editing."
     }
   ],
   "schema": {
@@ -168,6 +222,30 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Send the topic, the style you picked and what you expected through the contact page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this AI rap lyric generator really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every verse on this page is written free, on your own device, with no sign-up and no daily cap. The paid plan adds full songs on a stronger cloud model and is marked coming soon until it opens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are clean rap lyrics?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A radio-safe version of a verse: no profanity, no slurs, no explicit descriptions. Clean mode is on by default here — the writer's word banks are clean lists, an explicit word in your topic is swapped with a note, and bars you edit are re-checked."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many bars is the verse?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sixteen bars plus a four-line hook that repeats your topic. The read-out under the verse shows the average syllables per bar, so you can check the fit before you start editing."
             }
           }
         ]
