@@ -40,7 +40,7 @@ export default function OfferProof() {
   return (
     <aside className="offer-proof" role="region" data-conversion-proof="usage" aria-label="Offer terms and recent results">
       <p className="offer-proof-terms">
-        <strong>Refund and cancel.</strong> Pro is not on sale yet, so nothing is charged and there is nothing to cancel. When Pro opens, you cancel any time and a refund follows the terms on this page — no charge before that.
+        <strong>Refund and cancel.</strong> Pro is not on sale yet, so nothing is charged and there is nothing to cancel. When Pro opens, you cancel any time and a refund follows the terms on this page. No charge before that.
       </p>
       <p className="offer-proof-count" data-results-7d={results ?? ""}>
         {results === null
@@ -50,7 +50,7 @@ export default function OfferProof() {
             : null}
       </p>
       {reviews === 0 ? (
-        <p className="offer-proof-reviews">No reviews yet — we only show a review after the writer agrees to it.</p>
+        <p className="offer-proof-reviews">No reviews yet. We only show a review after the writer agrees to it.</p>
       ) : null}
     </aside>
   );

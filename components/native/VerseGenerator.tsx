@@ -206,22 +206,25 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
         placeholder={t.vgTopicPlaceholder}
         onInput={(e) => onTopic((e.target as HTMLTextAreaElement).value)}
       />
-      <p className="vg-example-line">
-        {EXAMPLES.map((ex, i) => (
-          <button
-            key={ex.topic}
-            type="button"
-            className="vg-example-chip"
-            data-shipsite-example
-            data-shipsite-example-credit={t.vgExampleCredit}
-            aria-label={`${t.vgExample}: ${ex.topic}`}
-            onClick={() => loadExample(ex)}
-          >
-            {[t.vgEx1, t.vgEx2, t.vgEx3][i]}
-          </button>
-        ))}
-        <span className="vg-example-credit">{t.vgExampleCredit}</span>
-      </p>
+      <details className="vg-options">
+        <summary>More options</summary>
+        <p className="vg-example-line">
+          {EXAMPLES.map((ex, i) => (
+            <button
+              key={ex.topic}
+              type="button"
+              className="vg-example-chip"
+              data-shipsite-example
+              data-shipsite-example-credit={t.vgExampleCredit}
+              aria-label={`${t.vgExample}: ${ex.topic}`}
+              onClick={() => loadExample(ex)}
+            >
+              {[t.vgEx1, t.vgEx2, t.vgEx3][i]}
+            </button>
+          ))}
+          <span className="vg-example-credit">{t.vgExampleCredit}</span>
+        </p>
+      </details>
       <p className={state === "error" || state === "prompt" ? "hint hint-error" : "hint"} id="hint" role={hint ? "status" : undefined}>
         {hint}
       </p>
@@ -299,7 +302,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
             {state === "working" ? (
               <div className="vg-progress">
                 <span role="status" className="vg-progress-stage">
-                  {t.vgWorking} — {STAGES[stage]}
+                  {t.vgWorking}: {STAGES[stage]}
                 </span>
                 <span className="vg-progress-pct">{pct}%</span>
                 <div className="vg-chips">

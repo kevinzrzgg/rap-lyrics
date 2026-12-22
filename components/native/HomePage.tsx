@@ -143,22 +143,24 @@ export default function HomePage({ content, config, route }: { content: PageCont
         })}
         {content.faq?.length ? (
           <Section id="faq" title="Questions people ask">
-            <dl className="faq">
-              {content.faq.map((f) => (
-                <div key={f.question} className="faq-item">
-                  <dt>{f.question}</dt>
-                  <dd>
-                    <RichText text={f.answer} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="ss-scroll">
+              <table className="question-table" aria-labelledby="faq-title">
+                <tbody>
+                  {content.faq.map((f) => (
+                    <tr key={f.question}>
+                      <th scope="row">{f.question}</th>
+                      <td><RichText text={f.answer} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </Section>
         ) : null}
         <Closing
           id="write-now"
           title="Write a verse now"
-          line="One line about your day is enough — the bars come back in seconds."
+          line="One line about your day is enough. The bars come back in seconds."
           action={
             <a className="btn btn-primary" href={`#${generatorId}`}>
               Generate lyrics

@@ -257,7 +257,7 @@
         },
         {
           "type": "tool",
-          "variant": "双笔韵尾，生成后两句尾词同色斜切底标",
+          "variant": "Paired rhymes: mark both line endings with matching slanted highlights after generation",
           "capability": "write-bars"
         },
         {
@@ -424,7 +424,7 @@
           },
           {
             "type": "tool",
-            "variant": "双笔韵尾，生成后两句尾词同色斜切底标",
+            "variant": "Paired rhymes: mark both line endings with matching slanted highlights after generation",
             "capability": "write-bars"
           },
           {
@@ -577,7 +577,7 @@
       ],
       "output": {
         "label": "Lyrics (editable)",
-        "description": "首次加载量化模型约数百兆，可能数分钟，按实测显示。依主题、风格和情绪生成标题、Hook 和 Verse 十六行，默认勾选净化并提示替换，行号、韵色和音节随编辑更新，复制与下载纯文本，换版可恢复。"
+        "description": "The initial quantized model download can take several minutes. Generate a title, hook and 16-line verse from the topic, style and mood. Clean mode defaults on and flags replacements. Line numbers, rhyme colors and syllables update as you edit. Copy or download plain text and restore previous versions."
       },
       "acceptance": [
         {

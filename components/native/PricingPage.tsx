@@ -152,7 +152,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
         <Closing
           id="start-free"
           title="Start on the free generator"
-          line="Every plan rides on the same verse engine — try it first, upgrade only when the cloud lane matters."
+          line="Every plan rides on the same verse engine. Try it first, upgrade only when the cloud lane matters."
           action={
             <a className="btn btn-primary" href="/">
               Open the generator

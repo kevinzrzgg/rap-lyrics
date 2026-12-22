@@ -48,7 +48,7 @@ export default function ContactPage({ content, config, route }: { content: PageC
         <Closing
           id="try-while-you-write"
           title="While your message is on its way"
-          line="The generator answers on your device in seconds — write a verse while you wait."
+          line="The generator answers on your device in seconds. Write a verse while you wait."
           action={
             <a className="btn btn-primary" href="/">
               Open the generator

@@ -29,7 +29,7 @@
           "title": "Free",
           "billing": "once",
           "price": "$0",
-          "priceNote": "free forever — nothing to cancel",
+          "priceNote": "free forever, nothing to cancel",
           "body": "Write one 16-bar verse with a hook from your topic, style and mood. Clean mode on by default. Edit, regenerate, copy and download, no watermark, no sign-in. Runs on your own device; the time it takes is shown as it works."
         },
         {
@@ -140,7 +140,7 @@
     },
     {
       "question": "What is refundable?",
-      "answer": "If a charge went wrong — billed after cancelling, charged twice — write through the contact form with your receipt and it will be put right. Used generations are not refundable on request."
+      "answer": "If a charge went wrong (billed after cancelling, charged twice), write through the contact form with your receipt and it will be put right. Used generations are not refundable on request."
     },
     {
       "question": "What counts as one generation?",

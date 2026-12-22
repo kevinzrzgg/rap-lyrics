@@ -61,6 +61,7 @@ h2 { font-size: var(--type-title); }
 h3 { font-size: var(--type-heading); }
 p, ul, ol, table, figure { margin: 0 0 var(--space-related); }
 img { max-width: 100%; height: auto; display: block; }
+.vg-options summary { cursor: pointer; font-weight: 700; text-decoration: underline; }
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 100;
   background: var(--accent); color: var(--accent-ink);
@@ -148,8 +149,8 @@ img { max-width: 100%; height: auto; display: block; }
 .doc-page h1 { font-size: clamp(2.2rem, 5vw, 3rem); }
 .doc-meta { color: var(--text-quiet); font-size: .9rem; margin-bottom: var(--space-group); }
 /* privacy and terms read as long documents: one narrower, scannable measure */
-.doc-body { --ss-measure: 64ch; }
-.faq-list { display: grid; gap: var(--space-group); max-width: 72ch; }
+.doc-body { --ss-measure: 54ch; }
+.faq-list { display: grid; gap: var(--space-group); max-width: var(--ss-measure); }
 .faq-list h3 { color: var(--accent); }
 .pricing-grid { display: grid; gap: var(--space-group); }
 @media (min-width: 900px) { .pricing-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
@@ -376,7 +377,7 @@ img { max-width: 100%; height: auto; display: block; }
 .vg-change-row input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* ---------- rich text ---------- */
-.rich p { margin: 0 0 var(--space-related); max-width: 72ch; }
+.rich p { margin: 0 0 var(--space-related); max-width: var(--ss-measure); }
 .rich ul, .rich ol { padding-left: 1.4em; max-width: 70ch; display: grid; gap: 6px; }
 
 /* Pay CTA not-ready state: sign-in not connected yet — honest "coming soon",
@@ -427,7 +428,7 @@ dl.faq[data-one-col] dd { max-width: 60ch; }
 @media (max-width: 720px) { dl.faq { grid-template-columns: 1fr; } }
 
 /* hero intro: the comp puts heroText under the tool (.ss-hero-intro) */
-.home-intro { margin-top: 18px; color: var(--secondary); max-width: 68ch; }
+.home-intro { margin-top: 18px; color: var(--secondary); }
 
 /* pricing: billing toggle, card grid, plan price figure */
 .billing-toggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-alt); margin: 0 0 24px; }
@@ -439,7 +440,7 @@ dl.faq[data-one-col] dd { max-width: 60ch; }
 .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; align-items: stretch; margin: 0; padding: 0; }
 .plan-card p { max-width: 68ch; }
 .plans-heading { margin: 0 0 8px; }
-.plans-intro { margin: 0 0 20px; color: var(--secondary); max-width: 68ch; }
+.plans-intro { margin: 0 0 20px; color: var(--secondary); }
 .plan-card { display: flex; flex-direction: column; gap: 10px; }
 .plan-card .plan-price { font-size: 2rem; font-weight: 800; color: var(--text); }
 .plan-card .plan-price .plan-was { margin-left: 8px; font-size: 1.1rem; font-weight: 600; color: var(--secondary); }
@@ -478,3 +479,6 @@ main p a, main li a, main dd a, figcaption a { text-decoration: underline; text-
 .plans-manage .link-quiet { font-weight: 700; }
 .plans-soon { margin: 8px 0 0; color: var(--text-quiet); }
 .table-checked { margin: 10px 0 0; color: var(--text-quiet); font-size: .85rem; }
+.question-table { border-collapse: collapse; }
+.question-table :is(th, td) { text-align: start; vertical-align: top; padding-block: var(--space-related); border-top: 1px solid currentColor; }
+.question-table th { padding-inline-end: var(--space-related); }

@@ -51,7 +51,7 @@ export default function PayCta({ plan, label, className, note = true, noteText }
         {label}
       </a>
       {!open && note ? (
-        <span className="pay-cta-note">{noteText ?? "Paid plans are coming soon — the on-device verse is free today."}</span>
+        <span className="pay-cta-note">{noteText ?? "Paid plans are coming soon. The on-device verse is free today."}</span>
       ) : null}
     </span>
   );
