@@ -143,12 +143,15 @@ async function waffoCall(env, path, bodyObj, idempotencyKey) {
 
 async function handlePay(request, env, ctx, pathname) {
   if (pathname === "/api/pay/plan") {
-    return json({
-      plans: Object.values(PRICES),
-      mode: payMode(env),
-      keysBound: Boolean(payKey(env)),
-      salesOpen: salesOpen(env),
-    });
+    const { getUserFromSession } = await import("../session.mjs");
+    const user = await getUserFromSession(env, request);
+    const active = user && (!user.currentPeriodEnd || Date.parse(user.currentPeriodEnd) > Date.now());
+    const plan = active && ["pro", "pro-annual", "studio"].includes(user.tier) ? user.tier : "free";
+    const paid = plan !== "free";
+    const limits = paid
+      ? { metered_units_per_month: plan === "studio" ? 1200 : 400, song_sections: "verses + hook + bridge" }
+      : { metered_units_per_month: 0, verse_bars: 16, song_sections: "verse + hook" };
+    return json({ paid, plan, limits, used: {} });
   }
 
   if (pathname === "/api/pay/status") {

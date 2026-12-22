@@ -161,7 +161,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
           line="One line about your day is enough — the bars come back in seconds, and clean mode is already on."
           action={
             <a className="btn btn-primary" href={`#${generatorId}`}>
-              Write a verse
+              Generate lyrics
             </a>
           }
         />

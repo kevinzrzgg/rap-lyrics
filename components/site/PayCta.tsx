@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-type PayStatus = { keysBound?: boolean; salesOpen?: boolean };
+type PayStatus = { keysBound?: boolean; salesOpen?: boolean; ready?: boolean; mode?: string };
 
 /**
  * The paid plan's control on the pricing page. The checkout anchor is always
@@ -22,7 +22,7 @@ export default function PayCta({ plan, label, className, note = true, noteText }
     fetch("/api/pay/status")
       .then((res) => (res.ok ? res.json() : null))
       .then((status: PayStatus | null) => {
-        if (!gone && status && status.salesOpen === true && status.keysBound === true) setOpen(true);
+        if (!gone && status && status.ready !== false && status.mode !== "setup" && status.salesOpen === true && status.keysBound === true) setOpen(true);
       })
       .catch(() => {});
     return () => {

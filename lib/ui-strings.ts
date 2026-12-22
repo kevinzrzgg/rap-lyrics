@@ -57,8 +57,8 @@ const primary = {
   vgFoldHide: "Hide inputs",
 
   /* pr — the pricing page's own words. */
-  prCtaPro: "Get Pro — $9.99 a month",
-  prCtaProYearly: "Get Pro yearly — $89.99 a year",
+  prCtaPro: "Get Pro monthly",
+  prCtaProYearly: "Get Pro yearly",
   prCtaStudio: "Get Studio — $21.02 a month",
   prManage: "Manage or cancel your plan",
   prSoon: "Paid plans are not on sale yet — the on-device verse is free today.",
