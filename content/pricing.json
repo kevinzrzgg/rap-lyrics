@@ -64,6 +64,7 @@
       "table": {
         "caption": "Free vs Pro",
         "columns": [
+          "Feature",
           "Free",
           "Pro"
         ],
