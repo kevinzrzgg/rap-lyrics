@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { generateVerse, verseToText, cleanText, type StyleId, type MoodId, type VerseResult } from "@/lib/verse-engine";
+import { generateVerse, countSyllables, cleanText, type StyleId, type MoodId, type VerseResult } from "@/lib/verse-engine";
 import type { UiStrings } from "@/lib/ui-strings";
 
 const STYLES: { v: StyleId; label: string }[] = [
@@ -48,6 +48,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
   const [verse, setVerse] = useState<VerseResult | null>(null);
   const [barsText, setBarsText] = useState("");
   const [editing, setEditing] = useState(false);
+  const [exportError, setExportError] = useState("");
   const [copied, setCopied] = useState(false);
   const [prev, setPrev] = useState<PrevVerse | null>(null);
   const [note, setNote] = useState("");
@@ -79,10 +80,12 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
         setPct(100);
         // A result on screen is kept as the previous version when a new one
         // takes its place (parity: the last take is never lost).
-        if (verse) setPrev({ title: verse.title, hook: verse.hook, bars: verse.bars.map((b) => b.text) });
+        if (verse) setPrev({ title: verse.title, hook: verse.hook, bars: barsText.split("\n") });
         const asked = changeNote ? `${base} (${changeNote})` : base;
         try {
           const v = generateVerse(asked.slice(0, 200), style, mood, clean);
+          setExportError("");
+          setEditing(false);
           setVerse(v);
           setBarsText(v.bars.map((b) => b.text).join("\n"));
           setState("result");
@@ -146,14 +149,15 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
   const sheet = useMemo(() => {
     if (!verse) return null;
     const lines = barsText.split("\n").filter((l) => l.trim());
-    return { lines, cleanNote: cleanText(barsText).changed };
+    const counts = lines.map(countSyllables);
+    const avg = lines.length ? (counts.reduce((x,y) => x + y, 0) / lines.length).toFixed(1) : "";
+    return { lines, counts, avg, cleanNote: cleanText(barsText).changed };
   }, [verse, barsText]);
 
   async function copy() {
     if (!verse) return;
-    const text = editing
-      ? [verse.title, "Hook:", ...verse.hook, "Verse:", barsText].join("\n")
-      : verseToText(verse);
+    const text = [verse.title, "Hook:", ...verse.hook, "Verse:", barsText].join("\n");
+    setExportError("");
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -161,8 +165,12 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand("copy");
-      ta.remove();
+      try {
+        if (!document.execCommand("copy")) throw new Error();
+      } catch {
+        setExportError(t.vgCopyFailed);
+        return;
+      } finally { ta.remove(); }
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1400);
@@ -170,9 +178,9 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
 
   function download() {
     if (!verse) return;
-    const text = editing
-      ? [verse.title, "Hook:", ...verse.hook, "Verse:", barsText].join("\n")
-      : verseToText(verse);
+    const text = [verse.title, "Hook:", ...verse.hook, "Verse:", barsText].join("\n");
+    setExportError("");
+    try {
     const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
     const a = document.createElement("a");
     a.setAttribute("data-shipsite-export", "txt");
@@ -181,7 +189,8 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(a.href);
+    window.setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    } catch { setExportError(t.vgDownloadFailed); }
   }
 
   const fieldsNode = (
@@ -267,7 +276,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
   );
 
   return (
-    <div className="vg" data-tool="rap-verse-generator" data-capability="rap-verse-generator" data-operation="generate" data-state={state === "prompt" ? "error" : state} data-error={state === "prompt" ? "empty-topic" : undefined}>
+    <div className="vg" data-tool="rap-verse-generator" data-capability="rap-verse-generator" data-operation="generate" data-state={state === "prompt" ? "error" : state} data-error={state === "prompt" ? "empty-topic" : state === "error" ? "generation" : undefined}>
       <div className="vg-grid">
         {state === "result" ? (
           <details
@@ -339,12 +348,12 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
           </div>
         )}
 
-        {state === "result" && verse && sheet && (
+        {state !== "working" && verse && sheet && (
           <div className="vg-result vg-result-live" data-tool-output="rap-verse-generator" data-state="result-ready">
             <div className="sheet-head">
               <span className="sheet-title">{verse.title}</span>
               <span className="readout">
-                {verse.readout.syllablesPerBar} · {verse.readout.pocket}
+                {sheet.avg && verse.readout.syllablesPerBar.replace(/^[0-9.]+/, sheet.avg) + ", "}{verse.readout.pocket}
               </span>
             </div>
             <div className="sheet-actions">
@@ -355,6 +364,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
                 {t.vgDownload}
               </button>
             </div>
+            {exportError && <p role="alert">{exportError}</p>}
             <div className="sheet-section">
               <span className="sheet-kind">{t.vgHookLabel}</span>
               <ul className="hook-lines">
@@ -384,7 +394,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
                       <li key={i} style={{ animationDelay: `${Math.min(i, 23) * 70}ms` }}>
                         {words.length > 0 ? <>{words.join(" ")} </> : null}
                         <span className="rhyme">{ender}</span>
-                        {verse.bars[i] && <span className="tick">{verse.bars[i].syllables}</span>}
+                        <span className="tick">{sheet.counts[i]}</span>
                       </li>
                     );
                   })}
@@ -393,8 +403,9 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
               <button type="button" className="link-quiet" onClick={() => setEditing(!editing)}>
                 {editing ? t.vgDoneEditing : t.vgEditToggle}
               </button>
-              {sheet.cleanNote && <span className="clean-note">{t.vgCleanNote}</span>}
+              {sheet.cleanNote && <span className="clean-note">{t.vgCleanNote} <button className="link-quiet" type="button" onClick={() => setBarsText(cleanText(barsText).text)}>{t.vgReplace}</button></span>}
             </div>
+            <p>{t.vgDetail}</p>
             <form className="vg-change" onSubmit={submitChange}>
               <label htmlFor="change-note">{t.vgChangeLabel}</label>
               <div className="vg-change-row">

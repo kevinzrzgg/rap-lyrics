@@ -18,7 +18,7 @@ for (const c of cases) {
   await page.fill("#topic", c.topic);
   await page.selectOption("#style", c.style);
   await page.selectOption("#mood", c.mood);
-  await page.selectOption("#clean", c.clean);
+  if (c.clean === "on") await page.locator("#clean").check(); else await page.locator("#clean").uncheck();
   await page.locator("#go").click();
   await page.waitForSelector('[data-tool-output][data-state="result-ready"]', { timeout: 20000 });
   const box = page.locator('[data-tool-output][data-state="result-ready"]').first();

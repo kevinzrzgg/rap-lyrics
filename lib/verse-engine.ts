@@ -188,7 +188,7 @@ const POCKETS: Record<StyleId, string> = {
 
 const TITLE_SUFFIX = ["Grind", "Season", "Hours", "Tape", "Blueprint", "Call"];
 
-function countSyllables(line: string): number {
+export function countSyllables(line: string): number {
   const words = line.toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean);
   let n = 0;
   for (const w of words) {

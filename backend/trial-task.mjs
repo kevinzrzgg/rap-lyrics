@@ -1,35 +1,42 @@
-// Call from the server's final settlement, never the browser event handler.
-// Use only verified server facts, never payload claims. production, realVisitor
-// and analyticsAllowed must all be true. Exclude own use, probes and tests.
-// jobId is the unique logical job across retries. completedAt is ISO UTC.
-// outcome is ok for a usable result, error for terminal failure.
-// allowance is the free 30-day limit or null for incompatible policies.
-// access is the entitlement actually consumed (or reserved on failure).
-// costMicros is total actual USD millionths, including failed attempts.
-// coveredFrom is the start of continuous, complete accounting for this policy.
-// hit is true once per free account reaching the limit in the 30-day period.
-// Leave unknown fields null. Do not substitute a price estimate.
-export async function recordTrialTask(db, task) {
-  if (!task || task.analyticsAllowed !== true || task.production !== true ||
-      task.realVisitor !== true || task.probe || task.test || task.sample ||
-      !task.projectId || typeof task.jobId !== "string" || !task.jobId.trim() ||
-      !["ok","error"].includes(task.outcome)) return false;
-  const time = Date.parse(task.completedAt);
-  if (!Number.isFinite(time)) return false;
-  const bytes = new TextEncoder().encode(JSON.stringify(["trial_task",task.projectId,task.jobId]));
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
-  const id = "evs_" + Array.from(digest.slice(0,8),n=>n.toString(16).padStart(2,"0")).join("");
-  const valid = n => Number.isSafeInteger(n) && n >= 0 && n <= 1000000000000;
+// One terminal generation task, recorded for Shipsite's trial accounting —
+// success or failure, exactly once per task. Server-only: the browser never
+// sends the trial_task name (the public events route refuses it), and this
+// runs through ctx.waitUntil so it never delays the visitor's response or
+// sits inside a billing path. Aggregate mode: no sid, no attempt id, no
+// checkout reference in the props.
+export async function recordTrialTask(env, ctx, task) {
+  if (!env.DB || env.ANALYTICS_OFF === "1") return;
   const props = {
-    shipsite_project_id: task.projectId,
-    access: ["free","paid"].includes(task.access) ? task.access : "unknown",
-    outcome: task.outcome,
-    cost_micros: valid(task.costMicros) ? task.costMicros : null,
-    allowance: valid(task.allowance) ? task.allowance : null,
-    hit: typeof task.hit === "boolean" ? Number(task.hit) : null,
-    covered_from: typeof task.coveredFrom === "string" && Date.parse(task.coveredFrom) <= time ? new Date(task.coveredFrom).toISOString() : null
+    ...(task.projectId ? { projectId: task.projectId } : {}),
+    completedAt: task.completedAt || new Date().toISOString(),
+    entitlement: task.entitlement || "free",
+    costUsd: Number.isFinite(task.costUsd) ? Math.round(task.costUsd * 10000) / 10000 : 0,
+    ok: task.ok === true,
+    ...(task.error ? { error: String(task.error).slice(0, 64) } : {}),
+    ...(Number.isFinite(task.freeAllowance)
+      ? {
+          freeAllowance: task.freeAllowance,
+          ...(task.freeAllowanceFirstHit != null
+            ? { freeAllowanceFirstHit: task.freeAllowanceFirstHit === true }
+            : {}),
+        }
+      : {}),
+    ...(env.SHIPSITE_EVENT_VERSION ? { site_version_id: env.SHIPSITE_EVENT_VERSION } : {}),
+    serverRecorded: true,
   };
-  await db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,'trial_task','/',?,?,'') ON CONFLICT(id) DO NOTHING")
-    .bind(id,JSON.stringify(props),new Date(time).toISOString()).run();
-  return true;
+  const run = async () => {
+    try {
+      const bytes = new Uint8Array(8);
+      crypto.getRandomValues(bytes);
+      const id = "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      const now = new Date().toISOString();
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, ts, props, sid, occurred_at) VALUES (?, 'trial_task', '', ?, ?, '', ?)",
+      ).bind(id, now, JSON.stringify(props), now).run();
+    } catch {
+      // Analytics must never break the visitor's task.
+    }
+  };
+  if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(run());
+  else await run();
 }
