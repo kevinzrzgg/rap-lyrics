@@ -344,7 +344,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .plan-card .btn.btn-quiet:hover { border-color: var(--accent); color: var(--accent); }
 .offer-proof { margin: 12px 0 0; }
-.offer-proof p { margin: 0 0 6px; font-size: 0.875rem; }
+.offer-proof p { font-size: 0.875rem; }
 .plan-featured { border: 2px solid var(--accent); }
 .plan-featured .plan-cta { min-height: 52px; }
 .hint-error { color: #92002a; }
