@@ -85,6 +85,10 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+PAYMENT_SALES_OPEN = "1"
+WAFFO_PRODUCT_STUDIO = "PROD_2wMikvhSdVFRTNfWvqvtll"
+WAFFO_PRODUCT_PRO = "PROD_08jIHPbaAfoZnA8vKjuQPB"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_6Pd8jhcEsFWJMUgJMItwhd"
 NEXT_PUBLIC_SITE_URL = "https://raplyrics.org"
 WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
 SHIPSITE_PROJECT_ID = "prj_8c528d5e-c0c"

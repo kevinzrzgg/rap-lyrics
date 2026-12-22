@@ -1,16 +1,8 @@
-// Payment routes on the owner's Waffo account (PAYMENT_PROVIDER=waffo).
-// Free-first launch: the pages carry no checkout control and every paid entry
-// answers honestly until sales open — the owner flips PAYMENT_SALES_OPEN to
-// "1" and creates the store's products, and these routes start selling with no
-// further code change. Stripe is fully gone: the only payment credentials read
-// are Waffo's merchant id and private key (test pair on the preview).
-//
-// Every Waffo call is a signed request, exactly the scheme owner-accounts.md
-// documents and the store command uses: headers content-type, x-merchant-id,
-// x-timestamp (unix seconds) and x-signature = RSA-SHA256 (PKCS8 key) over the
-// canonical string `POST\n{path}\n{timestamp}\n{base64(sha256(body))}`, posted
-// to api.waffo.ai; the answer's payload sits under data, its errors under
-// errors. The webhook is verified with the same canonical scheme.
+import { WaffoPancake, Environment, verifyWebhook } from "@waffo/pancake-ts";
+
+function providerEnvironment(env) {
+  return payMode(env) === "live" ? Environment.Prod : Environment.Test;
+}
 
 const WAFFO_API_BASE = "https://api.waffo.ai";
 
@@ -59,7 +51,7 @@ function payMode(env) {
 // Sales stay closed until the owner turns them on; the pages meanwhile mark
 // every paid plan as coming soon until GET /api/pay/status says otherwise.
 function salesOpen(env) {
-  return env.PAYMENT_SALES_OPEN === "1" && Boolean(payKey(env));
+  return env.PAYMENT_SALES_OPEN === "1" && Boolean(payKey(env) && payMerchant(env) && env.WAFFO_STORE_ID && env.SHIPSITE_PROJECT_ID);
 }
 
 // A visitor who opens a payment address by clicking must land on a real page
@@ -156,7 +148,7 @@ async function handlePay(request, env, ctx, pathname) {
 
   if (pathname === "/api/pay/status") {
     return json({
-      keysBound: Boolean(payKey(env)),
+      keysBound: Boolean(payKey(env) && payMerchant(env)),
       mode: payMode(env),
       project: env.SHIPSITE_PROJECT_ID ?? null,
       // Product ids the checkout charges with, mapped from this store's
@@ -195,23 +187,29 @@ async function handlePay(request, env, ctx, pathname) {
       );
       return isBrowserNav(request) ? page : json({ error: "product_unmapped" }, 503);
     }
-    const created = await waffoCall(
-      env,
-      "/v1/actions/checkout/create-session",
-      {
-        storeId: env.WAFFO_STORE_ID,
-        productId,
-        amountUsd: plan.amount_usd,
-        period: plan.period,
-        project: projectId,
-        tier: plan.id,
-        clientReferenceId: String(user.id),
-        returnUrl: new URL("/api/pay/return", request.url).toString(),
-      },
-      crypto.randomUUID(),
-    );
-    const checkoutUrl = created.body?.url ?? created.body?.data?.url;
-    if (!created.ok || !checkoutUrl) {
+    const reference = crypto.randomUUID();
+    const storeId = env.WAFFO_STORE_ID;
+    const environment = providerEnvironment(env);
+    const metadata = { shipsite_project_id: projectId, shipsite_tier_id: plan.id, reference };
+    let checkoutUrl;
+    try {
+      const client = new WaffoPancake({
+        merchantId: payMerchant(env), privateKey: payKey(env), storeId, environment,
+      });
+      const result = await client.checkout.createSession({
+        productId, currency: "USD", metadata, orderMerchantExternalId: reference,
+        successUrl: new URL("/api/pay/return", request.url).href,
+        allowPromotionCodes: false,
+      });
+      if (!result.sessionId || new URL(result.checkoutUrl).protocol !== "https:") throw new Error("Invalid session");
+      const { getDb } = await import("../db.mjs");
+      const saved = { storeId, environment, projectId, productId, userId: user.id,
+        tier: plan.id, period: plan.period, cents: Math.round(plan.amount_usd * 100),
+        currency: "USD", sessionId: result.sessionId };
+      await getDb(env).prepare("INSERT INTO pay_events (id,type,payload) VALUES (?, 'checkout', ?)")
+        .bind(`checkout:${reference}`, JSON.stringify(saved)).run();
+      checkoutUrl = result.checkoutUrl;
+    } catch {
       return humanPage("Checkout could not start", "The payment provider did not return a checkout page. Try again in a minute.");
     }
     return Response.redirect(checkoutUrl, 302);
@@ -259,18 +257,14 @@ async function handlePay(request, env, ctx, pathname) {
   }
 
   if (pathname === "/api/pay/webhook") {
-    // Waffo's webhook, verified with the site's own Waffo key; it is
-    // registered at go-live only, so until then nothing posts here.
-    const raw = await request.text();
-    if (!payKey(env)) return json({ error: "keys_not_bound" }, 503);
-    // Waffo signs its webhook with the same canonical scheme as every call:
-    // x-signature over `POST\n{path}\n{x-timestamp}\n{base64(sha256(raw))}`.
-    const timestamp = request.headers.get("x-timestamp") ?? "";
-    const provided = request.headers.get("x-signature") ?? "";
-    const digest = await sha256Base64(raw);
-    const expected = await signBody(payKey(env), `POST\n${pathname}\n${timestamp}\n${digest}`);
-    if (!timestamp || !provided || provided !== expected) return json({ error: "bad_signature" }, 400);
-    const event = JSON.parse(raw);
+    let event;
+    const environment = providerEnvironment(env);
+    try {
+      event = verifyWebhook(await request.text(), request.headers.get("x-waffo-signature") || "", { environment });
+    } catch {
+      return json({ error: "bad_signature" }, 400);
+    }
+    if (event.storeId !== env.WAFFO_STORE_ID || event.mode !== environment) return json({ ignored: true });
     const grant = { purchase: "grant", refund: "revoke", cancel: "revoke" }[event.type];
     if (!grant || !event.project || event.project !== env.SHIPSITE_PROJECT_ID) {
       return json({ ignored: true });
