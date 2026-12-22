@@ -5,14 +5,27 @@ import { RichText } from "@/components/site/RichText";
 import PayCta from "@/components/site/PayCta";
 import BillingToggle from "@/components/site/BillingToggle";
 import OfferProof from "@/components/site/OfferProof";
+import { uiStringsFor } from "@/lib/ui-strings";
 
-type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
+type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
 type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
 
-/** Entry-offer label per plan (keys are the content card titles, kebab-cased). The owner sets Pro's first month at exactly $2, renews at the regular $9.99/month. */
-const CHECKOUT_LABELS: Record<string, string> = {
-  "pro-monthly": "Get Pro — $2 first month",
-};
+/** The paid control names its plan and the contract's price. Sales are not
+ * open yet, so the control stays an honest coming-soon button (PayCta); the
+ * price it states is the pricing contract's own number — the current
+ * contract sells no intro price and no credit pack, so none is named. */
+function planCtaLabel(plan: PlanItem, t: ReturnType<typeof uiStringsFor>): string {
+  if (plan.title.startsWith("Pro yearly")) return t.prCtaProYearly;
+  if (plan.title.startsWith("Studio")) return t.prCtaStudio;
+  return t.prCtaPro;
+}
+
+/** The contract tier id this card's control buys — the checkout link must charge exactly this plan. */
+function planCtaId(plan: PlanItem): string {
+  if (plan.title.startsWith("Pro yearly")) return "pro-annual";
+  if (plan.title.startsWith("Studio")) return "studio";
+  return "pro";
+}
 
 /** A facts table from the content: first column reads as row labels, every other cell carries its column's name for the phone restack. */
 function FactsTableBlock({ table }: { table: FactsTable }) {
@@ -38,13 +51,14 @@ function FactsTableBlock({ table }: { table: FactsTable }) {
 }
 
 /**
- * /pricing/ — four kinds of plan (Free, Pro, Studio, Credit Pack), Pro and
- * Studio with monthly and yearly cards behind one billing toggle. Free-first
+ * /pricing/ — the contract's plans: Free on device, Pro monthly or yearly
+ * behind one billing toggle (monthly default), Studio monthly-only. Free-first
  * launch: paid cards are honest "coming soon" controls, never checkout links;
  * the price each card shows is the contract's, with its billing period.
  */
 export default function PricingPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const plansSection = content.sections.find((s) => s.id === "plans");
+  const t = uiStringsFor(config.language);
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -81,13 +95,19 @@ export default function PricingPage({ content, config, route }: { content: PageC
                       ) : (
                         <>
                           {!plan.title.startsWith("Pro yearly") ? <OfferProof /> : null}
-                          <PayCta label={CHECKOUT_LABELS[plan.title.toLowerCase().replace(/\s+/g, "-")] ?? "Coming soon"} note={false} />
+                          <PayCta plan={planCtaId(plan)} label={planCtaLabel(plan, t)} note={false} />
                         </>
                       )}
                     </article>
                   );
                 })}
               </BillingToggle>
+              <p className="plans-manage">
+                <a className="link-quiet" href="/api/pay/portal" data-shipsite-billing-portal="true">
+                  {t.prManage}
+                </a>
+              </p>
+              <p className="plans-soon">{t.prSoon}</p>
             </>
           ) : null}
         </Section>
@@ -97,6 +117,19 @@ export default function PricingPage({ content, config, route }: { content: PageC
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body} band={section.id === "comparison"}>
                 <FactsTableBlock table={section.table} />
+                {(section.table as FactsTable).lastCheckedAt ? (
+                  <p className="table-checked">
+                    Checked{" "}
+                    <time dateTime={(section.table as FactsTable).lastCheckedAt}>
+                      {new Date(`${(section.table as FactsTable).lastCheckedAt}T00:00:00Z`).toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                        timeZone: "UTC",
+                      })}
+                    </time>
+                  </p>
+                ) : null}
               </Section>
             );
           }

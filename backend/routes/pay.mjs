@@ -15,48 +15,40 @@
 const WAFFO_API_BASE = "https://api.waffo.ai";
 
 // The pricing contract (plan pricing.md): Free $0 on device; Pro $9.99 a month
-// with the first month at $2.00 for first-time buyers (owner's decision: exactly
-// $2 — it renews at the regular $9.99/month); Pro yearly $89.99;
-// Studio $19.99 a month at 1,100 generations (kept at or below 1,139 so the
-// tier's gross margin stays at or above 50% at the contract's provider cost);
-// Studio yearly $199.99; Credit Pack $4.99 once for 100 generations that never
-// expire.
+// (400 full-song generations); Pro yearly $89.99 (the same 400, save 25%
+// against twelve monthly payments); Studio $21.02 a month, monthly only
+// (1,200 generations, priced so the tier's gross margin stays at or above 50%
+// at the contract's provider cost). The contract sells no intro price and no
+// credit pack: these tiers are the only things checkout can charge, and the
+// ids here match the contract's tier ids exactly (pro, pro-annual, studio).
 const PRICES = {
   free: {
     id: "free", name: "Free", amount_usd: 0, period: "month",
     device_verses: "unlimited", cloud_generations_per_month: 0,
   },
-  "pro-monthly": {
-    id: "pro-monthly", name: "Pro monthly", amount_usd: 9.99, period: "month",
-    intro_first_month_usd: 2.00, cloud_generations_per_month: 400,
+  pro: {
+    id: "pro", name: "Pro", amount_usd: 9.99, period: "month",
+    cloud_generations_per_month: 400,
   },
   "pro-annual": {
     id: "pro-annual", name: "Pro yearly", amount_usd: 89.99, period: "year",
     cloud_generations_per_month: 400,
   },
-  "studio-monthly": {
-    id: "studio-monthly", name: "Studio monthly", amount_usd: 19.99, period: "month",
-    cloud_generations_per_month: 1100,
-  },
-  "studio-annual": {
-    id: "studio-annual", name: "Studio yearly", amount_usd: 199.99, period: "year",
-    cloud_generations_per_month: 1100,
-  },
-  "credit-pack": {
-    id: "credit-pack", name: "Credit Pack", amount_usd: 4.99, period: "once",
-    cloud_credits: 100,
+  studio: {
+    id: "studio", name: "Studio", amount_usd: 21.02, period: "month",
+    cloud_generations_per_month: 1200,
   },
 };
 
 function payKey(env) {
   return env.SHIPSITE_ENVIRONMENT === "preview"
-    ? env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY
+    ? env.PAYMENT_TEST_PRIVATE_KEY
     : env.PAYMENT_PRIVATE_KEY;
 }
 
 function payMerchant(env) {
   return env.SHIPSITE_ENVIRONMENT === "preview"
-    ? env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID
+    ? env.PAYMENT_TEST_MERCHANT_ID
     : env.PAYMENT_MERCHANT_ID;
 }
 
@@ -71,7 +63,8 @@ function salesOpen(env) {
 }
 
 function humanPage(title, message, status = 503) {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Rap Lyrics</title><style>body{font-family:system-ui,sans-serif;background:#1c2a2e;color:#edf1f0;display:grid;place-items:center;min-height:100vh;margin:0}main{max-width:34rem;padding:2rem}h1{font-size:1.6rem}a{color:#f2c445}</style></head><body><main><h1>${title}</h1><p>${message}</p><p><a href="/pricing/">See the plans</a> · <a href="/">Open the free generator</a></p></main></body></html>`;
+  // Same palette as the site (app/globals.css): watermelon surface, plum ink, burgundy links.
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Rap Lyrics</title><style>body{font-family:system-ui,sans-serif;background:#ffe7eb;color:#310f22;display:grid;place-items:center;min-height:100vh;margin:0}main{max-width:34rem;padding:2rem}h1{font-size:1.6rem}a{color:#741337}</style></head><body><main><h1>${title}</h1><p>${message}</p><p><a href="/pricing/">See the plans</a> · <a href="/">Open the free generator</a></p></main></body></html>`;
   return new Response(html, {
     status,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
@@ -151,7 +144,7 @@ async function handlePay(request, env, ctx, pathname) {
     if (!salesOpen(env)) {
       return humanPage(
         "Paid plans are not on sale yet",
-        "The on-device verse writer is free and needs no account. Pro, Studio and the Credit Pack open soon — the pricing page will say when.",
+        "The on-device verse writer is free and needs no account. Pro and Studio open soon — the pricing page will say when.",
         503,
       );
     }
@@ -172,7 +165,7 @@ async function handlePay(request, env, ctx, pathname) {
       {
         storeId: env.WAFFO_STORE_ID,
         productId: planId,
-        amountUsd: plan.id === "pro-monthly" && plan.intro_first_month_usd ? plan.intro_first_month_usd : plan.amount_usd,
+        amountUsd: plan.amount_usd,
         period: plan.period,
         project: projectId,
         tier: plan.id,
@@ -193,7 +186,38 @@ async function handlePay(request, env, ctx, pathname) {
   }
 
   if (pathname === "/api/pay/portal") {
-    return Response.redirect(new URL("/pricing/", request.url).toString(), 302);
+    // The pricing page's "Manage or cancel your plan" control lands here, so
+    // it must answer with a real page, never a redirect loop back to /pricing/.
+    if (!salesOpen(env)) {
+      return humanPage(
+        "Nothing to manage yet",
+        "Paid plans are not on sale yet, so there is no plan to manage or cancel — and nothing was ever charged. The on-device verse writer is free today; the pricing page will say when Pro and Studio open.",
+        503,
+      );
+    }
+    const { getUserFromSession } = await import("../session.mjs");
+    const user = await getUserFromSession(env, request).catch(() => null);
+    if (!user) {
+      return humanPage(
+        "Sign in first",
+        "Sign in from the site header with Google, then choose “Manage or cancel your plan” on the pricing page again.",
+        401,
+      );
+    }
+    const tierId = String(user.tier ?? "free");
+    const tierName = PRICES[tierId]?.name ?? "Free";
+    if (tierId === "free") {
+      return humanPage(
+        "You are on Free",
+        "The on-device verse writer is yours free — no plan and nothing to cancel. Paid plans open soon; the pricing page will say when.",
+        200,
+      );
+    }
+    return humanPage(
+      `Your plan: ${tierName}`,
+      `${tierName} stays active until the end of the period you paid for. To cancel, send a note through the contact page and the plan is cancelled — you keep access until the period ends and are not billed again.`,
+      200,
+    );
   }
 
   if (pathname === "/api/pay/webhook") {

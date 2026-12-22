@@ -7,20 +7,22 @@
 // navigation model states ("Generator, Pricing, Contact").
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { AccountArea } from "@/components/AccountArea";
 import { normalizeRoutePath, type Route, type SiteConfig } from "@/lib/site-config";
 
 const CHROME_LINKS = [
+  // config.nav carries the generator and Contact; the chrome adds Pricing so
+  // every top-level page is one click away, and the footer repeats the map.
   { label: "Pricing", href: "/pricing/" },
-  { label: "Contact", href: "/contact/" },
 ];
 
 function brandMark() {
-  // The brand mark: a vinyl-inspired disc, the site's one signature shape.
+  // The brand mark: the double-pen rhyme-end bars, same drawing as
+  // public/brand/logo.svg, in the current text colour.
   return (
     <span className="brand-mark" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 16 16" focusable="false" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="8" cy="8" r="2.4" fill="currentColor" />
+      <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+        <path fill="currentColor" d="M15 12H58L50 26H7ZM15 34H58L50 48H7Z" />
       </svg>
     </span>
   );
@@ -47,7 +49,7 @@ export function SiteHeader({
       <div className="ss-container">
         <a className="brand" href="/" aria-label={`${config.brandName} home`}>
           {config.brandLogo ? (
-            <img className="brand-logo" src={config.brandLogo} alt="" width={20} height={20} />
+            <img className="brand-logo" src={config.brandLogo} alt="" width={30} height={30} />
           ) : (
             brandMark()
           )}
@@ -74,10 +76,13 @@ export function SiteHeader({
               {link.label}
             </a>
           ))}
-          <a className="nav-cta" href="/#generator" onClick={() => setOpen(false)}>
-            Write a verse
-          </a>
+          <div className="hdr-acct hdr-acct-phone">
+            <AccountArea layout="list" />
+          </div>
         </nav>
+        <div className="hdr-acct hdr-acct-desk">
+          <AccountArea />
+        </div>
       </div>
     </header>
   );

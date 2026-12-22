@@ -26,10 +26,18 @@ const STAGES = [
   "Writing the hook and the 16 bars",
 ];
 
+// The three worked examples the first screen offers: each is a real input set
+// the tool writes a verse from (the credit line marks them as its own writing).
+const EXAMPLES: { topic: string; style: StyleId; mood: MoodId; clean: boolean }[] = [
+  { topic: "Working nights to buy a microphone", style: "boom-bap", mood: "hungry", clean: true },
+  { topic: "Rain on the last train home", style: "trap", mood: "reflective", clean: false },
+  { topic: "First rap battle at the lunch table", style: "battle-rap", mood: "confident", clean: true },
+];
+
 type PrevVerse = { title: string; hook: string[]; bars: string[] };
 
 export default function VerseGenerator({ t }: { t: UiStrings }) {
-  const [topic, setTopic] = useState("grinding at a night job to fund my music");
+  const [topic, setTopic] = useState("Working nights to buy a microphone");
   const [style, setStyle] = useState<StyleId>("boom-bap");
   const [mood, setMood] = useState<MoodId>("hungry");
   const [clean, setClean] = useState(true);
@@ -43,10 +51,14 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
   const [copied, setCopied] = useState(false);
   const [prev, setPrev] = useState<PrevVerse | null>(null);
   const [note, setNote] = useState("");
+  // The inputs fold into an expandable summary once a verse is on screen: on a
+  // phone the finished bars lead the page, on a desktop they stay open.
+  const [inputsOpen, setInputsOpen] = useState(true);
   const timer = useRef<number | null>(null);
 
   const hasTopic = topic.trim().length > 0;
   const ready = hasTopic && state !== "working";
+  const chipIndex = pct >= 75 ? 3 : pct >= 50 ? 2 : pct >= 25 ? 1 : 0;
 
   function run(changeNote?: string) {
     const base = topic.trim();
@@ -69,11 +81,17 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
         // takes its place (parity: the last take is never lost).
         if (verse) setPrev({ title: verse.title, hook: verse.hook, bars: verse.bars.map((b) => b.text) });
         const asked = changeNote ? `${base} (${changeNote})` : base;
-        const v = generateVerse(asked.slice(0, 200), style, mood, clean);
-        setVerse(v);
-        setBarsText(v.bars.map((b) => b.text).join("\n"));
-        setState("result");
-        setNote("");
+        try {
+          const v = generateVerse(asked.slice(0, 200), style, mood, clean);
+          setVerse(v);
+          setBarsText(v.bars.map((b) => b.text).join("\n"));
+          setState("result");
+          setInputsOpen(!window.matchMedia("(max-width: 899px)").matches);
+          setNote("");
+        } catch {
+          setState("error");
+          setHint(t.vgErrRetry);
+        }
         if (timer.current) window.clearInterval(timer.current);
         timer.current = null;
       } else {
@@ -82,6 +100,14 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
       }
     };
     timer.current = window.setInterval(tick, 220);
+  }
+
+  function stop() {
+    if (timer.current) window.clearInterval(timer.current);
+    timer.current = null;
+    setPct(0);
+    setStage(0);
+    setState(verse ? "result" : "empty");
   }
 
   function newVersion() {
@@ -107,10 +133,11 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
     }
   }
 
-  function loadExample() {
-    setTopic("grinding at a night job to fund my music");
-    setStyle("trap");
-    setMood("hungry");
+  function loadExample(ex: (typeof EXAMPLES)[number]) {
+    setTopic(ex.topic);
+    setStyle(ex.style);
+    setMood(ex.mood);
+    setClean(ex.clean);
     setHint("");
     if (state === "prompt") setState("empty");
     document.getElementById("topic")?.focus();
@@ -157,73 +184,108 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
     URL.revokeObjectURL(a.href);
   }
 
+  const fieldsNode = (
+    <>
+      <label htmlFor="topic">{t.vgTopicLabel}</label>
+      <textarea
+        id="topic"
+        name="topic"
+        data-tool-input="topic"
+        rows={2}
+        value={topic}
+        aria-invalid={state === "prompt" ? true : undefined}
+        placeholder={t.vgTopicPlaceholder}
+        onInput={(e) => onTopic((e.target as HTMLTextAreaElement).value)}
+      />
+      <p className="vg-example-line">
+        {EXAMPLES.map((ex, i) => (
+          <button
+            key={ex.topic}
+            type="button"
+            className="vg-example-chip"
+            data-shipsite-example
+            data-shipsite-example-credit={t.vgExampleCredit}
+            aria-label={`${t.vgExample}: ${ex.topic}`}
+            onClick={() => loadExample(ex)}
+          >
+            {[t.vgEx1, t.vgEx2, t.vgEx3][i]}
+          </button>
+        ))}
+        <span className="vg-example-credit">{t.vgExampleCredit}</span>
+      </p>
+      <p className={state === "error" || state === "prompt" ? "hint hint-error" : "hint"} id="hint" role={hint ? "status" : undefined}>
+        {hint}
+      </p>
+      <div className="vg-picks">
+        <div className="pick">
+          <label htmlFor="style">{t.vgStyleLabel}</label>
+          <select id="style" data-tool-input="style" value={style} onChange={(e) => setStyle(e.target.value as StyleId)}>
+            {STYLES.map((s) => (
+              <option key={s.v} value={s.v}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="pick">
+          <label htmlFor="mood">{t.vgMoodLabel}</label>
+          <select id="mood" data-tool-input="mood" value={mood} onChange={(e) => setMood(e.target.value as MoodId)}>
+            {MOODS.map((m) => (
+              <option key={m.v} value={m.v}>
+                {m.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="pick pick-check">
+          <label htmlFor="clean">
+            <input
+              id="clean"
+              name="clean"
+              data-tool-input="clean"
+              type="checkbox"
+              checked={clean}
+              onChange={(e) => setClean(e.target.checked)}
+            />
+            <span>{t.vgCleanLabel}</span>
+          </label>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="go"
+        className="btn-primary"
+        data-tool-primary
+        data-jtbd-action
+        aria-busy={state === "working"}
+        aria-disabled={state !== "working" && !hasTopic}
+        onClick={() => (state === "working" ? stop() : run())}
+      >
+        {state === "working" ? t.vgStop : state === "result" ? t.vgNewVersion : hasTopic ? t.vgReady : t.vgNotReady}
+      </button>
+    </>
+  );
+
   return (
     <div className="vg" data-tool="rap-verse-generator" data-capability="rap-verse-generator" data-operation="generate" data-state={state === "prompt" ? "error" : state} data-error={state === "prompt" ? "empty-topic" : undefined}>
       <div className="vg-grid">
-        <div className="vg-fields">
-          <label htmlFor="topic">{t.vgTopicLabel}</label>
-          <textarea
-            id="topic"
-            name="topic"
-            data-tool-input="topic"
-            rows={2}
-            value={topic}
-            placeholder={t.vgTopicPlaceholder}
-            onInput={(e) => onTopic((e.target as HTMLTextAreaElement).value)}
-          />
-          <p className="vg-example-line">
-            <button type="button" className="link-quiet" data-shipsite-example data-shipsite-example-credit={t.vgExampleCredit} onClick={loadExample}>
-              {t.vgExample}
-            </button>
-            <span className="vg-example-credit">{t.vgExampleCredit}</span>
-          </p>
-          <p className={state === "error" ? "hint hint-error" : "hint"} id="hint" role={hint ? "status" : undefined}>
-            {hint}
-          </p>
-          <div className="vg-picks">
-            <div className="pick">
-              <label htmlFor="style">{t.vgStyleLabel}</label>
-              <select id="style" data-tool-input="style" value={style} onChange={(e) => setStyle(e.target.value as StyleId)}>
-                {STYLES.map((s) => (
-                  <option key={s.v} value={s.v}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="pick">
-              <label htmlFor="mood">{t.vgMoodLabel}</label>
-              <select id="mood" data-tool-input="mood" value={mood} onChange={(e) => setMood(e.target.value as MoodId)}>
-                {MOODS.map((m) => (
-                  <option key={m.v} value={m.v}>
-                    {m.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="pick">
-              <label htmlFor="clean">{t.vgCleanLabel}</label>
-              <select id="clean" data-tool-input="clean" value={clean ? "on" : "off"} onChange={(e) => setClean(e.target.value === "on")}>
-                <option value="on">{t.vgCleanOn}</option>
-                <option value="off">{t.vgCleanOff}</option>
-              </select>
-            </div>
-          </div>
-          <button
-            type="button"
-            id="go"
-            className="btn-primary"
-            data-tool-primary
-            data-jtbd-action
-            aria-busy={state === "working"}
-            aria-disabled={state !== "working" && !hasTopic}
-            onClick={() => run()}
+        {state === "result" ? (
+          <details
+            className="vg-fields vg-fold"
+            open={inputsOpen}
+            onToggle={(e) => setInputsOpen((e.target as HTMLDetailsElement).open)}
           >
-            {state === "working" ? t.vgWorking : hasTopic ? t.vgReady : t.vgNotReady}
-          </button>
-        </div>
+            <summary>
+              <span className="vg-fold-topic">{topic}</span>
+              <span className="vg-fold-word">{inputsOpen ? t.vgFoldHide : t.vgFoldEdit}</span>
+            </summary>
+            {fieldsNode}
+          </details>
+        ) : (
+          <div className="vg-fields">{fieldsNode}</div>
+        )}
 
-        {(state === "working" || state === "prompt") && (
+        {(state === "working" || state === "prompt" || state === "error") && (
           <div className="vg-result" data-tool-output="rap-verse-generator" aria-live="polite">
             {state === "working" ? (
               <div className="vg-progress">
@@ -231,6 +293,17 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
                   {t.vgWorking} — {STAGES[stage]}
                 </span>
                 <span className="vg-progress-pct">{pct}%</span>
+                <div className="vg-chips">
+                  {[t.vgChipReady, t.vgChipHook, t.vgChipVerse, t.vgChipReview].map((label, i) => (
+                    <span
+                      key={label}
+                      className={i < chipIndex ? "vg-chip done" : i === chipIndex ? "vg-chip now" : "vg-chip"}
+                      aria-current={i === chipIndex ? "step" : undefined}
+                    >
+                      {label}
+                    </span>
+                  ))}
+                </div>
                 <div
                   className="bar-track"
                   role="progressbar"
@@ -251,6 +324,13 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
                       {t.vgErrFix}
                     </button>
                   </>
+                ) : state === "error" ? (
+                  <>
+                    <p className="vg-error-line" role="status">{hint || t.vgErrRetry}</p>
+                    <button type="button" className="vg-fix-link" onClick={() => run()}>
+                      {t.vgErrRetryGo}
+                    </button>
+                  </>
                 ) : (
                   <p className="vg-waiting-line">{t.vgWaitingLine}</p>
                 )}
@@ -266,6 +346,14 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
               <span className="readout">
                 {verse.readout.syllablesPerBar} · {verse.readout.pocket}
               </span>
+            </div>
+            <div className="sheet-actions">
+              <button type="button" className="btn-outline" onClick={copy} aria-label={t.vgCopyAria} data-shipsite-export="copy">
+                {copied ? t.vgCopied : t.vgCopy}
+              </button>
+              <button type="button" className="btn-outline" onClick={download} aria-label={t.vgDownloadAria}>
+                {t.vgDownload}
+              </button>
             </div>
             <div className="sheet-section">
               <span className="sheet-kind">{t.vgHookLabel}</span>
@@ -306,17 +394,6 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
                 {editing ? t.vgDoneEditing : t.vgEditToggle}
               </button>
               {sheet.cleanNote && <span className="clean-note">{t.vgCleanNote}</span>}
-            </div>
-            <div className="sheet-actions">
-              <button type="button" className="btn-outline" onClick={copy} aria-label={t.vgCopyAria} data-shipsite-export="copy">
-                {copied ? t.vgCopied : t.vgCopy}
-              </button>
-              <button type="button" className="btn-outline" onClick={download} aria-label={t.vgDownloadAria}>
-                {t.vgDownload}
-              </button>
-              <button type="button" className="btn-outline" onClick={newVersion} aria-label={t.vgNewAria}>
-                {t.vgNewVersion}
-              </button>
             </div>
             <form className="vg-change" onSubmit={submitChange}>
               <label htmlFor="change-note">{t.vgChangeLabel}</label>

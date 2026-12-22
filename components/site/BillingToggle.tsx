@@ -4,8 +4,8 @@ import { useState, type ReactNode } from "react";
 
 /**
  * Billing toggle for the pricing plans: Monthly | Yearly. Both sets of cards
- * stay in the page's HTML; the toggle only decides which set shows. Shared
- * plans (Free, Credit Pack) carry no month/year class and show in both views.
+ * stay in the page's HTML; the toggle only decides which set shows. The shared
+ * plan (Free) carries no month/year class and shows in both views.
  */
 export default function BillingToggle({ children }: { children: ReactNode }) {
   const [billing, setBilling] = useState<"month" | "year">("month");

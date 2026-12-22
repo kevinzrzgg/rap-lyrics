@@ -18,15 +18,18 @@ export default function ContactForm() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
+  const [statusKind, setStatusKind] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!email.trim() || !message.trim()) {
+      setStatusKind("error");
       setStatus(ui.invalid);
       return;
     }
     setBusy(true);
+    setStatusKind("");
     setStatus(ui.sending);
     try {
       const response = await fetch("/api/_site/contact", {
@@ -34,24 +37,28 @@ export default function ContactForm() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email, message, path: "/contact/" }),
       });
+      setStatusKind(response.ok ? "ok" : "error");
       setStatus(response.ok ? ui.stored : ui.failed);
       if (response.ok) {
         setMessage("");
       }
     } catch {
+      setStatusKind("error");
       setStatus(ui.failed);
     } finally {
       setBusy(false);
     }
   }
 
+  // The kit's contact-form geometry (frame.css `form.ss-contact`): each field
+  // is a label stacked over its control, the form one column with even gaps.
   return (
-    <form className="contact-form sheet" data-shipsite-contact="" onSubmit={submit}>
-      <div className="field-row">
+    <form className="ss-contact contact-form" data-shipsite-contact="" onSubmit={submit}>
+      <div className="ss-field">
         <label htmlFor="contact-email">{ui.emailLabel}</label>
         <input
           id="contact-email"
-          className="field"
+          className="contact-input"
           type="email"
           name="email"
           required
@@ -61,11 +68,11 @@ export default function ContactForm() {
           onChange={(e) => setEmail(e.target.value)}
         />
       </div>
-      <div className="field-row">
+      <div className="ss-field">
         <label htmlFor="contact-message">{ui.messageLabel}</label>
         <textarea
           id="contact-message"
-          className="field"
+          className="contact-input contact-message"
           name="message"
           rows={6}
           required
@@ -79,7 +86,14 @@ export default function ContactForm() {
           {busy ? ui.sending : ui.send}
         </button>
       </div>
-      <p className="form-status" data-shipsite-status="" role="status" aria-live="polite">
+      <p
+        className="form-status"
+        data-shipsite-status=""
+        data-ok={statusKind === "ok" ? "" : undefined}
+        data-error={statusKind === "error" ? "" : undefined}
+        role="status"
+        aria-live="polite"
+      >
         {status}
       </p>
     </form>

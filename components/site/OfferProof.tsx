@@ -45,9 +45,9 @@ export default function OfferProof() {
       <p className="offer-proof-count" data-results-7d={results ?? ""}>
         {results === null
           ? "Recent results are counted on this site and shown here once the count loads."
-          : results === 0
-            ? "Verses generated in the last 7 days: 0. The count is real and updates as people use the generator."
-            : `Verses generated in the last 7 days: ${results}.`}
+          : results > 0
+            ? `Verses generated in the last 7 days: ${results}.`
+            : null}
       </p>
       {reviews === 0 ? (
         <p className="offer-proof-reviews">No reviews yet — we only show a review after the writer agrees to it.</p>
