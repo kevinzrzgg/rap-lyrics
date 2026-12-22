@@ -156,6 +156,19 @@
       "copyContractRef": "copy:c034943f5b82d36e507c8a5b8de7121591c6dc038e944b098bff1768bf5aa021",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/freestyle-rap-generator/",
+      "contentKey": "freestyle-rap-generator",
+      "title": "Freestyle Rap Generator: Write 16 Bars and a Hook | Rap Lyrics",
+      "description": "Turn a topic into an editable rap verse on your device. Follow a 16-bar example, choose a style and mood, then fit your words to a beat and save the lyrics.",
+      "index": true,
+      "canonical": "/freestyle-rap-generator/",
+      "navLabel": "Freestyle Rap Generator",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true
     }
   ],
   "nav": [
@@ -778,6 +791,10 @@
         {
           "label": "Lyrics Generator",
           "href": "/"
+        },
+        {
+          "label": "Freestyle Rap Generator",
+          "href": "/freestyle-rap-generator/"
         },
         {
           "label": "Pricing",
