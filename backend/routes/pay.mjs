@@ -57,9 +57,32 @@ function payMode(env) {
 }
 
 // Sales stay closed until the owner turns them on; the pages meanwhile mark
-// every paid plan "Coming soon" and nothing links here.
+// every paid plan as coming soon until GET /api/pay/status says otherwise.
 function salesOpen(env) {
   return env.PAYMENT_SALES_OPEN === "1" && Boolean(payKey(env));
+}
+
+// A visitor who opens a payment address by clicking must land on a real page
+// in plain words (with links back), never a bare error status. The pages'
+// own fetch calls keep JSON answers.
+function isBrowserNav(request) {
+  if ((request.headers.get("sec-fetch-mode") ?? "") === "navigate") return true;
+  const accept = request.headers.get("accept") ?? "";
+  return accept.includes("text/html") && !accept.includes("application/json");
+}
+
+// The Waffo product id each paid tier charges with, from this site's
+// wrangler.toml WAFFO_PRODUCT_* vars — the store's verified products for the
+// tier, price and interval the pricing contract sells. A tier with no mapping
+// cannot be charged and checkout says so instead of guessing an id.
+function productMap(env) {
+  const map = {};
+  for (const id of Object.keys(PRICES)) {
+    if (id === "free") continue;
+    const productId = env[`WAFFO_PRODUCT_${id.replace(/-/g, "_").toUpperCase()}`];
+    if (productId) map[id] = productId;
+  }
+  return map;
 }
 
 function humanPage(title, message, status = 503) {
@@ -133,20 +156,21 @@ async function handlePay(request, env, ctx, pathname) {
       keysBound: Boolean(payKey(env)),
       mode: payMode(env),
       project: env.SHIPSITE_PROJECT_ID ?? null,
-      // Product ids the checkout charges with; the store's products are made
-      // when the owner opens sales, so the catalog is empty until then.
-      products: {},
+      // Product ids the checkout charges with, mapped from this store's
+      // verified products (WAFFO_PRODUCT_* in wrangler.toml).
+      products: productMap(env),
       salesOpen: salesOpen(env),
     });
   }
 
   if (pathname === "/api/pay/checkout") {
     if (!salesOpen(env)) {
-      return humanPage(
+      const page = humanPage(
         "Paid plans are not on sale yet",
         "The on-device verse writer is free and needs no account. Pro and Studio open soon — the pricing page will say when.",
-        503,
+        200,
       );
+      return isBrowserNav(request) ? page : json({ error: "sales_closed" }, 503);
     }
     // Sales are open: the visitor signs in first, then Waffo's hosted checkout
     // for the chosen plan. The plan id comes from the checkout link, the
@@ -159,12 +183,21 @@ async function handlePay(request, env, ctx, pathname) {
     if (!plan || plan.id === "free") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);
     const projectId = env.SHIPSITE_PROJECT_ID;
     if (!projectId) return humanPage("Not configured", "The site's project id is missing; checkout is disabled.", 503);
+    const productId = productMap(env)[plan.id];
+    if (!productId) {
+      const page = humanPage(
+        "Checkout is not wired for this plan yet",
+        "This plan's payment step is not ready, so nothing was charged and no account was touched. The pricing page will say when it opens.",
+        200,
+      );
+      return isBrowserNav(request) ? page : json({ error: "product_unmapped" }, 503);
+    }
     const created = await waffoCall(
       env,
       "/v1/actions/checkout/create-session",
       {
         storeId: env.WAFFO_STORE_ID,
-        productId: planId,
+        productId,
         amountUsd: plan.amount_usd,
         period: plan.period,
         project: projectId,
@@ -189,20 +222,22 @@ async function handlePay(request, env, ctx, pathname) {
     // The pricing page's "Manage or cancel your plan" control lands here, so
     // it must answer with a real page, never a redirect loop back to /pricing/.
     if (!salesOpen(env)) {
-      return humanPage(
+      const page = humanPage(
         "Nothing to manage yet",
         "Paid plans are not on sale yet, so there is no plan to manage or cancel — and nothing was ever charged. The on-device verse writer is free today; the pricing page will say when Pro and Studio open.",
-        503,
+        200,
       );
+      return isBrowserNav(request) ? page : json({ error: "sales_closed" }, 503);
     }
     const { getUserFromSession } = await import("../session.mjs");
     const user = await getUserFromSession(env, request).catch(() => null);
     if (!user) {
-      return humanPage(
+      const page = humanPage(
         "Sign in first",
         "Sign in from the site header with Google, then choose “Manage or cancel your plan” on the pricing page again.",
-        401,
+        200,
       );
+      return isBrowserNav(request) ? page : json({ error: "sign_in_required" }, 401);
     }
     const tierId = String(user.tier ?? "free");
     const tierName = PRICES[tierId]?.name ?? "Free";

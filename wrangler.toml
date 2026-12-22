@@ -51,6 +51,10 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+PAYMENT_SALES_OPEN = "1"
+WAFFO_PRODUCT_PRO = "PROD_08jIHPbaAfoZnA8vKjuQPB"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_6Pd8jhcEsFWJMUgJMItwhd"
+WAFFO_PRODUCT_STUDIO = "PROD_2sGjwV901YTG8IJ1bqeC31"
 NEXT_PUBLIC_SITE_URL = "https://prj-8c528d5e-c0c-rap-lyrics.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 WAFFO_STORE_ID = "STO_0ZPKuNCOuaaZv6qbrBmbqX"
