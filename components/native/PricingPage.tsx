@@ -137,16 +137,18 @@ export default function PricingPage({ content, config, route }: { content: PageC
         })}
         {content.faq?.length ? (
           <Section id="faq" title="Pricing questions">
-            <dl className="faq" data-one-col="">
-              {content.faq.map((f) => (
-                <div key={f.question} className="faq-item">
-                  <dt>{f.question}</dt>
-                  <dd>
-                    <RichText text={f.answer} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="ss-scroll">
+              <table className="question-table" aria-labelledby="faq-title">
+                <tbody>
+                  {content.faq.map((f) => (
+                    <tr key={f.question}>
+                      <th scope="row">{f.question}</th>
+                      <td><RichText text={f.answer} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </Section>
         ) : null}
         <Closing
