@@ -32,6 +32,11 @@
 h1, h2, h3, .ss-lead { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 
+/* Reading measure, whole site: the frame's 80ch runs about 98 characters a
+   line in this typeface (ch ≈ 0.61em); 60ch measures about 73, inside the
+   45–75 a prose line should run. html:root outranks frame.css's :root. */
+html:root { --ss-measure: 60ch; }
+
 :root {
   --surface-alt: #ffffff;
   --text-quiet: #5a2340;
@@ -150,6 +155,10 @@ img { max-width: 100%; height: auto; display: block; }
 .doc-meta { color: var(--text-quiet); font-size: .9rem; margin-bottom: var(--space-group); }
 /* privacy and terms read as long documents: one narrower, scannable measure */
 .doc-body { --ss-measure: 54ch; }
+/* each key point reads as its own point: room between items, and the bold
+   opener on its own line so the list can be scanned */
+ul.doc-points { display: grid; gap: 14px; }
+ul.doc-points li > strong:first-child { display: block; }
 .faq-list { display: grid; gap: var(--space-group); max-width: var(--ss-measure); }
 .faq-list h3 { color: var(--accent); }
 .pricing-grid { display: grid; gap: var(--space-group); }
@@ -390,7 +399,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* ---------- rich text ---------- */
 .rich p { margin: 0 0 var(--space-related); max-width: var(--ss-measure); }
-.rich ul, .rich ol { padding-left: 1.4em; max-width: 70ch; display: grid; gap: 6px; }
+.rich ul, .rich ol { padding-left: 1.4em; max-width: var(--ss-measure); display: grid; gap: 6px; }
 
 /* Pay CTA not-ready state: sign-in not connected yet — honest "coming soon",
    same shape as the primary button, quieter fill, never a dead checkout link. */
@@ -440,7 +449,7 @@ dl.faq[data-one-col] dd { max-width: 60ch; }
 @media (max-width: 720px) { dl.faq { grid-template-columns: 1fr; } }
 
 /* hero intro: the comp puts heroText under the tool (.ss-hero-intro) */
-.home-intro { margin-top: 18px; color: var(--secondary); }
+.home-intro { margin-top: 18px; color: var(--secondary); max-inline-size: var(--ss-measure); }
 
 /* pricing: billing toggle, card grid, plan price figure */
 .billing-toggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-alt); margin: 0 0 24px; }
