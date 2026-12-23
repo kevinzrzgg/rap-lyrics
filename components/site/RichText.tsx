@@ -1,6 +1,6 @@
 // Small markdown-lite renderer for the approved copy bodies:
 // paragraphs on blank lines, [text](href) links, **bold**, `code`.
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 function inline(text: string, keyBase: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -50,6 +50,22 @@ export function RichText({ text }: { text: string }) {
                 <li key={li}>{inline(line.replace(/^\s*[-*]\s+/, ""), `${pi}-${li}`)}</li>
               ))}
             </ul>
+          );
+        }
+        // A block broken by single newlines is the copy's own line layout (a
+        // verse, a hook): keep each line on its own line instead of collapsing
+        // the run into one wrapped paragraph.
+        if (para.includes("\n")) {
+          const lines = para.split("\n");
+          return (
+            <p key={pi}>
+              {lines.map((line, li) => (
+                <Fragment key={li}>
+                  {li > 0 ? <br /> : null}
+                  {inline(line, `${pi}-${li}`)}
+                </Fragment>
+              ))}
+            </p>
           );
         }
         return <p key={pi}>{inline(para, String(pi))}</p>;

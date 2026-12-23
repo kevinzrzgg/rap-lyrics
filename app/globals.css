@@ -510,3 +510,26 @@ main p a, main li a, main dd a, figcaption a { text-decoration: underline; text-
   .question-table th { padding-inline-end: 0; padding-block-end: 0; }
   .question-table td { border-top: 0; }
 }
+
+/* FAQ entries separate with space, not rules (taste-hairline: lines are only
+   for real tables and form fields). The bare-<details> fallback in frame.css
+   keeps its lines; only the Faq component's own rules are switched off. */
+/* body lifts specificity above frame.css's plain .ss-faq rule, which loads
+   after globals.css in the built <head>. */
+body .ss-faq { border-block-start: 0; gap: var(--space-s, 16px); }
+.ss-faq .ss-faq-item { border-block-end: 0; }
+
+/* Figures drawn in code beside a reading section's prose (rap generator page):
+   real tables may carry row lines; the flow diagram separates with tint only. */
+.rap-figure { display: flex; flex-direction: column; gap: var(--space-2xs, 10px); margin: 0; }
+.rap-figure .ss-scroll { margin: 0; }
+.rap-table { border-collapse: collapse; }
+.rap-table caption { text-align: start; font-size: var(--step--1, .9rem); color: var(--text-quiet, var(--secondary, inherit)); padding-block-end: var(--space-3xs, 6px); }
+.rap-table th { text-align: start; font-size: var(--step--1, .9rem); color: var(--secondary, inherit); }
+.rap-table th, .rap-table td { vertical-align: top; padding-block: var(--space-3xs, 6px); padding-inline-end: var(--space-s, 16px); }
+.rap-table tbody tr { border-block-end: 1px solid var(--line, color-mix(in srgb, currentColor 12%, transparent)); }
+.rap-flow { display: grid; gap: var(--space-2xs, 10px); }
+.rap-flow-box { padding: var(--space-xs, 12px) var(--space-s, 16px); border-radius: var(--radius, 12px); background: color-mix(in srgb, currentColor 7%, transparent); }
+.rap-flow-box strong { display: block; }
+.rap-flow-box--hook { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.rap-flow-link { text-align: center; color: var(--text-quiet, var(--secondary, inherit)); }
