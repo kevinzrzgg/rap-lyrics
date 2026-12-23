@@ -159,6 +159,12 @@ img { max-width: 100%; height: auto; display: block; }
    opener on its own line so the list can be scanned */
 ul.doc-points { display: grid; gap: 14px; }
 ul.doc-points li > strong:first-child { display: block; }
+/* a long doc-point body breaks into its own clause points, so each one is
+   scannable instead of running as one wrapped sentence */
+ul.doc-points ul.doc-point-list {
+  list-style: disc; margin: 6px 0 0; padding-inline-start: 1.2em;
+  display: grid; gap: 4px;
+}
 .faq-list { display: grid; gap: var(--space-group); max-width: var(--ss-measure); }
 .faq-list h3 { color: var(--accent); }
 .pricing-grid { display: grid; gap: var(--space-group); }
@@ -524,6 +530,8 @@ body .ss-faq { border-block-start: 0; gap: var(--space-s, 16px); }
 .rap-figure { display: flex; flex-direction: column; gap: var(--space-2xs, 10px); margin: 0; }
 .rap-figure .ss-scroll { margin: 0; }
 .rap-table { border-collapse: collapse; }
+/* short label column (01–04 … after 16) keeps room for its words on one line */
+.rap-table th:first-child, .rap-table tbody td:first-child { min-width: 6.5em; }
 .rap-table caption { text-align: start; font-size: var(--step--1, .9rem); color: var(--text-quiet, var(--secondary, inherit)); padding-block-end: var(--space-3xs, 6px); }
 .rap-table th { text-align: start; font-size: var(--step--1, .9rem); color: var(--secondary, inherit); }
 .rap-table th, .rap-table td { vertical-align: top; padding-block: var(--space-3xs, 6px); padding-inline-end: var(--space-s, 16px); }

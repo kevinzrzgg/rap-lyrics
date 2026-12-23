@@ -73,3 +73,46 @@ export function RichText({ text }: { text: string }) {
     </>
   );
 }
+
+// A doc-point body runs several comma clauses in one sentence, which reads as
+// a wall of prose. Splitting on top-level commas and sentence ends turns each
+// clause into its own scannable point; no word is added, dropped or reordered.
+// (Commas and bracketed asides stay nested: "(such as its length, format …)"
+// keeps its inner commas.)
+export function splitProsePoints(body: string): string[] {
+  const text = String(body ?? "");
+  const points: string[] = [];
+  let start = 0;
+  let depth = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === "(" || ch === "[") depth += 1;
+    else if (ch === ")" || ch === "]") depth = Math.max(0, depth - 1);
+    else if (depth === 0 && ch === ",") {
+      const fragment = text.slice(start, i).trim();
+      if (fragment) points.push(fragment);
+      start = i + 1;
+    } else if (depth === 0 && /[.!?]/.test(ch) && (i + 1 >= text.length || /[\s"'”’)]/.test(text[i + 1]))) {
+      const fragment = text.slice(start, i + 1).trim();
+      if (fragment) points.push(fragment);
+      start = i + 1;
+    }
+  }
+  const tail = text.slice(start).trim();
+  if (tail) points.push(tail);
+  return points;
+}
+
+/** A doc-point's body: one short body stays a paragraph; a long one breaks
+ *  into its own clause points so the list can be scanned. */
+export function DocPointBody({ body }: { body: string }) {
+  const points = splitProsePoints(body);
+  if (points.length < 2) return <>{body}</>;
+  return (
+    <ul className="doc-point-list">
+      {points.map((point) => (
+        <li key={point}>{point}</li>
+      ))}
+    </ul>
+  );
+}

@@ -1,7 +1,7 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { RichText } from "@/components/site/RichText";
+import { RichText, DocPointBody } from "@/components/site/RichText";
 
 export default function PrivacyPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const updated = content.description?.match(/\d{4}-\d{2}-\d{2}/)?.[0];
@@ -24,7 +24,7 @@ export default function PrivacyPage({ content, config, route }: { content: PageC
                 <ul className="doc-points">
                   {section.items.map((item) => (
                     <li key={item.title}>
-                      <strong>{item.title}</strong> {item.body}
+                      <strong>{item.title}</strong> <DocPointBody body={item.body} />
                     </li>
                   ))}
                 </ul>
