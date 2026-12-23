@@ -1,4 +1,5 @@
 import { WaffoPancake, Environment, verifyWebhook } from "@waffo/pancake-ts";
+import { ensureDb } from "../db.mjs";
 
 function providerEnvironment(env) {
   return payMode(env) === "live" ? Environment.Prod : Environment.Test;
@@ -93,6 +94,29 @@ function json(body, status = 200) {
   });
 }
 
+// Purchase-funnel measurement: the checkout_* names are reserved for the
+// Worker (backend/routes/events.mjs refuses them from the browser), so the
+// checkout route writes them straight into shipsite_events here, in
+// events.mjs's row shape. A measurement failure must never change the
+// redirect or the human page, so the insert is wrapped in its own try/catch.
+async function recordEvent(env, name, path, props) {
+  if (!env.DB) return;
+  try {
+    await ensureDb(env);
+    const ts = new Date().toISOString();
+    const id =
+      "evt_" +
+      Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, ts, props, sid, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    )
+      .bind(id, name, path, ts, JSON.stringify(props), "", ts)
+      .run();
+  } catch {
+    // Measurement only: the checkout answer does not depend on it.
+  }
+}
+
 async function signBody(privateKeyPem, body) {
   const pem = privateKeyPem
     .replace("-----BEGIN PRIVATE KEY-----", "")
@@ -171,9 +195,14 @@ async function handlePay(request, env, ctx, pathname) {
     // for the chosen plan. The plan id comes from the checkout link, the
     // project tag from the site's own SHIPSITE_PROJECT_ID var.
     const { getUserFromSession } = await import("../session.mjs");
-    const user = await getUserFromSession(env, request);
-    if (!user) return Response.redirect(new URL("/pricing/?signin=required", request.url).toString(), 302);
+    // The plan parameter is read before the sign-in gate so the
+    // checkout_signin_required measurement can name the plan asked for.
     const planId = new URL(request.url).searchParams.get("plan") ?? "";
+    const user = await getUserFromSession(env, request);
+    if (!user) {
+      await recordEvent(env, "checkout_signin_required", "/api/pay/checkout", { plan_id: planId || null });
+      return Response.redirect(new URL("/pricing/?signin=required", request.url).toString(), 302);
+    }
     const plan = PRICES[planId];
     if (!plan || plan.id === "free") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);
     const projectId = env.SHIPSITE_PROJECT_ID;
@@ -202,14 +231,22 @@ async function handlePay(request, env, ctx, pathname) {
         allowPromotionCodes: false,
       });
       if (!result.sessionId || new URL(result.checkoutUrl).protocol !== "https:") throw new Error("Invalid session");
-      const { getDb } = await import("../db.mjs");
+      await ensureDb(env);
       const saved = { storeId, environment, projectId, productId, userId: user.id,
         tier: plan.id, period: plan.period, cents: Math.round(plan.amount_usd * 100),
         currency: "USD", sessionId: result.sessionId };
-      await getDb(env).prepare("INSERT INTO pay_events (id,type,payload) VALUES (?, 'checkout', ?)")
+      await env.DB.prepare("INSERT INTO pay_events (id,type,payload) VALUES (?, 'checkout', ?)")
         .bind(`checkout:${reference}`, JSON.stringify(saved)).run();
+      await recordEvent(env, "checkout_started", "/api/pay/checkout", {
+        plan_id: plan.id,
+        offer_id: new URL(request.url).searchParams.get("offer") || plan.id,
+        order_id: reference,
+        provider: "waffo",
+        period: plan.period,
+      });
       checkoutUrl = result.checkoutUrl;
     } catch {
+      await recordEvent(env, "checkout_error", "/api/pay/checkout", { plan_id: plan.id });
       return humanPage("Checkout could not start", "The payment provider did not return a checkout page. Try again in a minute.");
     }
     return Response.redirect(checkoutUrl, 302);
@@ -271,8 +308,10 @@ async function handlePay(request, env, ctx, pathname) {
     }
     const userId = Number(event.clientReferenceId);
     if (!userId) return json({ ignored: true });
-    const { getDb } = await import("../db.mjs");
-    const db = getDb(env);
+    // db.mjs exports ensureDb only; a getDb destructure here would be
+    // undefined and 500 every valid purchase event.
+    await ensureDb(env);
+    const db = env.DB;
     if (grant === "grant") {
       await db
         .prepare("UPDATE users SET tier = ?2, payment_customer_id = ?3 WHERE id = ?1")

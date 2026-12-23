@@ -59,6 +59,14 @@ export function ensureDb(env) {
         )`
       ).run();
       await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS pay_events (
+          id TEXT PRIMARY KEY,
+          type TEXT NOT NULL,
+          payload TEXT NOT NULL DEFAULT '{}',
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
         "CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id)"
       ).run();
       return true;
