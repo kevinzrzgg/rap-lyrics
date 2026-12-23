@@ -72,7 +72,8 @@ const primary = {
   vgPrevLabel: "Previous version",
   vgBarCopyAria: "Copy this line",
   vgBarCopied: "Copied",
-  vgEditHint: "Lines are read-only here — use Edit bars below to change the words, or copy a line.",
+  vgBarEditAria: "Edit this line",
+  vgEditHint: "Click any line to rewrite it on the spot, or copy it with ⧉.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

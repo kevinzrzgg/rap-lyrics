@@ -1,5 +1,6 @@
 // Google sign-in routes. Free visitors never need an account (the generator
 // runs on their device); sign-in exists for the paid cloud generation.
+import { ensureDb } from "../db.mjs";
 
 const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
@@ -51,13 +52,19 @@ export async function handleAuth(request, env, ctx, pathname) {
   }
 
   if (pathname === "/api/auth/google/callback") {
-    const code = url.searchParams.get("code");
-    const state = url.searchParams.get("state");
-    const stateCookie = request.headers.get("Cookie")?.match(/rl_oauth_state=([^;]+)/)?.[1];
-    if (!code || !state || !stateCookie || state !== decodeURIComponent(stateCookie)) {
-      return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
-    }
-    const tokenRes = await fetch(GOOGLE_TOKEN, {
+    // The browser lands here directly: any failure must be a redirect back to
+    // the page, never a bare JSON error body.
+    try {
+      const code = url.searchParams.get("code");
+      const state = url.searchParams.get("state");
+      const stateCookie = request.headers.get("Cookie")?.match(/rl_oauth_state=([^;]+)/)?.[1];
+      if (!code || !state || !stateCookie || state !== decodeURIComponent(stateCookie)) {
+        return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+      }
+      // First DB use of the deployment: make sure the schema exists before the
+      // user row is written.
+      if (env.DB) await ensureDb(env);
+      const tokenRes = await fetch(GOOGLE_TOKEN, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
@@ -91,7 +98,12 @@ export async function handleAuth(request, env, ctx, pathname) {
     headers.append("Set-Cookie", sessionCookie(sid));
     headers.append("Set-Cookie", `rl_oauth_state=; Path=/; HttpOnly; Max-Age=0`);
     headers.append("Set-Cookie", `rl_next=; Path=/; HttpOnly; Max-Age=0`);
-    return new Response(null, { status: 302, headers });
+      return new Response(null, { status: 302, headers });
+    } catch {
+      // Never hand the visitor a raw error body: send them home with a flag
+      // the page can read.
+      return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+    }
   }
 
   if (pathname === "/api/auth/me") {

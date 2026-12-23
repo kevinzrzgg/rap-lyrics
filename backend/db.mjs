@@ -36,6 +36,31 @@ export function ensureDb(env) {
       await env.DB.prepare(
         "CREATE INDEX IF NOT EXISTS idx_shipsite_events_sid ON shipsite_events (sid)"
       ).run();
+      // Accounts (Google sign-in) and their sessions. Same contract as the
+      // migration: the first sign-in on a fresh database creates them.
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS users (
+          id TEXT PRIMARY KEY,
+          google_sub TEXT NOT NULL UNIQUE,
+          email TEXT NOT NULL DEFAULT '',
+          name TEXT NOT NULL DEFAULT '',
+          tier TEXT NOT NULL DEFAULT 'free',
+          payment_customer_id TEXT,
+          current_period_end TEXT,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS sessions (
+          id TEXT PRIMARY KEY,
+          user_id TEXT NOT NULL REFERENCES users(id),
+          expires_at TEXT NOT NULL,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        "CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id)"
+      ).run();
       return true;
     })().catch((err) => {
       ready = null;

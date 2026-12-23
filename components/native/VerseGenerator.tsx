@@ -53,6 +53,9 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
   const [copiedLine, setCopiedLine] = useState<number | null>(null);
   const [prev, setPrev] = useState<PrevVerse | null>(null);
   const [note, setNote] = useState("");
+  // Per-line editing: a click on a bar opens that one line for rewriting.
+  const [lineEdit, setLineEdit] = useState<number | null>(null);
+  const [lineDraft, setLineDraft] = useState("");
   // The inputs fold into an expandable summary once a verse is on screen: on a
   // phone the finished bars lead the page, on a desktop they stay open.
   const [inputsOpen, setInputsOpen] = useState(true);
@@ -90,6 +93,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
           setEditing(false);
           setVerse(v);
           setBarsText(v.bars.map((b) => b.text).join("\n"));
+          setLineEdit(null);
           setState("result");
           setInputsOpen(!window.matchMedia("(max-width: 899px)").matches);
           setNote("");
@@ -150,10 +154,15 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
 
   const sheet = useMemo(() => {
     if (!verse) return null;
-    const lines = barsText.split("\n").filter((l) => l.trim());
+    const rows = barsText
+      .split("\n")
+      .map((text, idx) => ({ text, idx }))
+      .filter((r) => r.text.trim());
+    const lines = rows.map((r) => r.text);
+    const idx = rows.map((r) => r.idx);
     const counts = lines.map(countSyllables);
     const avg = lines.length ? (counts.reduce((x,y) => x + y, 0) / lines.length).toFixed(1) : "";
-    return { lines, counts, avg, cleanNote: cleanText(barsText).changed };
+    return { lines, idx, counts, avg, cleanNote: cleanText(barsText).changed };
   }, [verse, barsText]);
 
   async function copy() {
@@ -202,6 +211,19 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
     setCopiedLine(i);
     if (lineTimer.current) window.clearTimeout(lineTimer.current);
     lineTimer.current = window.setTimeout(() => setCopiedLine(null), 1400);
+  }
+
+  function commitLine(i: number) {
+    if (lineEdit !== i) return;
+    const draft = lineDraft.trim();
+    setLineEdit(null);
+    setLineDraft("");
+    if (!draft || !sheet) return;
+    const at = sheet.idx[i];
+    if (at === undefined) return;
+    const rows = barsText.split("\n");
+    rows[at] = draft;
+    setBarsText(rows.join("\n"));
   }
 
   function download() {
@@ -425,8 +447,36 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
                       const ender = words.pop() ?? "";
                       return (
                         <li key={i} style={{ animationDelay: `${Math.min(i, 23) * 70}ms` }}>
-                          {words.length > 0 ? <>{words.join(" ")} </> : null}
-                          <span className="rhyme">{ender}</span>
+                          {lineEdit === i ? (
+                            <input
+                              type="text"
+                              className="bar-edit-input"
+                              aria-label={t.vgBarEditAria}
+                              autoFocus
+                              value={lineDraft}
+                              onChange={(e) => setLineDraft(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") commitLine(i);
+                                if (e.key === "Escape") {
+                                  setLineEdit(null);
+                                  setLineDraft("");
+                                }
+                              }}
+                              onBlur={() => commitLine(i)}
+                            />
+                          ) : (
+                            <button
+                              type="button"
+                              className="bar-text"
+                              onClick={() => {
+                                setLineEdit(i);
+                                setLineDraft(l);
+                              }}
+                            >
+                              {words.length > 0 ? <>{words.join(" ")} </> : null}
+                              <span className="rhyme">{ender}</span>
+                            </button>
+                          )}
                           <span className="tick">{sheet.counts[i]}</span>
                           <button
                             type="button"
