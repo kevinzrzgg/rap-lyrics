@@ -482,3 +482,10 @@ main p a, main li a, main dd a, figcaption a { text-decoration: underline; text-
 .question-table { border-collapse: collapse; }
 .question-table :is(th, td) { text-align: start; vertical-align: top; padding-block: var(--space-related); border-top: 1px solid currentColor; }
 .question-table th { padding-inline-end: var(--space-related); }
+/* Narrow screens: the question sits above its answer instead of being
+   squeezed into a sliver column. */
+@media (max-width: 599px) {
+  .question-table :is(tbody, tr, th, td) { display: block; }
+  .question-table th { padding-inline-end: 0; padding-block-end: 0; }
+  .question-table td { border-top: 0; }
+}
