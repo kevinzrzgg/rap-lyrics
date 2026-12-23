@@ -70,6 +70,9 @@ const primary = {
   vgChangeGo: "Rewrite it",
   vgChangeGoAria: "Rewrite the verse with this note",
   vgPrevLabel: "Previous version",
+  vgBarCopyAria: "Copy this line",
+  vgBarCopied: "Copied",
+  vgEditHint: "Lines are read-only here — use Edit bars below to change the words, or copy a line.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

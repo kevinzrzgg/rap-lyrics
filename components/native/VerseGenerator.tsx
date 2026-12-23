@@ -50,12 +50,14 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
   const [editing, setEditing] = useState(false);
   const [exportError, setExportError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copiedLine, setCopiedLine] = useState<number | null>(null);
   const [prev, setPrev] = useState<PrevVerse | null>(null);
   const [note, setNote] = useState("");
   // The inputs fold into an expandable summary once a verse is on screen: on a
   // phone the finished bars lead the page, on a desktop they stay open.
   const [inputsOpen, setInputsOpen] = useState(true);
   const timer = useRef<number | null>(null);
+  const lineTimer = useRef<number | null>(null);
 
   const hasTopic = topic.trim().length > 0;
   const ready = hasTopic && state !== "working";
@@ -174,6 +176,32 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1400);
+  }
+
+  // One bar on its own. Same clipboard fallback as copy(): the async API
+  // first, a hidden textarea under it; the line shows its copied state only
+  // after the text is actually away.
+  async function copyLine(i: number, line: string) {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(line);
+      ok = true;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = line;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand("copy");
+      } finally { ta.remove(); }
+    }
+    if (!ok) {
+      setExportError(t.vgCopyFailed);
+      return;
+    }
+    setCopiedLine(i);
+    if (lineTimer.current) window.clearTimeout(lineTimer.current);
+    lineTimer.current = window.setTimeout(() => setCopiedLine(null), 1400);
   }
 
   function download() {
@@ -387,21 +415,32 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
                   rows={10}
                 />
               ) : (
-                <ol className="bars">
-                  {sheet.lines.map((l, i) => {
-                    // The rhyme ender closes every bar — mark it in the
-                    // family colour (parity: rhyme marks inline).
-                    const words = l.split(/\s+/);
-                    const ender = words.pop() ?? "";
-                    return (
-                      <li key={i} style={{ animationDelay: `${Math.min(i, 23) * 70}ms` }}>
-                        {words.length > 0 ? <>{words.join(" ")} </> : null}
-                        <span className="rhyme">{ender}</span>
-                        <span className="tick">{sheet.counts[i]}</span>
-                      </li>
-                    );
-                  })}
-                </ol>
+                <>
+                  <p className="hint vg-edit-hint">{t.vgEditHint}</p>
+                  <ol className="bars">
+                    {sheet.lines.map((l, i) => {
+                      // The rhyme ender closes every bar — mark it in the
+                      // family colour (parity: rhyme marks inline).
+                      const words = l.split(/\s+/);
+                      const ender = words.pop() ?? "";
+                      return (
+                        <li key={i} style={{ animationDelay: `${Math.min(i, 23) * 70}ms` }}>
+                          {words.length > 0 ? <>{words.join(" ")} </> : null}
+                          <span className="rhyme">{ender}</span>
+                          <span className="tick">{sheet.counts[i]}</span>
+                          <button
+                            type="button"
+                            className={copiedLine === i ? "bar-copy copied" : "bar-copy"}
+                            aria-label={t.vgBarCopyAria}
+                            onClick={() => copyLine(i, l)}
+                          >
+                            {copiedLine === i ? t.vgBarCopied : "⧉"}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </>
               )}
               <button type="button" className="link-quiet" onClick={() => setEditing(!editing)}>
                 {editing ? t.vgDoneEditing : t.vgEditToggle}
