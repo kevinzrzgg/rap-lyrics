@@ -1,0 +1,79 @@
+{
+  "title": "Rap Song Lyrics Generator – Write a Full Song Free",
+  "description": "Turn a topic into a full rap song: verses, hook and bridge. Free rap song lyrics generator, no sign-up, clean mode by default. Edit, copy, download your song.",
+  "h1": "Rap Song Lyrics Generator: From Topic to a Full Song",
+  "heroText": "Type a topic line, pick a style and a mood, and the site's own engine writes out a complete song — verses, a hook and a bridge — that you can edit, copy and download. Free, no sign-up, clean mode on by default.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "From bars to a whole song",
+      "body": "Most tools that call themselves a rap song generator hand you sixteen lines and stop. This one builds song structure: it lays out verses, a hook and a bridge, so what you get reads like a track, not a block of bars.\n\nIn plain words, here is what those pieces are:\n\n- **Song structure** is the order the sections play in — verse, hook, verse, hook, bridge, final hook. It's the map a listener follows.\n- **A 16-bar verse** is sixteen lines that carry the story. Sixteen is the standard length because it matches the usual length of a verse over a beat.\n- **The hook** is the short, repeated section listeners chant along with. It states the song's idea in one or two lines and comes back between verses.\n- **The bridge** is a short change of pace near the end — a different angle or tone that breaks the pattern before the last hook.\n\nIf all you need today is sixteen bars to rap over, the [freestyle rap generator](/freestyle-rap-generator/) keeps things to a single verse and hook instead of a full song."
+    },
+    {
+      "id": "how",
+      "title": "Topic in, full song out: the walkthrough",
+      "body": "The generator on this page runs the same engine as the home page. Here is the whole path from a blank screen to a song you can edit.",
+      "items": [
+        {
+          "title": "1 · Give a topic line",
+          "body": "One line is enough: “Closing the bakery before my first show.” A moment you can picture beats an abstract theme, because it gives the verses a scene and the hook something to promise."
+        },
+        {
+          "title": "2 · Choose a style",
+          "body": "Boom bap, trap, drill or old school. Style shapes how the lines sit on a beat — steady and punchy for boom bap, short bursts for trap, tense and held-back for drill, straight-talking for old school."
+        },
+        {
+          "title": "3 · Set the mood",
+          "body": "Mood is how the narrator feels about the scene: reflective, confident, dark, hungry. The same topic under different moods gives you genuinely different songs."
+        },
+        {
+          "title": "4 · Press Generate lyrics",
+          "body": "The engine writes the song with a title, verses, a hook and a bridge, and keeps the previous version on screen while it works."
+        },
+        {
+          "title": "5 · Read it section by section",
+          "body": "Start with the hook: does it state the song's idea in one line? Then check each verse moves the story forward, and that the bridge earns its change of tone. Choose Edit bars to change anything that reads wrong."
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "title": "Free, on your device, clean by default",
+      "body": "This rap lyric generator runs in your own browser — nothing to sign up for and no daily limit on how many songs you write. Clean mode is on by default, so the first draft you get is safe to read out in a classroom or around family; you can switch it off if you want the raw version.\n\nWhen your song reads right, copy it to your notes or download it as a text file, with no watermark attached.\n\nOne honest note: on-device generation makes no speed promise. On an older phone a full song can take a little while to appear. The paid tier at [/pricing/](/pricing/) exists for the opposite trade-off — faster cloud generation with higher quality on bigger jobs. Prices live on that page, not here."
+    },
+    {
+      "id": "editing",
+      "title": "Turning a draft into your song",
+      "body": "A generated song is a starting point. Four habits make the editing pass faster.",
+      "items": [
+        {
+          "title": "Keep the old version while you regenerate",
+          "body": "The tool holds the previous draft on screen, so compare instead of overwriting. If the new verse loses a line you loved, it's still there to steal back."
+        },
+        {
+          "title": "Rewrite weak bars line by line",
+          "body": "Don't regenerate a whole verse because two lines sag. Say which lines drag, and fix only those — keep the rhyme sound, change the words inside it."
+        },
+        {
+          "title": "Count syllables per line",
+          "body": "Flow is syllable count as much as rhyme. Read each line against four steady taps; if one line takes six taps, cut words until it fits the same count as its neighbours."
+        },
+        {
+          "title": "Tighten punchlines so they land on the beat",
+          "body": "A punchline works when the twist is the last thing the listener hears. Move the setup earlier and cut every word between the twist and the line's end."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What a generated song is and isn't",
+      "body": "In the same spirit as the home page, straight: what you get is an original draft written for your topic, which you then refine. It isn't a finished record. The generator writes English lyrics only, and it doesn't make a beat, record a performance or produce audio of any kind — pairing your lyrics with music stays your job, in whatever app you already use for that."
+    },
+    {
+      "id": "start",
+      "title": "Write your song now",
+      "body": "Everything you've read works on the generator at the top of this page — it's the same engine, ready on your device. A rap song lyric maker is only worth what its next draft gives you, so type a topic line and press **Generate lyrics**. If the first verse sags, you know what to do: edit the weak bars, keep the good ones, and write the song only you were going to write."
+    }
+  ]
+}

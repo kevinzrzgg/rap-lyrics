@@ -26,6 +26,13 @@ const STAGES = [
   "Writing the hook and the 16 bars",
 ];
 
+// The full-song take runs the same stages; the last one names what it writes.
+const STAGES_SONG = [
+  "Picking a rhyme family from your topic",
+  "Counting syllables, fitting the pocket",
+  "Writing the verses, the hook and the bridge",
+];
+
 // The three worked examples the first screen offers: each is a real input set
 // the tool writes a verse from (the credit line marks them as its own writing).
 const EXAMPLES: { topic: string; style: StyleId; mood: MoodId; clean: boolean }[] = [
@@ -36,7 +43,11 @@ const EXAMPLES: { topic: string; style: StyleId; mood: MoodId; clean: boolean }[
 
 type PrevVerse = { title: string; hook: string[]; bars: string[] };
 
-export default function VerseGenerator({ t }: { t: UiStrings }) {
+export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings; variant?: "verse" | "song" }) {
+  // "song" turns the same engine into the full-song take: hook, two verses
+  // and a bridge, all from the one topic line.
+  const song = variant === "song";
+  const stages = song ? STAGES_SONG : STAGES;
   const [topic, setTopic] = useState("Working nights to buy a microphone");
   const [style, setStyle] = useState<StyleId>("boom-bap");
   const [mood, setMood] = useState<MoodId>("hungry");
@@ -59,6 +70,9 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
   // The inputs fold into an expandable summary once a verse is on screen: on a
   // phone the finished bars lead the page, on a desktop they stay open.
   const [inputsOpen, setInputsOpen] = useState(true);
+  // Where verse 1 ends and verse 2 ends inside barsText — the song layout's
+  // part boundaries (null on the single-verse variant).
+  const [parts, setParts] = useState<{ v1End: number; v2End: number } | null>(null);
   const timer = useRef<number | null>(null);
   const lineTimer = useRef<number | null>(null);
 
@@ -89,10 +103,22 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
         const asked = changeNote ? `${base} (${changeNote})` : base;
         try {
           const v = generateVerse(asked.slice(0, 200), style, mood, clean);
+          let bars: string[];
+          if (song) {
+            // A full song from the same engine: verse two and a four-bar
+            // bridge are two more takes of the same ask, each its own seed.
+            const v2 = generateVerse((asked + " second verse").slice(0, 220), style, mood, clean);
+            const b3 = generateVerse((asked + " bridge turn").slice(0, 230), style, mood, clean);
+            bars = [...v.bars, ...v2.bars, ...b3.bars.slice(0, 4)].map((b) => b.text);
+            setParts({ v1End: v.bars.length, v2End: v.bars.length + v2.bars.length });
+          } else {
+            bars = v.bars.map((b) => b.text);
+            setParts(null);
+          }
           setExportError("");
           setEditing(false);
           setVerse(v);
-          setBarsText(v.bars.map((b) => b.text).join("\n"));
+          setBarsText(bars.join("\n"));
           setLineEdit(null);
           setState("result");
           setInputsOpen(!window.matchMedia("(max-width: 899px)").matches);
@@ -105,7 +131,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
         timer.current = null;
       } else {
         setPct(Math.round(p));
-        setStage(Math.min(STAGES.length - 1, Math.floor((p / 100) * STAGES.length)));
+        setStage(Math.min(stages.length - 1, Math.floor((p / 100) * stages.length)));
       }
     };
     timer.current = window.setInterval(tick, 220);
@@ -162,12 +188,41 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
     const idx = rows.map((r) => r.idx);
     const counts = lines.map(countSyllables);
     const avg = lines.length ? (counts.reduce((x,y) => x + y, 0) / lines.length).toFixed(1) : "";
-    return { lines, idx, counts, avg, cleanNote: cleanText(barsText).changed };
-  }, [verse, barsText]);
+    // Song part boundaries in kept-row coordinates: how many kept rows sit
+    // before each raw barsText line index.
+    const at = (n: number) => rows.filter((r) => r.idx < n).length;
+    const bounds = parts ? { v1End: at(parts.v1End), v2End: at(parts.v2End) } : null;
+    return { lines, idx, counts, avg, bounds, cleanNote: cleanText(barsText).changed };
+  }, [verse, barsText, parts]);
+
+  // The takeaway text: the single verse as before; the song carries its part
+  // labels so the structure survives the paste.
+  function exportText(): string {
+    if (!verse) return "";
+    if (song && sheet?.bounds) {
+      const { v1End, v2End } = sheet.bounds;
+      const seg = (a: number, b: number) => sheet.lines.slice(a, b).join("\n");
+      return [
+        verse.title,
+        "Hook:",
+        ...verse.hook,
+        "",
+        "[Verse 1]",
+        seg(0, v1End),
+        "",
+        "[Verse 2]",
+        seg(v1End, v2End),
+        "",
+        "[Bridge]",
+        seg(v2End, sheet.lines.length),
+      ].join("\n");
+    }
+    return [verse.title, "Hook:", ...verse.hook, "Verse:", barsText].join("\n");
+  }
 
   async function copy() {
     if (!verse) return;
-    const text = [verse.title, "Hook:", ...verse.hook, "Verse:", barsText].join("\n");
+    const text = exportText();
     setExportError("");
     try {
       await navigator.clipboard.writeText(text);
@@ -228,7 +283,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
 
   function download() {
     if (!verse) return;
-    const text = [verse.title, "Hook:", ...verse.hook, "Verse:", barsText].join("\n");
+    const text = exportText();
     setExportError("");
     try {
     const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
@@ -242,6 +297,78 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
     window.setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     } catch { setExportError(t.vgDownloadFailed); }
   }
+
+  // One stretch of bars as the clickable list (tap to edit a bar, copy one,
+  // read the syllable tick). from/to are indices into the sheet's kept lines,
+  // so the song's parts share it.
+  const renderBars = (from: number, to: number) => (
+    <ol className="bars">
+      {(sheet?.lines ?? []).map((l, i) => {
+        if (i < from || i >= to) return null;
+        // The rhyme ender closes every bar — mark it in the
+        // family colour (parity: rhyme marks inline).
+        const words = l.split(/\s+/);
+        const ender = words.pop() ?? "";
+        return (
+          <li key={i} style={{ animationDelay: `${Math.min(i, 23) * 70}ms` }}>
+            {lineEdit === i ? (
+              <input
+                type="text"
+                className="bar-edit-input"
+                aria-label={t.vgBarEditAria}
+                autoFocus
+                value={lineDraft}
+                onChange={(e) => setLineDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") commitLine(i);
+                  if (e.key === "Escape") {
+                    setLineEdit(null);
+                    setLineDraft("");
+                  }
+                }}
+                onBlur={() => commitLine(i)}
+              />
+            ) : (
+              <button
+                type="button"
+                className="bar-text"
+                onClick={() => {
+                  setLineEdit(i);
+                  setLineDraft(l);
+                }}
+              >
+                {words.length > 0 ? <>{words.join(" ")} </> : null}
+                <span className="rhyme">{ender}</span>
+              </button>
+            )}
+            <span className="tick">{sheet?.counts[i]}</span>
+            <button
+              type="button"
+              className={copiedLine === i ? "bar-copy copied" : "bar-copy"}
+              aria-label={t.vgBarCopyAria}
+              onClick={() => copyLine(i, l)}
+            >
+              {copiedLine === i ? t.vgBarCopied : "⧉"}
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+
+  const editToggle = (
+    <button type="button" className="link-quiet" onClick={() => setEditing(!editing)}>
+      {editing ? t.vgDoneEditing : t.vgEditToggle}
+    </button>
+  );
+  const cleanNoteNode = sheet?.cleanNote ? (
+    <span className="clean-note">
+      {t.vgCleanNote}{" "}
+      <button className="link-quiet" type="button" onClick={() => setBarsText(cleanText(barsText).text)}>
+        {t.vgReplace}
+      </button>
+    </span>
+  ) : null;
 
   const fieldsNode = (
     <>
@@ -352,7 +479,7 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
             {state === "working" ? (
               <div className="vg-progress">
                 <span role="status" className="vg-progress-stage">
-                  {t.vgWorking}: {STAGES[stage]}
+                  {t.vgWorking}: {stages[stage]}
                 </span>
                 <span className="vg-progress-pct">{pct}%</span>
                 <div className="vg-chips">
@@ -426,77 +553,46 @@ export default function VerseGenerator({ t }: { t: UiStrings }) {
                 ))}
               </ul>
             </div>
-            <div className="sheet-section">
-              <span className="sheet-kind">{t.vgVerseLabel}</span>
-              {editing ? (
+            {editing ? (
+              <div className="sheet-section">
+                <span className="sheet-kind">{song && sheet.bounds ? "Full song" : t.vgVerseLabel}</span>
                 <textarea
                   aria-label={t.vgEditAria}
                   className="bars-editor"
                   value={barsText}
                   onChange={(e) => setBarsText(e.target.value)}
-                  rows={10}
+                  rows={song ? 18 : 10}
                 />
-              ) : (
-                <>
-                  <p className="hint vg-edit-hint">{t.vgEditHint}</p>
-                  <ol className="bars">
-                    {sheet.lines.map((l, i) => {
-                      // The rhyme ender closes every bar — mark it in the
-                      // family colour (parity: rhyme marks inline).
-                      const words = l.split(/\s+/);
-                      const ender = words.pop() ?? "";
-                      return (
-                        <li key={i} style={{ animationDelay: `${Math.min(i, 23) * 70}ms` }}>
-                          {lineEdit === i ? (
-                            <input
-                              type="text"
-                              className="bar-edit-input"
-                              aria-label={t.vgBarEditAria}
-                              autoFocus
-                              value={lineDraft}
-                              onChange={(e) => setLineDraft(e.target.value)}
-                              onKeyDown={(e) => {
-                                if (e.key === "Enter") commitLine(i);
-                                if (e.key === "Escape") {
-                                  setLineEdit(null);
-                                  setLineDraft("");
-                                }
-                              }}
-                              onBlur={() => commitLine(i)}
-                            />
-                          ) : (
-                            <button
-                              type="button"
-                              className="bar-text"
-                              onClick={() => {
-                                setLineEdit(i);
-                                setLineDraft(l);
-                              }}
-                            >
-                              {words.length > 0 ? <>{words.join(" ")} </> : null}
-                              <span className="rhyme">{ender}</span>
-                            </button>
-                          )}
-                          <span className="tick">{sheet.counts[i]}</span>
-                          <button
-                            type="button"
-                            className={copiedLine === i ? "bar-copy copied" : "bar-copy"}
-                            aria-label={t.vgBarCopyAria}
-                            onClick={() => copyLine(i, l)}
-                          >
-                            {copiedLine === i ? t.vgBarCopied : "⧉"}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </>
-              )}
-              <button type="button" className="link-quiet" onClick={() => setEditing(!editing)}>
-                {editing ? t.vgDoneEditing : t.vgEditToggle}
-              </button>
-              {sheet.cleanNote && <span className="clean-note">{t.vgCleanNote} <button className="link-quiet" type="button" onClick={() => setBarsText(cleanText(barsText).text)}>{t.vgReplace}</button></span>}
-            </div>
+                {editToggle}
+                {cleanNoteNode}
+              </div>
+            ) : song && sheet.bounds ? (
+              <>
+                <p className="hint vg-edit-hint">{t.vgEditHint}</p>
+                <div className="sheet-section">
+                  <span className="sheet-kind">Verse 1</span>
+                  {renderBars(0, sheet.bounds.v1End)}
+                </div>
+                <div className="sheet-section">
+                  <span className="sheet-kind">Verse 2</span>
+                  {renderBars(sheet.bounds.v1End, sheet.bounds.v2End)}
+                </div>
+                <div className="sheet-section">
+                  <span className="sheet-kind">Bridge</span>
+                  {renderBars(sheet.bounds.v2End, sheet.lines.length)}
+                  {editToggle}
+                  {cleanNoteNode}
+                </div>
+              </>
+            ) : (
+              <div className="sheet-section">
+                <span className="sheet-kind">{t.vgVerseLabel}</span>
+                <p className="hint vg-edit-hint">{t.vgEditHint}</p>
+                {renderBars(0, sheet.lines.length)}
+                {editToggle}
+                {cleanNoteNode}
+              </div>
+            )}
             <p>{t.vgDetail}</p>
             <form className="vg-change" onSubmit={submitChange}>
               <label htmlFor="change-note">{t.vgChangeLabel}</label>

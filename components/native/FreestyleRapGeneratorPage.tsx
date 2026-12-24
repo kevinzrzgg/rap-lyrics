@@ -225,9 +225,14 @@ export default function FreestyleRapGeneratorPage({ content, config, route }: { 
           title="Open the generator"
           line="The home page tool takes the same topic, style and mood this page walks through."
           action={
-            <a className="btn btn-primary" href="/">
-              Write your bars
-            </a>
+            <>
+              <a className="btn btn-primary" href="/">
+                Write your bars
+              </a>
+              <a className="link-quiet" href="/rap-song-lyrics-generator/">
+                Need a whole song? The rap song lyrics generator writes verses, hook and bridge from the same topic line.
+              </a>
+            </>
           }
         />
       </main>
