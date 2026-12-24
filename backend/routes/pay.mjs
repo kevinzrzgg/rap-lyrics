@@ -201,7 +201,21 @@ async function handlePay(request, env, ctx, pathname) {
     const user = await getUserFromSession(env, request);
     if (!user) {
       await recordEvent(env, "checkout_signin_required", "/api/pay/checkout", { plan_id: planId || null });
-      return Response.redirect(new URL("/pricing/?signin=required", request.url).toString(), 302);
+      if (isBrowserNav(request)) {
+        // Sign in first, then come straight back to this exact checkout
+        // address (same plan query), so the purchase continues itself.
+        const { googleReady } = await import("./auth.mjs");
+        if (await googleReady(env)) {
+          const checkoutUrl = new URL(request.url);
+          const here = `${checkoutUrl.pathname}${checkoutUrl.search}`;
+          return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(here)}`, request.url).toString(), 302);
+        }
+        // Google sign-in is not configured: a plain-language note on the home
+        // page (not a raw error page).
+        return Response.redirect(new URL("/?sign_in=unavailable", request.url).toString(), 302);
+      }
+      // JSON/fetch callers keep a machine answer.
+      return json({ error: "sign_in_required" }, 401);
     }
     const plan = PRICES[planId];
     if (!plan || plan.id === "free") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);

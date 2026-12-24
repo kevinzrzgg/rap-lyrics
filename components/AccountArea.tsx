@@ -155,6 +155,16 @@ export function displayName(user: AccountUser): string {
   return (user.name?.trim() || user.email.split("@")[0] || user.email).slice(0, 40);
 }
 
+/** The paid tiers checkout accepts: a page whose URL names one of these (?plan=…) signs in to that checkout, not just back to the page. */
+const PAID_PLAN_IDS = new Set(["pro", "pro-annual", "studio"]);
+
+/** Where sign-in resumes: the checkout of the plan the page's URL names (a plan intent beats ?signin=required), else the page itself. */
+function signInNext(here: string): string {
+  const params = new URLSearchParams(here.includes("?") ? here.slice(here.indexOf("?") + 1) : "");
+  const plan = params.get("plan") ?? "";
+  return PAID_PLAN_IDS.has(plan) ? `/api/pay/checkout?plan=${encodeURIComponent(plan)}` : here;
+}
+
 function Avatar({ user }: { user: AccountUser }) {
   const [broken, setBroken] = useState(false);
   return (
@@ -194,7 +204,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a href={`/api/auth/google/start?next=${encodeURIComponent(signInNext(here))}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );

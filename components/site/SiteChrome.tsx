@@ -5,7 +5,7 @@
 // Both read lib/site-config.json through the `config` prop; Pricing and
 // Contact join the Generator link from config.nav, as the design's
 // navigation model states ("Generator, Pricing, Contact").
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
 import { normalizeRoutePath, type Route, type SiteConfig } from "@/lib/site-config";
@@ -28,6 +28,29 @@ function brandMark() {
   );
 }
 
+// Shown when the worker sent the visitor home with ?sign_in=unavailable
+// (Google sign-in not configured): a plain-language note, never a raw error.
+function SignInUnavailableNote() {
+  const [show, setShow] = useState(false);
+  useEffect(() => { setShow(new URLSearchParams(window.location.search).get("sign_in") === "unavailable"); }, []);
+  if (!show) return null;
+  return (
+    <div className="ss-container" role="status">
+      <p
+        style={{
+          margin: "12px 0 0",
+          padding: "10px 14px",
+          border: "1px solid var(--line)",
+          borderRadius: "8px",
+          background: "var(--paper, #fff)",
+        }}
+      >
+        Signing in isn&apos;t available right now, so starting a paid plan checkout is paused too. The free generator still works — and once sign-in is back, buying a plan takes it up from there.
+      </p>
+    </div>
+  );
+}
+
 export function SiteHeader({
   config,
   route,
@@ -45,7 +68,9 @@ export function SiteHeader({
     ...CHROME_LINKS,
   ];
   return (
-    <header className="site-header">
+    <>
+      <header className="site-header">
+        <SignInUnavailableNote />
       <div className="ss-container">
         <a className="brand" href="/" aria-label={`${config.brandName} home`}>
           {config.brandLogo ? (
@@ -84,7 +109,8 @@ export function SiteHeader({
           <AccountArea />
         </div>
       </div>
-    </header>
+      </header>
+    </>
   );
 }
 

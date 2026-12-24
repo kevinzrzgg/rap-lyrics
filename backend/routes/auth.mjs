@@ -34,7 +34,9 @@ export async function handleAuth(request, env, ctx, pathname) {
     }
     // Where to send the visitor after sign-in (e.g. straight back to
     // checkout): only a same-origin path, stored in a short-lived cookie.
-    const next = url.searchParams.get("next") ?? "";
+    // The Sign in control sends returnTo; checkout sends next. Both mean the
+    // same thing: where the visitor resumes after Google answers.
+    const next = url.searchParams.get("next") ?? url.searchParams.get("returnTo") ?? "";
     const nextSafe = next.startsWith("/") && !next.startsWith("//") ? next : "";
     const state = crypto.randomUUID();
     const redirectUri = `${url.origin}/api/auth/google/callback`;
