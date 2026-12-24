@@ -169,12 +169,27 @@
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "publicExposure": true
+    },
+    {
+      "path": "/rap-song-lyrics-generator/",
+      "contentKey": "rap-song-lyrics-generator",
+      "role": "tool_adjacent",
+      "title": "Rap Song Lyrics Generator – Write a Full Song Free",
+      "description": "Turn a topic into a full rap song: verses, hook and bridge. Free rap song lyrics generator, no sign-up, clean mode by default. Edit, copy, download your song.",
+      "index": true,
+      "navLabel": "Rap song generator",
+      "lastModified": "2026-12-24",
+      "canonical": "/rap-song-lyrics-generator/"
     }
   ],
   "nav": [
     {
       "label": "Lyrics Generator",
       "href": "/"
+    },
+    {
+      "label": "Rap song generator",
+      "href": "/rap-song-lyrics-generator/"
     },
     {
       "label": "Contact",
@@ -795,6 +810,10 @@
         {
           "label": "Freestyle Rap Generator",
           "href": "/freestyle-rap-generator/"
+        },
+        {
+          "label": "Rap song generator",
+          "href": "/rap-song-lyrics-generator/"
         },
         {
           "label": "Pricing",
