@@ -16,14 +16,18 @@ type PlanItem = { title: string; body: string; billing?: string; price?: string;
  * contract sells no intro price and no credit pack, so none is named. */
 function planCtaLabel(plan: PlanItem, t: ReturnType<typeof uiStringsFor>): string {
   if (plan.title.startsWith("Pro yearly")) return t.prCtaProYearly;
+  if (plan.title.startsWith("Studio yearly")) return t.prCtaStudioYearly;
   if (plan.title.startsWith("Studio")) return t.prCtaStudio;
+  if (plan.title.startsWith("Credit Pack")) return t.prCtaPack;
   return t.prCtaPro;
 }
 
 /** The contract tier id this card's control buys — the checkout link must charge exactly this plan. */
 function planCtaId(plan: PlanItem): string {
   if (plan.title.startsWith("Pro yearly")) return "pro-annual";
+  if (plan.title.startsWith("Studio yearly")) return "studio-annual";
   if (plan.title.startsWith("Studio")) return "studio";
+  if (plan.title.startsWith("Credit Pack")) return "pack";
   return "pro";
 }
 
@@ -51,10 +55,11 @@ function FactsTableBlock({ table }: { table: FactsTable }) {
 }
 
 /**
- * /pricing/ — the contract's plans: Free on device, Pro monthly or yearly
- * behind one billing toggle (monthly default), Studio monthly-only. Free-first
- * launch: paid cards are honest "coming soon" controls, never checkout links;
- * the price each card shows is the contract's, with its billing period.
+ * /pricing/ — the owner's four tiers (offer decisions, owner's chat
+ * 2026-12-25): Free on device, Pro monthly or yearly, Studio monthly or
+ * yearly, and a one-off Credit Pack, behind one billing toggle (monthly
+ * default; the once-billed cards show in both views). The price each card
+ * shows is the contract's, with its billing period; there is no intro price.
  */
 export default function PricingPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const plansSection = content.sections.find((s) => s.id === "plans");

@@ -180,6 +180,17 @@
       "navLabel": "Rap song generator",
       "lastModified": "2026-12-24",
       "canonical": "/rap-song-lyrics-generator/"
+    },
+    {
+      "path": "/ai-rap-lyrics/",
+      "contentKey": "ai-rap-lyrics",
+      "role": "guide",
+      "title": "AI Rap Lyrics: See a 16-Bar Verse, Then Rewrite It",
+      "description": "See a full AI-written 16-bar rap verse on a night-shift topic, spot where the rhymes are only surface-deep, rewrite the weak bars, then generate your own.",
+      "index": true,
+      "navLabel": "AI rap lyrics example",
+      "lastModified": "2026-12-25",
+      "canonical": "/ai-rap-lyrics/"
     }
   ],
   "nav": [
@@ -190,6 +201,10 @@
     {
       "label": "Rap song generator",
       "href": "/rap-song-lyrics-generator/"
+    },
+    {
+      "label": "AI rap lyrics example",
+      "href": "/ai-rap-lyrics/"
     },
     {
       "label": "Contact",
