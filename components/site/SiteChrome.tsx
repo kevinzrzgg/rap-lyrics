@@ -2,19 +2,13 @@
 
 // The site's shared chrome: the header (brand left, links grouped, action far
 // right, a phone menu under 720px) and the footer (groups + smallprint).
-// Both read lib/site-config.json through the `config` prop; Pricing and
-// Contact join the Generator link from config.nav, as the design's
-// navigation model states ("Generator, Pricing, Contact").
+// Both read lib/site-config.json through the `config` prop: its nav carries
+// the design's navigation model ("Generator, Pricing, Contact"), and the
+// chrome de-duplicates by destination so no link appears twice on a row.
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
 import { normalizeRoutePath, type Route, type SiteConfig } from "@/lib/site-config";
-
-const CHROME_LINKS = [
-  // config.nav carries the generator and Contact; the chrome adds Pricing so
-  // every top-level page is one click away, and the footer repeats the map.
-  { label: "Pricing", href: "/pricing/" },
-];
 
 function brandMark() {
   // The brand mark: the double-pen rhyme-end bars, same drawing as
@@ -63,10 +57,16 @@ export function SiteHeader({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const here = normalizeRoutePath(route?.path ?? currentPath ?? pathname ?? "/");
-  const navLinks = [
-    ...config.nav.map((item) => ({ label: item.label, href: item.href })),
-    ...CHROME_LINKS,
-  ];
+  const navLinks = config.nav.map((item) => ({ label: item.label, href: item.href }));
+  // One entry per destination: a nav link that also serves as the main action
+  // stays on the row once, and the phone menu keeps the same set.
+  const seen = new Set<string>();
+  const navRows = navLinks.filter((link) => {
+    const key = normalizeRoutePath(link.href);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   return (
     <>
       <header className="site-header">
@@ -91,7 +91,7 @@ export function SiteHeader({
           {open ? "✕" : "☰"}
         </button>
         <nav id="site-menu" className="site-nav" data-open={open ? "" : undefined} aria-label="Main">
-          {navLinks.map((link) => (
+          {navRows.map((link) => (
             <a
               key={link.href}
               href={link.href}

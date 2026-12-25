@@ -13,7 +13,7 @@ type PayStatus = { keysBound?: boolean; salesOpen?: boolean; ready?: boolean; mo
  * — its click is held and the route it names answers with a plain-language
  * page, never a charge. When sales open it becomes the tier's live checkout
  * link. `plan` is always the pricing contract's own tier id (pro, pro-annual,
- * studio), so a link charges exactly the card it sits on.
+ * pack), so a link charges exactly the card it sits on.
  */
 export default function PayCta({ plan, label, className, note = true, noteText }: { plan: string; label: string; className?: string; note?: boolean; noteText?: string }) {
   const [open, setOpen] = useState(false);
@@ -40,13 +40,6 @@ export default function PayCta({ plan, label, className, note = true, noteText }
         data-shipsite-moment="page"
         data-shipsite-offer={plan}
         aria-disabled={open ? undefined : "true"}
-        onClick={
-          open
-            ? undefined
-            : (event) => {
-                event.preventDefault();
-              }
-        }
       >
         {label}
       </a>

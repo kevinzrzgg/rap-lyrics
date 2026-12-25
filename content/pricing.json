@@ -61,7 +61,7 @@
         },
         {
           "title": "Studio",
-          "body": "Studio is the larger monthly allowance, billed monthly or yearly, for writers finishing several songs a week. Cancel anytime. The price is the one checkout shows for the view you pick."
+          "body": "Studio is the roomier plan for writers finishing several songs a week, with monthly and yearly views planned. It is not on sale yet."
         },
         {
           "title": "Credit pack",
@@ -155,7 +155,7 @@
     {
       "id": "faq",
       "title": "Verified payment methods",
-      "body": "Card checkout is handled by Stripe."
+      "body": "Card checkout is handled by Waffo."
     }
   ],
   "faq": [

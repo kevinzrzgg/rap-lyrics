@@ -104,14 +104,15 @@ export function splitProsePoints(body: string): string[] {
 }
 
 /** A doc-point's body: one short body stays a paragraph; a long one breaks
- *  into its own clause points so the list can be scanned. */
+ *  into its own clause points so the list can be scanned. Inline copy
+ *  ([label](href) links, **bold**, `code`) renders as real elements. */
 export function DocPointBody({ body }: { body: string }) {
   const points = splitProsePoints(body);
-  if (points.length < 2) return <>{body}</>;
+  if (points.length < 2) return <>{inline(body, "dp")}</>;
   return (
     <ul className="doc-point-list">
-      {points.map((point) => (
-        <li key={point}>{point}</li>
+      {points.map((point, i) => (
+        <li key={point}>{inline(point, `dp-${i}`)}</li>
       ))}
     </ul>
   );

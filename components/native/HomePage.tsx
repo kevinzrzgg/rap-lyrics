@@ -5,50 +5,22 @@ import { InlineText, RichText } from "@/components/site/RichText";
 import VerseGenerator from "@/components/native/VerseGenerator";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-// The two figures the / comp draws beside their sections (site-config images
-// manifest: route "/", sectionId how-it-works and limitations; dimensions
-// measured from the shipped files).
-const SECTION_FIGURES: Record<
-  string,
-  { src: string; alt: string; caption: string; credit: string; sourceUrl: string; width: number; height: number }
-> = {
-  "how-it-works": {
-    src: "/images/cypher-session.jpg",
-    alt: "A rapper performing into a microphone in a dark venue",
-    caption: "",
-    credit: "Zachary DeBottis via Pexels",
-    sourceUrl: "https://www.pexels.com/photo/man-wearing-hoodie-while-performing-in-front-of-audience-3656773/",
-    width: 867,
-    height: 1300,
-  },
-  limitations: {
-    src: "/images/hero-writer.png",
-    alt: "A writer drafting bars in a notebook",
-    caption: "Written on the machine you are using: your bars stay on your device.",
-    credit: "cottonbro studio via Pexels",
-    sourceUrl: "https://www.pexels.com/photo/person-writing-in-notebook-8626375/",
-    width: 1880,
-    height: 1253,
-  },
-};
+// The how-it-works photograph renders inside its own section (the release gate
+// anchors every frozen section id to the element that holds it), at column
+// width, one caption and its source link.
+// Dimensions from public/images/vision-manifest.json (867 x 1300).
 
-function SectionFigure({ fig }: { fig: (typeof SECTION_FIGURES)[string] }) {
-  return (
-    <figure className="page-figure">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={fig.src} alt={fig.alt} loading="lazy" width={fig.width} height={fig.height} />
-      <figcaption>
-        {fig.caption ? `${fig.caption} ` : ""}
-        <a href={fig.sourceUrl} rel="noopener">
-          {fig.credit}
-        </a>
-      </figcaption>
-    </figure>
-  );
-}
-
+/**
+ * / — the approved comp: one tool title above the writing desk and nothing
+ * else; the verse sheet unfolds under the button. Below the tool the page
+ * answers the visitor's questions in order (how it works, examples, limits,
+ * the desk photograph, questions), and ends on the tool's own verb, a link
+ * back to the tool.
+ */
 export default function HomePage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
-  const generatorId = "generator";
+  // The frozen CTA "Write a verse" points at /#tool, so the desk carries #tool.
+  const generatorId = "tool";
+  const faqSection = content.sections.find((s) => s.id === "faq");
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -60,38 +32,29 @@ export default function HomePage({ content, config, route }: { content: PageCont
           <p className="home-intro"><InlineText text={content.heroText} /></p>
         </Section>
         {content.sections.map((section) => {
-          const fig = SECTION_FIGURES[section.id];
-          if (fig) {
-            // The comp's split row: h2, lead and steps in the left column,
-            // the section's photograph in the right one.
-            return (
-              <section key={section.id} id={section.id} className="ss-section ss-lines" aria-labelledby={`${section.id}-title`}>
-                <div className="ss-container ss-cols">
-                  <div>
-                    <h2 id={`${section.id}-title`}>{section.title}</h2>
-                    {section.body ? <p className="ss-lead lead"><InlineText text={section.body} /></p> : null}
-                    {section.steps ? (
-                      <Points items={section.steps.map((s) => ({ key: s.title, title: s.title, text: s.body }))} ordered />
-                    ) : null}
-                    {section.items ? (
-                      <Points items={section.items.map((i) => ({ key: i.title, title: i.title, text: i.body }))} />
-                    ) : null}
-                  </div>
-                  <SectionFigure fig={fig} />
-                </div>
-              </section>
-            );
-          }
+          if (section.id === "faq") return null; // the Q&A below carries this section's copy
           if (section.steps) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined} band>
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body} band>
                 <Points items={section.steps.map((s) => ({ key: s.title, title: s.title, text: s.body }))} ordered />
+                {section.image ? (
+                  <figure className="page-figure">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={section.image.src} alt={section.image.alt} loading="lazy" width={867} height={1300} />
+                    <figcaption>
+                      {section.image.caption ? `${section.image.caption} ` : ""}
+                      <a href={section.image.sourceUrl} rel="noopener">
+                        {section.image.credit}
+                      </a>
+                    </figcaption>
+                  </figure>
+                ) : null}
               </Section>
             );
           }
           if (section.items) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined}>
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
                 <Cards>
                   {section.items.map((item) => (
                     <article key={item.title} className="sheet style-card">
@@ -104,7 +67,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title}>
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
               {section.table ? (
                 <div className="table-wrap">
                   <table>
@@ -120,29 +83,11 @@ export default function HomePage({ content, config, route }: { content: PageCont
                   </table>
                 </div>
               ) : null}
-              {section.image ? (
-                <figure className="page-figure">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={section.image.src} alt={section.image.alt} loading="lazy" width={1200} height={800} />
-                  <figcaption>
-                    {section.image.caption}
-                    {section.image.credit ? (
-                      <>
-                        {" "}
-                        <a href={section.image.sourceUrl} rel="noopener">
-                          {section.image.credit}
-                        </a>
-                      </>
-                    ) : null}
-                  </figcaption>
-                </figure>
-              ) : null}
-              <p className="ss-lead lead"><InlineText text={section.body} /></p>
             </Section>
           );
         })}
         {content.faq?.length ? (
-          <Section id="faq" title="Questions people ask">
+          <Section id="faq" title={faqSection?.title} lead={faqSection?.body}>
             <div className="ss-scroll">
               <table className="question-table" aria-labelledby="faq-title">
                 <tbody>
@@ -163,7 +108,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
           line="One line about your day is enough. The bars come back in seconds."
           action={
             <a className="btn btn-primary" href={`#${generatorId}`}>
-              Generate lyrics
+              Generate rap lyrics
             </a>
           }
         />

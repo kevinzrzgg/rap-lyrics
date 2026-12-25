@@ -122,7 +122,7 @@ export type AccountAreaLabels = {
 };
 
 const ENGLISH: AccountAreaLabels = {
-  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Get Pro — $9.99/month",
+  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Get Pro — $8 a month",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -156,7 +156,7 @@ export function displayName(user: AccountUser): string {
 }
 
 /** The paid tiers checkout accepts: a page whose URL names one of these (?plan=…) signs in to that checkout, not just back to the page. */
-const PAID_PLAN_IDS = new Set(["pro", "pro-annual", "studio"]);
+const PAID_PLAN_IDS = new Set(["pro", "pro-annual", "pack"]);
 
 /** Where sign-in resumes: the checkout of the plan the page's URL names (a plan intent beats ?signin=required), else the page itself. */
 function signInNext(here: string): string {

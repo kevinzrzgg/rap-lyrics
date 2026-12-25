@@ -1,13 +1,20 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
-import { Section, Points, Closing } from "@/components/Layout";
+import { Section, Points } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText, RichText } from "@/components/site/RichText";
 import ContactForm from "@/components/site/ContactForm";
 
+/**
+ * /contact/ — the plan's composition: the message form is the first task,
+ * with what to write about beside it, then what this page cannot help with.
+ * The reply email sits where the eye lands (the design brief names it); the
+ * footer carries it on every page, so the page does not repeat itself twice
+ * in one view.
+ */
 export default function ContactPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
-  const emailSection = content.sections.find((s) => s.id === "email");
-  const firstSection = content.sections.find((s) => s.id !== "email");
-  const restSections = content.sections.filter((s) => s.id !== "email" && s !== firstSection);
+  const email = config.contactEmail || "hello@raplyrics.org";
+  const whatToWrite = content.sections.find((s) => s.id === "what-to-write");
+  const restSections = content.sections.filter((s) => s.id !== "what-to-write");
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -17,20 +24,17 @@ export default function ContactPage({ content, config, route }: { content: PageC
             <div className="contact-grid">
               <div className="contact-form-col">
                 <ContactForm />
+                <p className="contact-email">
+                  Prefer email? <a href={`mailto:${email}`}>{email}</a>
+                </p>
               </div>
               <aside className="contact-aside">
-                {emailSection ? (
-                  <div className="sheet" id={emailSection.id}>
-                    <h2>{emailSection.title}</h2>
-                    <RichText text={emailSection.body} />
-                  </div>
-                ) : null}
-                {firstSection ? (
-                  <div id={firstSection.id}>
-                    <h2>{firstSection.title}</h2>
-                    <RichText text={firstSection.body} />
-                    {firstSection.items ? (
-                      <Points items={firstSection.items.map((i) => ({ key: i.title, title: i.title, text: i.body }))} />
+                {whatToWrite ? (
+                  <div id={whatToWrite.id}>
+                    <h2>{whatToWrite.title}</h2>
+                    <RichText text={whatToWrite.body} />
+                    {whatToWrite.items ? (
+                      <Points items={whatToWrite.items.map((i) => ({ key: i.title, title: i.title, text: i.body }))} />
                     ) : null}
                   </div>
                 ) : null}
@@ -45,16 +49,6 @@ export default function ContactPage({ content, config, route }: { content: PageC
             </Section>
           ))}
         </article>
-        <Closing
-          id="try-while-you-write"
-          title="While your message is on its way"
-          line="The generator answers on your device in seconds. Write a verse while you wait."
-          action={
-            <a className="btn btn-primary" href="/">
-              Open the generator
-            </a>
-          }
-        />
       </main>
       <SiteFooter config={config} />
     </>

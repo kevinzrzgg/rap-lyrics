@@ -43,7 +43,7 @@ html:root { --ss-measure: 60ch; }
   --quiet: var(--text-quiet);
   --secondary: var(--text-quiet);
   --text-muted: var(--text-quiet);
-  --line: #86425a;
+  --line: #7a1840;
   --edge: var(--line);
   --accent-ink: var(--on-accent, #ffffff);
   --container: 1120px;
@@ -137,7 +137,7 @@ img { max-width: 100%; height: auto; display: block; }
 @media (min-width: 720px) { .site-footer .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
 .footer-group h3 { font-weight: 700; font-size: 1rem; color: var(--text); }
 .footer-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.footer-group a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; color: var(--text-quiet); text-decoration: none; }
+.footer-group a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 8px; color: var(--text-quiet); text-decoration: none; }
 .footer-group a:hover { color: var(--accent); text-decoration: underline; }
 .footer-smallprint {
   display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline;
@@ -211,7 +211,7 @@ ul.doc-points ul.doc-point-list {
 .page-figure { margin: 0; display: grid; gap: 8px; max-width: 100%; }
 .page-figure img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
 .page-figure figcaption { color: var(--quiet); font-size: .875rem; line-height: 1.45; }
-.page-figure figcaption a { color: var(--quiet); }
+.page-figure figcaption a { color: var(--text); font-weight: 700; }
 
 /* ---------- tool: verse generator ---------- */
 .vg {
@@ -332,7 +332,7 @@ ul.doc-points ul.doc-point-list {
   border: 2px solid var(--edge); border-radius: var(--radius-small);
   font: inherit; overflow-wrap: anywhere; max-height: 32vh; overflow-y: auto;
 }
-.link-quiet { background: none; border: 0; padding: 8px 0; min-height: 24px; color: var(--accent); text-decoration: underline; font: inherit; font-weight: 600; cursor: pointer; }
+.link-quiet { background: none; border: 0; padding: 8px 0; min-height: 24px; color: #401430; text-decoration: underline; font: inherit; font-weight: 600; cursor: pointer; }
 /* Per-bar copy: the bars read as plain text, so each line carries a small
    glyph button at its end that copies just that line (the dead-click fix). */
 .bar-copy {
@@ -360,7 +360,7 @@ ul.doc-points ul.doc-point-list {
 }
 .bar-edit-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .vg-edit-hint { color: var(--text-quiet); font-size: .85rem; margin: 0 0 6px; }
-.link-quiet:hover { color: #5e0f2c; }
+.link-quiet:hover { color: #2a1020; }
 .clean-note { display: block; margin-top: 8px; color: var(--text-quiet); font-size: .9rem; }
 .sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
 .btn-outline {
@@ -397,6 +397,14 @@ ul.doc-points ul.doc-point-list {
 /* Rhyme enders carry the family colour as a slanted cut (the double-pen
    motif); bars arrive one by one, a short rise per line. */
 .sheet { isolation: isolate; }
+/* Example/limitation cards: a surface tone step on the pink ground. */
+.style-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-group);
+}
+.style-card > :first-child { margin-top: 0; }
+.style-card > :last-child { margin-bottom: 0; }
 .sheet .rhyme { position: relative; z-index: 0; color: var(--text); font-style: normal; font-weight: 700; padding: 0 6px; }
 .sheet .rhyme::before { content: ""; position: absolute; inset: -1px -3px; background: var(--background); transform: skewX(-10deg); border-radius: 5px; z-index: -1; }
 .vg-result-live .bars li { animation: bar-in .28s ease-out both; }
@@ -405,7 +413,7 @@ ul.doc-points ul.doc-point-list {
 
 /* The last take stays reachable; the note folds the visitor's feedback into
    the next take. */
-.prev-verse { margin-top: 12px; color: var(--secondary); }
+.prev-verse { margin-top: 12px; color: var(--text); }
 .prev-verse summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
 .prev-verse .bars { margin-top: 8px; }
 .vg-change { margin-top: 14px; display: grid; gap: 6px; }
@@ -441,6 +449,17 @@ ul.doc-points ul.doc-point-list {
   color: var(--text-quiet);
 }
 
+/* Contact page: the form is the first task, with what-to-write beside it; the
+   reply email sits under the form where the eye lands. */
+.contact-grid { display: grid; gap: var(--space-group, 32px); align-items: start; margin-block-start: var(--space-related, 18px); }
+@media (min-width: 880px) {
+  .contact-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; }
+}
+.contact-email { margin: 16px 0 0; color: var(--text); font-size: .95rem; }
+.contact-email a { font-weight: 700; }
+.contact-aside h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.contact-aside ul { margin: 0; }
+
 /* Pricing: comparison table and FAQ read as scannable blocks */
 /* Pricing comparison table: every cell reads as its own (Free vs Pro) */
 .table-wrap { overflow-x: auto; }
@@ -461,7 +480,7 @@ ul.doc-points ul.doc-point-list {
 /* Pricing FAQ: two scannable columns on desktop, one on phones; a divider over each entry */
 dl.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-group, 24px); align-items: start; }
 dl.faq .faq-item { padding: 18px 0; }
-dl.faq dt { margin: 0 0 6px; font-weight: 700; color: var(--accent); }
+dl.faq dt { margin: 0 0 6px; font-weight: 700; color: var(--text); }
 dl.faq dd { margin: 0; max-width: 80ch; }
 /* Long answers read in one scannable column: two columns of a reading section
    leave each answer about 40 characters a line (too narrow to scan). */
@@ -470,22 +489,34 @@ dl.faq[data-one-col] dd { max-width: 60ch; }
 @media (max-width: 720px) { dl.faq { grid-template-columns: 1fr; } }
 
 /* hero intro: the comp puts heroText under the tool (.ss-hero-intro) */
-.home-intro { margin-top: 18px; color: var(--secondary); max-inline-size: var(--ss-measure); }
+.home-intro { margin-top: 18px; color: var(--text); max-inline-size: var(--ss-measure); }
+.home-intro a, .plans-intro a, .page-figure figcaption a { color: var(--text); font-weight: 700; }
 
 /* pricing: billing toggle, card grid, plan price figure */
-.billing-toggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-alt); margin: 0 0 24px; }
-.bt-btn { appearance: none; border: 0; background: transparent; color: var(--secondary); font: inherit; font-weight: 700; padding: 10px 22px; min-height: 44px; border-radius: 8px; cursor: pointer; }
-.bt-btn:hover { color: var(--text); }
-.bt-btn.bt-active { background: var(--accent); color: var(--accent-ink); }
-.billing-toggle-wrap[data-billing="month"] .plan-yearly { display: none; }
-.billing-toggle-wrap[data-billing="year"] .plan-monthly { display: none; }
-.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; align-items: stretch; margin: 0; padding: 0; }
+/* Each paid card's own monthly/yearly control: both views stay in the page's
+   HTML; the control only decides which one shows. The active side keeps the
+   accent fill (one primary hue through its states). */
+.plan-billing { display: flex; flex-direction: column; gap: 10px; }
+.plan-views { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-alt); align-self: flex-start; }
+.pv-btn { appearance: none; border: 0; background: transparent; color: var(--text-quiet); font: inherit; font-weight: 700; padding: 8px 18px; min-height: 44px; border-radius: 8px; cursor: pointer; }
+.pv-btn:hover { color: var(--text); }
+.pv-btn.pv-active { background: var(--accent); color: var(--accent-ink); }
+.pv-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.plan-view[hidden] { display: none; }
+.plan-cta-soon { cursor: not-allowed; }
+
+/* A tool page's quiet follow-ups under the intro (the approved secondary links). */
+.tool-ctas { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 8px 0 0; }
+.tool-ctas .link-quiet { min-height: 24px; }
+.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; align-items: stretch; margin: 0; padding: 0; }
 .plan-card p { max-width: 68ch; }
 .plans-heading { margin: 0 0 8px; }
-.plans-intro { margin: 0 0 20px; color: var(--secondary); }
+.plans-intro { margin: 0 0 20px; color: var(--text); }
 .plan-card { display: flex; flex-direction: column; gap: 10px; }
-.plan-card .plan-price { font-size: 2rem; font-weight: 800; color: var(--text); }
-.plan-card .plan-price .plan-was { margin-left: 8px; font-size: 1.1rem; font-weight: 600; color: var(--secondary); }
+.plan-card .plan-price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin: 0; }
+.plan-card .plan-figure { font-size: 2.1rem; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+.plan-card .plan-unit { font-size: 1rem; font-weight: 600; color: var(--text-quiet); }
+.plan-card .plan-price .plan-was { font-size: 1.1rem; font-weight: 600; color: var(--secondary); }
 /* prose links carry their own affordance (link-in-text-block) */
 main p a, main li a, main dd a, figcaption a { text-decoration: underline; text-underline-offset: 2px; }
 .vg[data-state="error"] #topic { border-color: #be0036; }
@@ -548,7 +579,7 @@ body .ss-faq { border-block-start: 0; gap: var(--space-s, 16px); }
 /* short label column (01–04 … after 16) keeps room for its words on one line */
 .rap-table th:first-child, .rap-table tbody td:first-child { min-width: 6.5em; }
 .rap-table caption { text-align: start; font-size: var(--step--1, .9rem); color: var(--text-quiet, var(--secondary, inherit)); padding-block-end: var(--space-3xs, 6px); }
-.rap-table th { text-align: start; font-size: var(--step--1, .9rem); color: var(--secondary, inherit); }
+.rap-table th { text-align: start; font-size: var(--step--1, .9rem); color: var(--text-quiet, inherit); }
 .rap-table th, .rap-table td { vertical-align: top; padding-block: var(--space-3xs, 6px); padding-inline-end: var(--space-s, 16px); }
 .rap-table tbody tr { border-block-end: 1px solid var(--line, color-mix(in srgb, currentColor 12%, transparent)); }
 .rap-flow { display: grid; gap: var(--space-2xs, 10px); }

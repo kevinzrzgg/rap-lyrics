@@ -1,64 +1,37 @@
 import type { PageContent, SiteConfig, Route } from "@/lib/content";
-import { Section, Closing } from "@/components/Layout";
+import { Section, Faq, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
 import PayCta from "@/components/site/PayCta";
-import BillingToggle from "@/components/site/BillingToggle";
-import OfferProof from "@/components/site/OfferProof";
+import PlanBillingViews from "@/components/site/PlanBillingViews";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
-type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
+type PlanItem = { title: string; body: string };
 
-/** The paid control names its plan and the contract's price. Sales are not
- * open yet, so the control stays an honest coming-soon button (PayCta); the
- * price it states is the pricing contract's own number — the current
- * contract sells no intro price and no credit pack, so none is named. */
-function planCtaLabel(plan: PlanItem, t: ReturnType<typeof uiStringsFor>): string {
-  if (plan.title.startsWith("Pro yearly")) return t.prCtaProYearly;
-  if (plan.title.startsWith("Studio")) return t.prCtaStudio;
-  return t.prCtaPro;
-}
+type PlanKind = "free" | "pro" | "studio" | "pack";
 
-/** The contract tier id this card's control buys — the checkout link must charge exactly this plan. */
-function planCtaId(plan: PlanItem): string {
-  if (plan.title.startsWith("Pro yearly")) return "pro-annual";
-  if (plan.title.startsWith("Studio")) return "studio";
+/** Which of the four kinds a card is, from the approved plan item's title. */
+function planKind(title: string): PlanKind {
+  const t = title.toLowerCase();
+  if (t.startsWith("free")) return "free";
+  if (t.startsWith("studio")) return "studio";
+  if (t.includes("credit") || t.includes("pack")) return "pack";
   return "pro";
 }
 
-/** A facts table from the content: first column reads as row labels, every other cell carries its column's name for the phone restack. */
-function FactsTableBlock({ table }: { table: FactsTable }) {
-  return (
-    <div className="table-wrap">
-      <table>
-        {table.caption ? <caption>{table.caption}</caption> : null}
-        <thead>
-          <tr>{table.columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>
-        </thead>
-        <tbody>
-          {table.rows.map((r, i) => (
-            <tr key={i}>
-              {r.cells.map((c, j) =>
-                j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j} data-label={table.columns[j] ?? ""}>{c}</td>
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 /**
- * /pricing/ — the contract's plans: Free on device, Pro monthly or yearly
- * behind one billing toggle (monthly default), Studio monthly-only. Free-first
- * launch: paid cards are honest "coming soon" controls, never checkout links;
- * the price each card shows is the contract's, with its billing period.
+ * /pricing/ — the contract's four plans side by side: Free on device, Pro and
+ * Studio each with their own monthly/yearly view, and the one-time credit
+ * pack. The large figure is what checkout charges for the view the visitor
+ * picked (backend/routes/pay.mjs PRICES: pro $8 a month, pro-annual $80 a
+ * year shown as its monthly equivalent, pack $3.99 once). Studio is
+ * displayed, not sold: the pricing contract gives it no checkout, so its
+ * control stays honestly disabled.
  */
 export default function PricingPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const plansSection = content.sections.find((s) => s.id === "plans");
   const t = uiStringsFor(config.language);
+  const billingLabels = { group: t.prPeriodGroup, month: t.prPeriodMonth, year: t.prPeriodYear };
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -68,46 +41,102 @@ export default function PricingPage({ content, config, route }: { content: PageC
             <>
               <h2 className="plans-heading">{plansSection.title}</h2>
               <p className="plans-intro">{plansSection.body}</p>
-              <BillingToggle>
+              <div className="plans-grid">
                 {(plansSection.items ?? []).map((raw) => {
-                  const plan = raw as PlanItem;
-                  const billingClass =
-                    plan.billing === "year"
-                      ? "plan-yearly"
-                      : plan.billing === "month" && plan.price !== "$0"
-                        ? "plan-monthly"
-                        : "plan-once";
-                  return (
-                    <article key={plan.title} className={`sheet plan-card ${billingClass}${plan.featured ? " plan-featured" : ""}`}>
-                      <h3>{plan.title}</h3>
-                      {plan.price ? (
+                  const item = raw as PlanItem;
+                  const kind = planKind(item.title);
+                  if (kind === "free") {
+                    return (
+                      <article key={item.title} className="sheet plan-card plan-free">
+                        <h3>{item.title}</h3>
                         <p className="plan-price">
-                          {plan.price}
-                          {plan.priceWas ? <s className="plan-was">{plan.priceWas}</s> : null}
+                          <span className="plan-figure">$0</span>
+                          <span className="plan-unit">unlimited</span>
                         </p>
-                      ) : null}
-                      {plan.priceNote ? <p className="plan-terms">{plan.priceNote}</p> : null}
-                      <RichText text={plan.body} />
-                      {plan.title === "Free" ? (
-                        <a className="btn btn-primary plan-cta" href="/">
+                        <RichText text={item.body} />
+                        <a className="btn btn-quiet plan-cta" href="/">
                           Open the generator
                         </a>
-                      ) : (
-                        <>
-                          {!plan.title.startsWith("Pro yearly") ? <OfferProof /> : null}
-                          <PayCta plan={planCtaId(plan)} label={planCtaLabel(plan, t)} note={false} />
-                        </>
-                      )}
+                      </article>
+                    );
+                  }
+                  if (kind === "pro") {
+                    return (
+                      <article key={item.title} className="sheet plan-card plan-featured">
+                        <h3>{item.title}</h3>
+                        <PlanBillingViews
+                          labels={billingLabels}
+                          monthly={
+                            <>
+                              <p className="plan-price">
+                                <span className="plan-figure">$8</span>
+                                <span className="plan-unit">/month</span>
+                              </p>
+                              <p className="plan-terms">Billed monthly</p>
+                              <PayCta plan="pro" label="Get Pro monthly" note={false} />
+                            </>
+                          }
+                          yearly={
+                            <>
+                              <p className="plan-price">
+                                <span className="plan-figure">$6.67</span>
+                                <span className="plan-unit">/month</span>
+                              </p>
+                              <p className="plan-terms">Billed $80 yearly, save 17%</p>
+                              <PayCta plan="pro-annual" label="Get Pro yearly" note={false} />
+                            </>
+                          }
+                        />
+                        <RichText text={item.body} />
+                      </article>
+                    );
+                  }
+                  if (kind === "studio") {
+                    return (
+                      <article key={item.title} className="sheet plan-card">
+                        <h3>{item.title}</h3>
+                        <PlanBillingViews
+                          labels={billingLabels}
+                          monthly={
+                            <>
+                              <p className="plan-terms">Billed monthly</p>
+                              <button type="button" className="btn plan-cta plan-cta-soon" disabled>
+                                Get Studio monthly
+                              </button>
+                            </>
+                          }
+                          yearly={
+                            <>
+                              <p className="plan-terms">Billed yearly</p>
+                              <button type="button" className="btn plan-cta plan-cta-soon" disabled>
+                                Get Studio yearly
+                              </button>
+                            </>
+                          }
+                        />
+                        <RichText text={item.body} />
+                      </article>
+                    );
+                  }
+                  return (
+                    <article key={item.title} className="sheet plan-card">
+                      <h3>{item.title}</h3>
+                      <p className="plan-price">
+                        <span className="plan-figure">$3.99</span>
+                        <span className="plan-unit">once</span>
+                      </p>
+                      <p className="plan-terms">140 cloud generations, never expire, no renewal</p>
+                      <PayCta plan="pack" label="Buy the credit pack" note={false} />
+                      <RichText text={item.body} />
                     </article>
                   );
                 })}
-              </BillingToggle>
+              </div>
               <p className="plans-manage">
                 <a className="link-quiet" href="/api/pay/portal" data-shipsite-billing-portal="true">
                   {t.prManage}
                 </a>
               </p>
-              <p className="plans-soon">{t.prSoon}</p>
             </>
           ) : null}
         </Section>
@@ -116,12 +145,28 @@ export default function PricingPage({ content, config, route }: { content: PageC
           if (section.table) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body} band={section.id === "comparison"}>
-                <FactsTableBlock table={section.table} />
-                {(section.table as FactsTable).lastCheckedAt ? (
+                <div className="table-wrap">
+                  <table>
+                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                    <thead>
+                      <tr>{section.table.columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((r, i) => (
+                        <tr key={i}>
+                          {r.cells.map((c, j) =>
+                            j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j} data-label={section.table?.columns[j] ?? ""}>{c}</td>
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {section.table.lastCheckedAt ? (
                   <p className="table-checked">
                     Checked{" "}
-                    <time dateTime={(section.table as FactsTable).lastCheckedAt}>
-                      {new Date(`${(section.table as FactsTable).lastCheckedAt}T00:00:00Z`).toLocaleDateString("en-GB", {
+                    <time dateTime={section.table.lastCheckedAt}>
+                      {new Date(`${section.table.lastCheckedAt}T00:00:00Z`).toLocaleDateString("en-GB", {
                         day: "numeric",
                         month: "long",
                         year: "numeric",
@@ -133,28 +178,24 @@ export default function PricingPage({ content, config, route }: { content: PageC
               </Section>
             );
           }
-          return <Section key={section.id} id={section.id} title={section.title} lead={section.body} />;
+          // The short verified trust note between the table and the questions;
+          // the questions section below keeps the page's #faq anchor.
+          return <Section key={section.id} id={section.id === "faq" ? "payments" : section.id} title={section.title} lead={section.body} />;
         })}
         {content.faq?.length ? (
           <Section id="faq" title="Pricing questions">
-            <div className="ss-scroll">
-              <table className="question-table" aria-labelledby="faq-title">
-                <tbody>
-                  {content.faq.map((f) => (
-                    <tr key={f.question}>
-                      <th scope="row">{f.question}</th>
-                      <td><RichText text={f.answer} /></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <Faq
+              items={content.faq.map((entry) => ({
+                question: entry.question,
+                answer: <RichText text={entry.answer} />,
+              }))}
+            />
           </Section>
         ) : null}
         <Closing
           id="start-free"
           title="Start on the free generator"
-          line="Every plan rides on the same verse engine. Try it first, upgrade only when the cloud lane matters."
+          line="Every plan rides on the same verse engine. Try it first, then open the cloud lane only when a full song matters."
           action={
             <a className="btn btn-primary" href="/">
               Open the generator

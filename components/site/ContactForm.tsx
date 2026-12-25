@@ -7,7 +7,7 @@ const ui = {
   emailPlaceholder: "you@example.com",
   messageLabel: "Message",
   messagePlaceholder: "What do you need — a question about a verse, a bug, a billing matter?",
-  send: "Send message",
+  send: "Send a message",
   sending: "Sending…",
   stored: "Message stored — the owner replies by email.",
   failed: "Could not store the message. Try again in a moment.",

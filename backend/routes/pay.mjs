@@ -7,29 +7,27 @@ function providerEnvironment(env) {
 
 const WAFFO_API_BASE = "https://api.waffo.ai";
 
-// The pricing contract (plan pricing.md): Free $0 on device; Pro $9.99 a month
-// (400 full-song generations); Pro yearly $89.99 (the same 400, save 25%
-// against twelve monthly payments); Studio $21.02 a month, monthly only
-// (1,200 generations, priced so the tier's gross margin stays at or above 50%
-// at the contract's provider cost). The contract sells no intro price and no
-// credit pack: these tiers are the only things checkout can charge, and the
-// ids here match the contract's tier ids exactly (pro, pro-annual, studio).
+// The pricing contract (plan pricing.md, public_sales true): Free $0 on
+// device; Pro $8 a month and $80 a year (590 cloud generations each); Credit
+// Pack $3.99 once for 140 generations that never expire. No Studio tier and
+// no intro price: these are the only things checkout can charge, and the ids
+// match the contract's tier ids exactly (pro, pro-annual, pack).
 const PRICES = {
   free: {
     id: "free", name: "Free", amount_usd: 0, period: "month",
     device_verses: "unlimited", cloud_generations_per_month: 0,
   },
   pro: {
-    id: "pro", name: "Pro", amount_usd: 9.99, period: "month",
-    cloud_generations_per_month: 400,
+    id: "pro", name: "Pro", amount_usd: 8, period: "month",
+    cloud_generations_per_month: 590,
   },
   "pro-annual": {
-    id: "pro-annual", name: "Pro yearly", amount_usd: 89.99, period: "year",
-    cloud_generations_per_month: 400,
+    id: "pro-annual", name: "Pro yearly", amount_usd: 80, period: "year",
+    cloud_generations_per_month: 590,
   },
-  studio: {
-    id: "studio", name: "Studio", amount_usd: 21.02, period: "month",
-    cloud_generations_per_month: 1200,
+  pack: {
+    id: "pack", name: "Credit Pack", amount_usd: 3.99, period: "once",
+    cloud_generations: 140, expires: false,
   },
 };
 
@@ -162,11 +160,16 @@ async function handlePay(request, env, ctx, pathname) {
     const { getUserFromSession } = await import("../session.mjs");
     const user = await getUserFromSession(env, request);
     const active = user && (!user.currentPeriodEnd || Date.parse(user.currentPeriodEnd) > Date.now());
-    const plan = active && ["pro", "pro-annual", "studio"].includes(user.tier) ? user.tier : "free";
+    const plan = active && ["pro", "pro-annual", "pack"].includes(user.tier) ? user.tier : "free";
     const paid = plan !== "free";
-    const limits = paid
-      ? { metered_units_per_month: plan === "studio" ? 1200 : 400, song_sections: "verses + hook + bridge" }
-      : { metered_units_per_month: 0, verse_bars: 16, song_sections: "verse + hook" };
+    // Contract entitlements (pricing.md): Pro 590 cloud generations a month,
+    // the credit pack 140 uses that never expire, Free 0 cloud generations
+    // and an on-device verse of 16 bars plus a hook.
+    const limits = plan === "pro" || plan === "pro-annual"
+      ? { metered_units_per_month: 590, song_sections: "verses + hook + bridge" }
+      : plan === "pack"
+        ? { metered_units: 140, expires: false, song_sections: "verses + hook + bridge" }
+        : { metered_units_per_month: 0, verse_bars: 16, song_sections: "verse + hook" };
     return json({ paid, plan, limits, used: {} });
   }
 
@@ -186,7 +189,7 @@ async function handlePay(request, env, ctx, pathname) {
     if (!salesOpen(env)) {
       const page = humanPage(
         "Paid plans are not on sale yet",
-        "The on-device verse writer is free and needs no account. Pro and Studio open soon — the pricing page will say when.",
+        "The on-device verse writer is free and needs no account. Pro is $8 a month or $80 a year, and a credit pack is $3.99 for 140 cloud generations.",
         200,
       );
       return isBrowserNav(request) ? page : json({ error: "sales_closed" }, 503);
@@ -276,7 +279,7 @@ async function handlePay(request, env, ctx, pathname) {
     if (!salesOpen(env)) {
       const page = humanPage(
         "Nothing to manage yet",
-        "Paid plans are not on sale yet, so there is no plan to manage or cancel — and nothing was ever charged. The on-device verse writer is free today; the pricing page will say when Pro and Studio open.",
+        "There is no active plan on this account to manage or cancel. Pro is $8 a month or $80 a year. The on-device verse writer stays free.",
         200,
       );
       return isBrowserNav(request) ? page : json({ error: "sales_closed" }, 503);
@@ -284,12 +287,17 @@ async function handlePay(request, env, ctx, pathname) {
     const { getUserFromSession } = await import("../session.mjs");
     const user = await getUserFromSession(env, request).catch(() => null);
     if (!user) {
-      const page = humanPage(
-        "Sign in first",
-        "Sign in from the site header with Google, then choose “Manage or cancel your plan” on the pricing page again.",
-        200,
-      );
-      return isBrowserNav(request) ? page : json({ error: "sign_in_required" }, 401);
+      // Same resume flow as checkout: sign in with Google, then land straight
+      // back on this exact manage address with the session in place — the
+      // visitor reaches the destination they chose, not a dead end.
+      if (isBrowserNav(request)) {
+        const { googleReady } = await import("./auth.mjs");
+        if (await googleReady(env)) {
+          return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`, request.url).toString(), 302);
+        }
+        return Response.redirect(new URL("/?sign_in=unavailable", request.url).toString(), 302);
+      }
+      return json({ error: "sign_in_required" }, 401);
     }
     const tierId = String(user.tier ?? "free");
     const tierName = PRICES[tierId]?.name ?? "Free";
