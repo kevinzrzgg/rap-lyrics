@@ -6,14 +6,14 @@
   "ctas": [
     {
       "label": "Start Pro",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro",
       "primary": true,
       "action": "checkout",
       "product": "pro"
     },
     {
       "label": "Start Pro yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro-annual",
       "primary": false,
       "action": "checkout",
       "product": "pro-annual"
