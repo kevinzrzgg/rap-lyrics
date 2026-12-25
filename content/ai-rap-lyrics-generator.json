@@ -1,0 +1,67 @@
+{
+  "title": "AI Rap Lyrics Generator – Free, On-Device, No Sign-Up",
+  "description": "Turn any topic into a 16-bar rap verse with a hook. Free AI rap lyrics generator that runs on your own device — clean mode default, no sign-up, no daily limit.",
+  "h1": "AI Rap Lyrics Generator: A 16-Bar Verse With a Hook, Free on Your Device",
+  "heroText": "Type a topic and get a 16-bar verse with a hook — free, online, on your own device, no sign-up, no daily limit. The generator is on this page, ready to run.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "The job, done right here",
+      "body": "You searched for an AI rap lyrics generator because you have a topic and you want bars. This page does exactly that: type a topic, tap **Generate lyrics**, and the tool hands you a 16-bar verse with a hook. It is free, it runs on your own device, and there is no sign-up and no daily limit standing between you and the output. You don't have to take the paragraph's word for it — the working generator sits just below, and one tap proves the promise."
+    },
+    {
+      "id": "tool",
+      "title": "The generator, on this page",
+      "body": "This is the working tool, not a screenshot of one. Tap the example topic **“last bus home”** to fill the input, keep the preset style, and press **Generate lyrics**. Your verse appears on screen; copy it or download it as a text file, and both give you the same watermark-free words. If the first take isn't quite yours, regenerate — the previous verse stays on screen so you can lift the best lines from each draft."
+    },
+    {
+      "id": "how-it-works",
+      "title": "Four steps, all in your browser",
+      "body": "The controls are the same ones you'll find on the home generator, because this is that generator. Here is the whole workflow, top to bottom.",
+      "items": [
+        {
+          "title": "1. Give it a topic",
+          "body": "One line is enough: a place, a person, a moment. “Last bus home” gives the model somewhere to stand; “success” sends it in every direction at once."
+        },
+        {
+          "title": "2. Choose a style and a mood",
+          "body": "Old school, boom bap, trap, drill or freestyle, plus the mood your narrator carries. The style shapes the rhyme patterns and how the syllables are counted out."
+        },
+        {
+          "title": "3. Clean mode",
+          "body": "It is on by default, so results come back classroom-safe. Switch it off only if you want the unfiltered draft."
+        },
+        {
+          "title": "4. Generate lyrics",
+          "body": "One button. Everything happens in the browser while you watch the bars appear."
+        }
+      ]
+    },
+    {
+      "id": "inside-the-verse",
+      "title": "What you get back",
+      "body": "Every run returns a hook plus the bars: punchlines, multisyllabic rhymes and syllable counts shaped to the style you picked — trap lines land shorter, boom bap lines stretch. Treat the output as a first draft to edit rather than a finished record. The tool's job is to hand you something better than a blank page within moments of typing."
+    },
+    {
+      "id": "limits",
+      "title": "Where the free version ends",
+      "body": "The on-device model is free because it runs on your hardware, so quality depends on your device. The first run downloads a small model, so that one takes longer than the rest. Speed is not promised — a strong draft can be worth the wait, but if you want fast, higher-quality generation every time, the paid cloud model does that, and [/pricing/](/pricing/) has the details. There is no beat and no recording here either: words only, fitted to whatever tempo you bring.\n\nTwo ways to go deeper from this page. If you'd rather judge a finished draft before generating your own, the [AI rap lyrics guide](/ai-rap-lyrics/) walks through a full worked example with rewriting tips. And if you want to practice spitting instead of writing, the [freestyle rap generator](/freestyle-rap-generator/) drills you line by line."
+    },
+    {
+      "id": "hand-back",
+      "title": "Your topic is one tap away",
+      "body": "The example topic is still sitting in the input above. Replace it with yours, leave clean mode as it is, and press **Generate lyrics** — your first verse is one tap away."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the hook count toward the 16 bars?",
+      "answer": "No. The verse has sixteen lines of its own; the hook sits outside them, before and after."
+    },
+    {
+      "question": "Can I generate the same verse twice?",
+      "answer": "No — every run is a fresh take. If a draft is close to what you want, edit its lines rather than regenerating and hoping the same bars come back."
+    }
+  ]
+}

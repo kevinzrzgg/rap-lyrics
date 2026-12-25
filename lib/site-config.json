@@ -191,6 +191,17 @@
       "navLabel": "AI rap lyrics example",
       "lastModified": "2026-12-25",
       "canonical": "/ai-rap-lyrics/"
+    },
+    {
+      "path": "/ai-rap-lyrics-generator/",
+      "contentKey": "ai-rap-lyrics-generator",
+      "role": "landing_variant",
+      "title": "AI Rap Lyrics Generator – Free, On-Device, No Sign-Up",
+      "description": "Turn any topic into a 16-bar rap verse with a hook. Free AI rap lyrics generator that runs on your own device — clean mode default, no sign-up, no daily limit.",
+      "index": true,
+      "navLabel": "AI Rap Lyrics Generator",
+      "lastModified": "2026-12-25",
+      "canonical": "/ai-rap-lyrics-generator/"
     }
   ],
   "nav": [
@@ -205,6 +216,10 @@
     {
       "label": "AI rap lyrics example",
       "href": "/ai-rap-lyrics/"
+    },
+    {
+      "label": "AI Rap Lyrics Generator",
+      "href": "/ai-rap-lyrics-generator/"
     },
     {
       "label": "Contact",
@@ -829,6 +844,10 @@
         {
           "label": "Rap song generator",
           "href": "/rap-song-lyrics-generator/"
+        },
+        {
+          "label": "AI Rap Lyrics Generator",
+          "href": "/ai-rap-lyrics-generator/"
         },
         {
           "label": "Pricing",

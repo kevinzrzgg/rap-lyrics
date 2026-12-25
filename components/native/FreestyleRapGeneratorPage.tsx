@@ -232,6 +232,9 @@ export default function FreestyleRapGeneratorPage({ content, config, route }: { 
               <a className="link-quiet" href="/ai-rap-lyrics/">
                 Want to see a full generated verse judged first? The AI rap lyrics guide marks a real 16-bar draft and rewrites its weak bars in place.
               </a>
+              <a className="link-quiet" href="/ai-rap-lyrics-generator/">
+                Rather write than drill? The AI rap lyrics generator turns one topic into a 16-bar verse with a hook, free on your device.
+              </a>
               <a className="link-quiet" href="/rap-song-lyrics-generator/">
                 Need a whole song? The rap song lyrics generator writes verses, hook and bridge from the same topic line.
               </a>

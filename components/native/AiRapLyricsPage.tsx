@@ -41,6 +41,9 @@ export default function AiRapLyricsPage({ content, config, route }: { content: P
                     <a className="btn btn-primary" href={primaryCta.href}>
                       {primaryCta.label}
                     </a>
+                    <a className="link-quiet" href="/ai-rap-lyrics-generator/">
+                      Ready for your own bars instead of this worked example? The AI rap lyrics generator writes a 16-bar verse with a hook from your topic, free on your device.
+                    </a>
                   </p>
                 ) : null}
               </Section>
