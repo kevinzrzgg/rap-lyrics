@@ -1,171 +1,206 @@
 {
-  "title": "Rap Lyrics Generator Pricing – $9.99 Pro, Free on Device",
-  "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, or $89.99 a year, and Studio is $21.02 a month for 1,200 generations. Secure hosted checkout, cancel anytime.",
-  "h1": "Rap Lyrics generator pricing",
-  "heroText": "Rap Lyrics pricing is simple: the verse on your device is free, no sign-up and no daily limit, and Pro is for writers who want the whole song, written faster and with tighter rhymes.",
+  "title": "Rap Lyrics Pricing: Free, Pro, Studio, Credit Pack",
+  "description": "Rap Lyrics pricing: free on-device verses, Pro at $8 a month or $80 a year, Studio, and a $3.99 credit pack of 140 cloud generations. Cancel anytime.",
+  "h1": "Rap Lyrics pricing",
+  "heroText": "These plans are for writers who already draft a verse on their own device and want a full song from a stronger cloud model. Free stays on the device. Cloud generations are sold, never given away.",
   "ctas": [
     {
-      "label": "Start Pro",
+      "label": "Get Pro monthly",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
-      "product": "pro"
+      "product": "pro",
+      "provider": "stripe"
     },
     {
-      "label": "Start Pro yearly",
+      "label": "Get Pro yearly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "pro-annual"
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the credit pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "credit-pack",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Each card says exactly what you get. The big figure is what you pay first.",
+      "body": "Each paid card has its own monthly and yearly view. The large figure is what you pay today. The credit pack has no toggle.",
       "items": [
         {
           "title": "Free",
-          "billing": "once",
-          "price": "$0",
-          "priceNote": "free forever, nothing to cancel",
-          "body": "Write one 16-bar verse with a hook from your topic, style and mood. Clean mode on by default. Edit, regenerate, copy and download, no watermark, no sign-in. Runs on your own device; the time it takes is shown as it works."
+          "body": "$0. A 16-bar verse with a hook, written on your own device. No sign-in and no daily count. Cloud generations are not included."
         },
         {
-          "title": "Pro – Recommended",
-          "billing": "month",
-          "price": "$9.99",
-          "priceNote": "a month, cancel anytime",
-          "featured": true,
-          "body": "A full song in seconds: verses, hook and bridge written by a stronger cloud model. Tighter rhymes and a steadier flow than the on-device writer. Clean mode holds on every generation. Priority generation, first in line. 400 full-song generations a month. Edit and regenerate keep your previous version."
-        },
-        {
-          "title": "Pro yearly",
-          "billing": "year",
-          "price": "$7.50",
-          "priceWas": "$9.99",
-          "priceNote": "a month when billed yearly — $89.99 a year, save 25%",
-          "body": "Everything in Pro, billed once a year. Cancel anytime, keep access to the end of the period."
+          "title": "Pro",
+          "body": "Pro is $8 a month for 590 cloud generations a month on a stronger cloud model. The yearly view shows $6.67 a month, billed $80 yearly, save 17%. Cancel anytime."
         },
         {
           "title": "Studio",
-          "billing": "month",
-          "price": "$21.02",
-          "priceNote": "a month, monthly only",
-          "body": "Everything in Pro, three times the volume: 1,200 full-song generations a month. Spread over a 30-day month, that is 40 full songs a day — three times what the Pro allowance covers."
+          "body": "Studio is the larger monthly allowance, billed monthly or yearly, for writers finishing several songs a week. Cancel anytime. The price is the one checkout shows for the view you pick."
+        },
+        {
+          "title": "Credit pack",
+          "body": "Credit pack is $3.99 once for 140 cloud generations. No renewal. Those generations never expire, and the pack does not require Pro or Studio."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates them",
-      "body": "The differences, row by row.",
+      "title": "What separates the plans",
+      "body": "Prices sit on the cards. These rows are the differences a buyer uses to choose.",
       "table": {
-        "caption": "Free vs Pro",
+        "caption": "Plan differences",
         "columns": [
-          "Feature",
+          "What changes",
           "Free",
-          "Pro"
+          "Pro",
+          "Studio",
+          "Credit pack"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$9.99 a month"
-            ],
-            "status": "working",
-            "recordKey": "cmp-price",
-            "observedAt": "2026-12-06"
-          },
-          {
-            "cells": [
-              "Output",
-              "One 16-bar verse with a hook",
-              "A full song: verses, hook and bridge"
-            ],
-            "status": "working",
-            "recordKey": "cmp-output",
-            "observedAt": "2026-12-06"
-          },
-          {
-            "cells": [
-              "Writer",
-              "On your own device",
+              "Where it is written",
+              "On your device",
+              "A stronger cloud model",
+              "A stronger cloud model",
               "A stronger cloud model"
             ],
             "status": "working",
-            "recordKey": "cmp-writer",
-            "observedAt": "2026-12-06"
+            "recordKey": "where-it-runs",
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://raplyrics.org/pricing/"
           },
           {
             "cells": [
-              "Monthly allowance",
-              "No daily limit on device-written verses",
-              "400 full-song generations"
+              "What comes back",
+              "One verse and a hook",
+              "Verse, hook and bridge",
+              "Verse, hook and bridge",
+              "Verse, hook and bridge"
             ],
             "status": "working",
-            "recordKey": "cmp-allowance",
-            "observedAt": "2026-12-06"
+            "recordKey": "output",
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://raplyrics.org/pricing/"
           },
           {
             "cells": [
-              "Clean mode",
-              "On by default",
-              "Holds on every generation"
+              "How the allowance works",
+              "No count on device verses",
+              "Resets each month",
+              "Resets each month",
+              "Never expires"
             ],
             "status": "working",
-            "recordKey": "cmp-clean",
-            "observedAt": "2026-12-06"
+            "recordKey": "allowance-shape",
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://raplyrics.org/pricing/"
           },
           {
             "cells": [
-              "Cancel",
+              "How you pay",
               "Nothing to cancel",
-              "Cancel anytime"
+              "Monthly or yearly",
+              "Monthly or yearly",
+              "One payment"
             ],
             "status": "working",
-            "recordKey": "cmp-cancel",
-            "observedAt": "2026-12-06"
+            "recordKey": "billing",
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://raplyrics.org/pricing/"
+          },
+          {
+            "cells": [
+              "Account",
+              "None",
+              "Created when you buy",
+              "Created when you buy",
+              "Created when you buy"
+            ],
+            "status": "working",
+            "recordKey": "account",
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://raplyrics.org/pricing/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-25"
       }
+    },
+    {
+      "id": "faq",
+      "title": "Verified payment methods",
+      "body": "Card checkout is handled by Stripe."
     }
   ],
   "faq": [
     {
-      "question": "How does billing work, and how do I cancel?",
-      "answer": "Pro renews automatically at the price you signed up at. Cancel anytime and you keep access to the end of the period you paid for. Cancellation happens in your account, or by message through the contact form."
+      "question": "Does the monthly plan renew at the price on the card?",
+      "answer": "Yes. It renews at that price until you cancel. The yearly view is a separate charge once a year, not a discount on the first month."
     },
     {
-      "question": "What is refundable?",
-      "answer": "If a charge went wrong (billed after cancelling, charged twice), write through the contact form with your receipt and it will be put right. Used generations are not refundable on request."
-    },
-    {
-      "question": "What counts as one generation?",
-      "answer": "One full-song output from the cloud model counts as one. The count resets at the start of each billing period."
+      "question": "Do unused generations roll over?",
+      "answer": "Pro and Studio allowances reset at the start of the next paid period and do not roll over. Credit pack generations stay until you use them."
     },
     {
       "question": "Are taxes included?",
-      "answer": "Prices are in USD. If tax applies where you are, checkout shows it before you pay anything."
+      "answer": "Listed prices are in US dollars before tax. If tax applies where you live, checkout shows it before you confirm."
     },
     {
-      "question": "Do my free verses use the Pro allowance?",
-      "answer": "No. Verses written on your own device never touch the allowance, and they stay free either way. See the [terms of service](/terms/)."
+      "question": "How do I cancel, and what is refunded?",
+      "answer": "Cancel in your account and you keep generations already paid for until that period ends. A charge after you cancelled, or a charge made twice, is put right. Write through the contact form with the receipt. Used generations are not refunded on request."
+    },
+    {
+      "question": "What counts as one generation?",
+      "answer": "One full-song result from the cloud model. Editing a line of a verse written on your device does not use a generation."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Rap Lyrics Pro",
-        "description": "Full rap songs written on a stronger cloud model, first in line, 400 generations a month.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Rap Lyrics"
+        "@type": "WebPage",
+        "@id": "https://raplyrics.org/pricing/#webpage",
+        "url": "https://raplyrics.org/pricing/",
+        "name": "Rap Lyrics pricing",
+        "isPartOf": {
+          "@id": "https://raplyrics.org/#website"
         },
+        "about": {
+          "@id": "https://raplyrics.org/#app"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://raplyrics.org/#app",
+        "name": "Rap Lyrics",
+        "applicationCategory": "WritingApplication",
+        "operatingSystem": "Web",
         "offers": [
           {
             "@type": "Offer",
@@ -176,51 +211,48 @@
           {
             "@type": "Offer",
             "name": "Pro",
-            "price": "9.99",
+            "price": "8",
             "priceCurrency": "USD",
-            "description": "per month"
+            "description": "Per month, 590 cloud generations"
           },
           {
             "@type": "Offer",
             "name": "Pro yearly",
-            "price": "89.99",
+            "price": "80",
             "priceCurrency": "USD",
-            "description": "per year"
+            "description": "Billed yearly, 590 cloud generations a month"
           },
           {
             "@type": "Offer",
-            "name": "Studio",
-            "price": "21.02",
+            "name": "Credit pack",
+            "price": "3.99",
             "priceCurrency": "USD",
-            "description": "per month"
+            "description": "One-time, 140 generations that never expire"
           }
-        ]
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Rap Lyrics",
+          "url": "https://raplyrics.org/"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does billing work, and how do I cancel?",
+            "name": "Does the monthly plan renew at the price on the card?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro renews automatically. Cancel anytime and you keep access to the end of the period you paid for."
+              "text": "Yes. It renews at that price until you cancel. The yearly view is a separate charge once a year, not a discount on the first month."
             }
           },
           {
             "@type": "Question",
-            "name": "What is refundable?",
+            "name": "Do unused generations roll over?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Billing errors are put right through the contact form with your receipt. Used generations are not refundable on request."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What counts as one generation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One full-song output from the cloud model. The count resets at the start of each billing period."
+              "text": "Pro and Studio allowances reset at the start of the next paid period and do not roll over. Credit pack generations stay until you use them."
             }
           },
           {
@@ -228,25 +260,24 @@
             "name": "Are taxes included?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Prices are in USD. Any tax is shown at checkout before you pay."
+              "text": "Listed prices are in US dollars before tax. If tax applies where you live, checkout shows it before you confirm."
             }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://raplyrics.org/"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Pricing",
-            "item": "https://raplyrics.org/pricing/"
+            "@type": "Question",
+            "name": "How do I cancel, and what is refunded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel in your account and you keep generations already paid for until that period ends. A charge after you cancelled, or a charge made twice, is put right. Write through the contact form with the receipt. Used generations are not refunded on request."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as one generation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One full-song result from the cloud model. Editing a line of a verse written on your device does not use a generation."
+            }
           }
         ]
       }

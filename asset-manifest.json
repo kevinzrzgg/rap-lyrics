@@ -8,12 +8,11 @@
     "/images/studio-practice.jpg",
     "/images/vision-manifest.json",
     "/images/writers-desk.jpg",
-    "/images/entities/cmp-price.svg",
-    "/images/entities/cmp-output.svg",
-    "/images/entities/cmp-writer.svg",
-    "/images/entities/cmp-allowance.svg",
-    "/images/entities/cmp-clean.svg",
-    "/images/entities/cmp-cancel.svg"
+    "/images/entities/where-it-runs.svg",
+    "/images/entities/output.svg",
+    "/images/entities/allowance-shape.svg",
+    "/images/entities/billing.svg",
+    "/images/entities/account.svg"
   ],
   "missing": []
 }

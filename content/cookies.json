@@ -1,0 +1,129 @@
+{
+  "title": "Rap Lyrics: Cookie Policy",
+  "description": "How Rap Lyrics uses cookies for Google sign-in and Stripe checkout, and what blocking those cookies does to a session.",
+  "h1": "Cookies",
+  "heroText": "Rap Lyrics uses cookies so a Google sign-in and a Stripe checkout can continue from one page to the next.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    },
+    {
+      "label": "Ask about a cookie",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-sets",
+      "title": "Who sets these cookies",
+      "body": "Rap Lyrics is an independent site run by its owner. It is not affiliated with Stripe or Google; those names mark who handles payment and sign-in."
+    },
+    {
+      "id": "cookie-kinds",
+      "title": "What the cookies do",
+      "body": "A session cookie keeps you signed in with Google. Stripe may set cookies on its checkout step while a charge is confirmed.",
+      "items": [
+        {
+          "title": "Signed-in generation",
+          "body": "With the session cookie, a cloud generation can be counted against the plan you already bought."
+        },
+        {
+          "title": "Payment step",
+          "body": "Stripe cookies stay on the payment step. They are not a copy of your lines."
+        }
+      ]
+    },
+    {
+      "id": "where-it-runs",
+      "title": "Requests are not cookies",
+      "body": "The free result is made on your device, and that file is never uploaded. Each cloud generation sends your input to the site's server.",
+      "items": [
+        {
+          "title": "Free use",
+          "body": "Free use needs no sign-in and no count."
+        },
+        {
+          "title": "No free cloud",
+          "body": "No cloud generations are free."
+        }
+      ]
+    },
+    {
+      "id": "blocking",
+      "title": "Blocking cookies",
+      "body": "You can block or delete cookies in your browser. Blocking the session cookie signs you out of Rap Lyrics.",
+      "items": [
+        {
+          "title": "Allowance stays",
+          "body": "Signing out does not erase a paid allowance. Sign in again with the same account to use what you already bought."
+        },
+        {
+          "title": "Related pages",
+          "body": "Plan charges are on the [pricing page](/pricing/). Personal data is in the [privacy policy](/privacy/). The agreement is in the [terms of service](/terms/)."
+        }
+      ]
+    },
+    {
+      "id": "cookie-message",
+      "title": "If a cookie looks wrong",
+      "body": "Write through the [contact form](/contact/) with the browser name and what you expected to stay signed in. This page cannot see your browser's blocked-cookie list."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Rap Lyrics sell my topic to advertisers?",
+      "answer": "No. Rap Lyrics does not sell personal information, and it does not set its own advertising cookies."
+    },
+    {
+      "question": "Will a cookie store my verse?",
+      "answer": "No. Cookies on this site are for the session and the payment step. They are not a copy of your lines."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://raplyrics.org/cookies/",
+        "url": "https://raplyrics.org/cookies/",
+        "name": "Cookies",
+        "description": "How Rap Lyrics uses cookies for Google sign-in and Stripe checkout, and what blocking those cookies does to a session.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Rap Lyrics",
+          "url": "https://raplyrics.org/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Rap Lyrics",
+          "url": "https://raplyrics.org/"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Rap Lyrics sell my topic to advertisers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Rap Lyrics does not sell personal information, and it does not set its own advertising cookies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will a cookie store my verse?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cookies on this site are for the session and the payment step. They are not a copy of your lines."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

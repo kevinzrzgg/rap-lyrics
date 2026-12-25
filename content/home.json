@@ -1,16 +1,16 @@
 {
-  "title": "Rap Lyrics Generator – Free, Clean, No Sign-Up | Raplyrics.org",
-  "description": "Type a topic, get a 16-bar verse with a hook. Free rap lyrics generator on your own device: clean mode by default, no sign-up, no daily limit — edit, copy, download.",
+  "title": "Rap Lyrics: Free Rap Lyrics Generator for a Verse",
+  "description": "Write rap lyrics free on your device. A rap lyrics generator turns one topic into a titled verse, a hook, and lines you can edit, copy, and download.",
   "h1": "Rap Lyrics Generator",
-  "heroText": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download. This free rap lyrics generator runs entirely on your own device: no sign-up, no daily limit, no watermark. Clean mode is on by default and filters most explicit language.",
+  "heroText": "Type a topic, pick a style and a mood, and get a titled verse with a hook you can edit. Rap Lyrics writes that verse on your phone or computer, with no sign-in and no daily count. A clean version is the default. For a short set to recite, use the [freestyle rap generator](/freestyle-rap-generator/).",
   "ctas": [
     {
-      "label": "Write a verse now",
-      "href": "/",
+      "label": "Write a verse",
+      "href": "/#tool",
       "primary": true
     },
     {
-      "label": "See the Pro plan",
+      "label": "See plans",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,156 +18,181 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Everything happens in your browser. Four steps, start to finish.",
+      "title": "How this rap lyrics generator works",
+      "body": "Four choices become one verse you can rewrite. The free result is made on your device, and that file is never uploaded.",
       "steps": [
         {
-          "title": "Give the topic",
-          "body": "One line is enough: a feeling, a day, a story. The writer turns it into bars that stay on your subject."
+          "title": "Name the topic",
+          "body": "One sentence is enough: a place, a person, or a moment. A scene beats a vague mood word."
         },
         {
-          "title": "Choose style and mood",
-          "body": "Old school, boom bap, trap, drill or freestyle, then set the mood from laid-back to aggressive."
+          "title": "Pick style and mood",
+          "body": "Style sets the lane, such as boom bap. Mood sets the tone. Clean mode is on unless you turn it off."
         },
         {
-          "title": "Choose your language setting",
-          "body": "Turn off clean mode if you want freer wordplay. Then select Generate lyrics."
+          "title": "Read the verse",
+          "body": "You get a title, a hook, and lines with end-rhyme marks. The [Poetry Foundation](https://www.poetryfoundation.org/learn/glossary-terms/rhyme) calls end rhyme the rhyming of a line's final syllables."
         },
         {
-          "title": "Edit and take it",
-          "body": "Rewrite any bar, regenerate the whole verse, then copy it or download it as text. No watermark, no account."
+          "title": "Edit, copy, download",
+          "body": "Change any line, then copy or download the text. A stronger cloud model is sold on the [plans page](/pricing/), and only that path sends your input to the site's server."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/writers-desk.jpg",
+        "alt": "A desk with a laptop, coffee, and a notebook",
+        "credit": "azra melek via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/cozy-workspace-with-laptop-coffee-and-notebook-36010276/"
+      }
     },
     {
       "id": "examples",
-      "title": "What it can write",
-      "body": "The writer knows the craft the way you talk about it. Name the sound and the tools of the trade, and it shapes the verse around them.",
+      "title": "Two verses from one topic",
+      "body": "These sample bars show what the tool returns. They are practice lines, not songs by a named artist.",
       "items": [
         {
-          "title": "Boom bap and old school",
-          "body": "Swinging cadences and multisyllabic rhymes that fit the classic drum-break sound."
+          "title": "Verse: night bus",
+          "body": "Title: Last Seat. Hook: I ride the night bus home, no one asks my name. Line: Streetlights stutter on the glass, I count the stops the same. The end-rhyme mark pairs name with same. That hook has eleven syllables."
         },
         {
-          "title": "Trap and drill",
-          "body": "Hard-hitting patterns with tight syllable counts that ride a modern beat."
+          "title": "Hook: clean boom bap",
+          "body": "Title: Corner Light. Hook: Keep the corner light on, I am walking it back. Clean version drops the curse and keeps the rhyme. Boom bap stays in the pocket: short punchlines, one image per bar, no extra story."
         },
         {
-          "title": "Freestyle practice",
-          "body": "Short punchy bars to riff over when you are training your flow."
-        },
-        {
-          "title": "Wordplay and punchlines",
-          "body": "Double meanings, setups and punchlines counted out so lines land on the beat."
+          "title": "What you keep",
+          "body": "The bar you keep is the one you rewrote. Punchlines land harder after you swap the last word for a tighter rhyme and cut a filler syllable."
         }
       ]
     },
     {
       "id": "limitations",
-      "title": "What to know before you use it",
-      "body": "Honest limits, so you know what you are holding.",
+      "title": "What this tool does not do",
+      "body": "Rap Lyrics writes new bars from a topic. It is not a lyrics database, and it does not claim a result will suit every room.",
       "items": [
         {
-          "title": "Check the verse before sharing",
-          "body": "For classroom or family use, read through the verse and edit any lines that don’t suit your audience."
+          "title": "No song lookup",
+          "body": "This page does not fetch published lyrics, explain a song, or name an artist as if the words were theirs. You bring a topic; the verse is new."
         },
         {
-          "title": "AI-generated words",
-          "body": "The output is written by an AI model and may resemble other results. Check it before releasing a track commercially."
+          "title": "Not a guarantee",
+          "body": "A clean choice is a filter, not a promise that every line will suit a classroom. Read the verse before you share it."
         },
         {
-          "title": "Written on your device",
-          "body": "Nothing uploads and nothing to download: the verse is written by the engine on the machine you are using, so it arrives in seconds, even on a phone. That also sets this rap lyrics generator apart from cloud ones, which send every prompt to a server and queue it there."
+          "title": "Copyright stays with the owner",
+          "body": "Changing someone else's words does not make them yours. The [U.S. Copyright Office](https://www.copyright.gov/help/faq/faq-fairuse.html) says only the owner may authorize a new version, no matter how much you change it."
         },
         {
-          "title": "No beats or recording",
-          "body": "This site writes words only. Making beats or recording vocals is a different job we do not take on here."
+          "title": "No beat or recording",
+          "body": "You leave with text: a title, a hook, and lines. There is no instrumental, no sung demo, and no score for how the bars sound."
         }
       ]
     },
     {
-      "id": "go-pro",
-      "title": "Need the whole song?",
-      "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model. The details are on the [Pro pricing](/pricing/) page. The free rap lyrics generator stays free either way: no account, no daily limit, and the same engine writing on your device."
+      "id": "faq",
+      "title": "Questions before you write",
+      "body": "Short answers for the questions the sections above do not cover."
     }
   ],
   "faq": [
     {
-      "question": "Does anything I type get uploaded?",
-      "answer": "No. Your topic, style and mood stay in your browser, and the verse is written on your own device. Nothing is sent to a server. The [privacy policy](/privacy/) lists the few things a paid account does store."
+      "question": "Can I use a famous line?",
+      "answer": "Do not paste published lyrics into the topic. The [U.S. Copyright Office](https://www.copyright.gov/help/faq/faq-fairuse.html) says only the copyright owner may authorize a new version of a work, no matter how much you change it. Write from your own topic."
     },
     {
-      "question": "Can I use the lyrics commercially?",
-      "answer": "The words are yours to edit and use, but they are AI-generated and may resemble other results. Review them carefully before releasing a track, and see the [terms of service](/terms/) for the details."
+      "question": "Why is the free verse slower on a phone?",
+      "answer": "The free verse is built on the phone you are holding, so a smaller phone takes longer than a laptop. Paid plans use a stronger cloud model. Plan prices and monthly allowances are on the [plans page](/pricing/)."
     },
     {
-      "question": "How old do I have to be to use it?",
-      "answer": "At least 13. The site does not knowingly collect anything from children under 13, and accounts on the paid plan are not offered to them."
+      "question": "What if a line looks wrong?",
+      "answer": "Edit the line in place, or write through the [contact form](/contact/) with the topic, the style, the line you got, and the line you expected. Rap Lyrics does not restore a verse you closed without saving."
     },
     {
-      "question": "What does the Pro plan add?",
-      "answer": "It writes full songs (verses, hook and bridge) on a stronger cloud model, first in line, with a monthly allowance of generations. The free verse stays free on your device. Prices are on [pricing](/pricing/)."
-    },
-    {
-      "question": "A verse came out wrong. Can I tell someone?",
-      "answer": "Yes. Send the topic, the style you picked and what you expected through the [contact page](/contact/) and it will be looked at. There is no sign-up needed to report a problem."
+      "question": "Will this make a beat or a full song?",
+      "answer": "No. The home tool returns words: a titled verse and a hook. The [freestyle page](/freestyle-rap-generator/) is for a timed 16-bar practice. The [full-song page](/rap-song-lyrics-generator/) is for a verse, hook, and bridge. Neither page makes a beat or a recording."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebPage",
+        "@id": "https://raplyrics.org/#webpage",
+        "url": "https://raplyrics.org/",
+        "name": "Rap Lyrics: Free Rap Lyrics Generator",
+        "description": "Free rap lyrics generator. Type a topic, pick a style, and get a titled verse with a hook you can edit. No sign-up.",
+        "isPartOf": {
+          "@id": "https://raplyrics.org/#website"
+        },
+        "about": {
+          "@id": "https://raplyrics.org/#app"
+        },
+        "mainEntity": {
+          "@id": "https://raplyrics.org/#app"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://raplyrics.org/#website",
+        "url": "https://raplyrics.org/",
         "name": "Rap Lyrics",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
+        "publisher": {
+          "@id": "https://raplyrics.org/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://raplyrics.org/#org",
+        "name": "Rap Lyrics",
+        "url": "https://raplyrics.org/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://raplyrics.org/#app",
+        "name": "Rap Lyrics",
+        "applicationCategory": "WritingApplication",
+        "operatingSystem": "Web",
+        "url": "https://raplyrics.org/",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        }
+        },
+        "description": "Turns a topic, style, mood, and clean choice into a titled rap verse with a hook and end-rhyme marks."
       },
       {
         "@type": "FAQPage",
+        "@id": "https://raplyrics.org/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does anything I type get uploaded?",
+            "name": "Can I use a famous line?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Your topic, style and mood stay in your browser, and the verse is written on your own device. Nothing is sent to a server."
+              "text": "Do not paste published lyrics into the topic. The U.S. Copyright Office says only the copyright owner may authorize a new version of a work, no matter how much you change it. Write from your own topic."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use the lyrics commercially?",
+            "name": "Why is the free verse slower on a phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The words are yours to edit and use, but they are AI-generated and may resemble other results. Review them carefully before releasing a track."
+              "text": "The free verse is built on the phone you are holding, so a smaller phone takes longer than a laptop. Paid plans use a stronger cloud model. Plan prices and monthly allowances are on the pricing page."
             }
           },
           {
             "@type": "Question",
-            "name": "How old do I have to be to use it?",
+            "name": "What if a line looks wrong?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "At least 13. The site does not knowingly collect anything from children under 13."
+              "text": "Edit the line in place, or write through the contact form with the topic, the style, the line you got, and the line you expected. Rap Lyrics does not restore a verse you closed without saving."
             }
           },
           {
             "@type": "Question",
-            "name": "What does the Pro plan add?",
+            "name": "Will this make a beat or a full song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It writes full songs on a stronger cloud model, first in line, with a monthly allowance of generations. The free verse stays free on your device."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "A verse came out wrong. Can I tell someone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Send the topic, the style you picked and what you expected through the contact page."
+              "text": "No. The home tool returns words: a titled verse and a hook. The freestyle page is for a timed 16-bar practice. The full-song page is for a verse, hook, and bridge. Neither page makes a beat or a recording."
             }
           }
         ]
@@ -176,7 +201,8 @@
   },
   "hero": {
     "src": "/images/hero-writer.png",
-    "alt": "A writer drafting bars in a notebook",
+    "alt": "A person writing notes in a notebook",
+    "caption": "Start from a topic, then rewrite the lines the tool hands back.",
     "credit": "cottonbro studio via Pexels",
     "sourceUrl": "https://www.pexels.com/photo/person-writing-in-notebook-8626375/"
   }

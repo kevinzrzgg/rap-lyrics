@@ -1,63 +1,192 @@
 {
-  "title": "Freestyle Rap Generator: Write 16 Bars and a Hook | Rap Lyrics",
-  "description": "Turn a topic into an editable rap verse on your device. Follow a 16-bar example, choose a style and mood, then fit your words to a beat and save the lyrics.",
-  "h1": "Freestyle Rap Generator",
-  "heroText": "Type a topic, pick a style and a mood, and the generator on the home page writes 16 editable bars with a hook, right on your device.",
-  "ctas": [],
+  "title": "Freestyle Rap Generator: 16 Bars to Practice | Rap Lyrics",
+  "description": "A freestyle rap generator that writes a 16-bar verse from one topic, on your device, free, no sign-up. Practice multisyllabic rhymes, then edit every line.",
+  "h1": "Freestyle rap generator",
+  "heroText": "Type a topic and get a 16-bar verse to practice over, written on your own device with no sign-up and no daily limit. Each line is editable. When the draft needs a bridge, the [full song writer](/rap-song-lyrics-generator/) is the next step.",
+  "ctas": [
+    {
+      "label": "Write 16 bars",
+      "href": "/freestyle-rap-generator/",
+      "primary": true
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "answer",
-      "body": "Type a topic, pick a style and mood, then tap **Generate lyrics**. The writer runs on your device and hands you an editable verse and a hook. Choose **Edit bars** to change the words, then copy the lyrics or download a text file.\n\nFor a quick freestyle drill, start with “Last train home.” Read the first two bars, look away from the screen and make up the next two. If you lose the thread, come back in on the hook.",
-      "title": "The answer: type a topic, get bars now"
+      "id": "how-it-works",
+      "title": "How a practice verse is built",
+      "body": "A freestyle drill needs a subject and a clock, not a blank page. This page writes the bars; you supply the delivery.",
+      "steps": [
+        {
+          "title": "Name one scene",
+          "body": "A bus stop, a late shift, a lost jacket. One concrete thing gives the bars somewhere to land instead of a theme word."
+        },
+        {
+          "title": "Pick the pocket",
+          "body": "Trap, boom bap or drill sets the syllable density. Trap wants short stacked phrases; boom bap leaves room for multisyllabic rhymes."
+        },
+        {
+          "title": "Read it out loud",
+          "body": "A 16-bar verse is one round. Mark the four lines that stumble, then rewrite only those before you record."
+        },
+        {
+          "title": "Keep the hook or drop it",
+          "body": "The draft includes a short hook. For a cipher, skip it and loop the last four bars. Song structure beyond that lives on the [full song page](/rap-song-lyrics-generator/)."
+        }
+      ]
     },
     {
-      "id": "example",
-      "body": "**Topic:** Last train home. **Style:** Boom bap. **Mood:** Reflective.\n\nOne draft gave me “Sunrise on the pavement, city still rain.” I liked the pavement image, but I wanted the train to leave at night. I moved the light into a puddle and gave the narrator a reason to run. Here’s the edited verse, four bars at a time, rather than the raw output.\n\n**01–04 · Set the scene**\nShop sign swimming in a puddle by the tracks,\nApron in my fist, flour on my slacks.\nLast train home and the doors slide wide,\nI catch my breath with half a shoe inside.\n\n**05–08 · Let something happen**\nPhone lights up, little brother sent a clip,\nBlue suit jacket and a tie that slips.\nHe taps the mic twice, looks up at the crowd,\nI press my ear to the speaker, wheels too loud.\n\n**09–12 · Change the listener’s picture**\nTunnel cuts the signal at the start of his song,\nBut I know the first eight, so I hum along.\nWe wrote that part on the back of a bill,\nTwo spoons on the counter when the house went still.\n\n**13–16 · Bring it home**\nOut past the yards and the picture comes through,\nHe’s pointing at an empty seat in row two.\nI call from the steps as the train pulls away,\n“Run it from the top, I got all day.”\n\nTry reading bars seven and eight together. If you rush to get to “loud,” cut “I press my ear to the speaker” to “Ear to the phone.” You keep the rhyme with “crowd” and get a beat to breathe.",
-      "title": "A worked example: topic in, 16 bars out"
+      "id": "examples",
+      "title": "A worked 16-bar shape",
+      "body": "The tool returns a titled verse with end-rhyme marks. Here is the shape a practice round uses, not a promised line. More finished samples sit on the [Rap Lyrics generator](/).",
+      "items": [
+        {
+          "title": "Bars 1 to 4",
+          "body": "Set the scene in plain words. No punchline yet. The listener should know where you are standing."
+        },
+        {
+          "title": "Bars 5 to 8",
+          "body": "Add one turn: a contradiction, a number, a name of a place. This is where multisyllabic rhymes start to stack."
+        },
+        {
+          "title": "Bars 9 to 12",
+          "body": "Raise the stakes. Trap pockets want the stress on the last two syllables of each bar."
+        },
+        {
+          "title": "Bars 13 to 16",
+          "body": "Land the point and leave one image. The last bar should be speakable in one breath."
+        }
+      ]
     },
     {
-      "id": "topic",
-      "body": "Choose a moment you can picture. “Success” could take a dozen directions. “Closing the bakery before my first show” gives you a place, a deadline and two sounds to work with: a metal shutter and a crowd. Say the topic out loud. If it takes a whole breath, keep the most vivid phrase for the input and save the rest for your edits.\n\n**Try changing just one word.** “Last train home” puts a clock on the story. “First train home” makes you wonder where the narrator spent the night. Keep the style and mood the same for both drafts. Pick the opening that makes you want to say the next line.\n\nExpect to supply personal details yourself. In the example, the slipping tie tells you more about the younger brother than a line saying he’s nervous. Look for one adjective in your draft that you could trade for a gesture.",
-      "title": "What makes a good topic for a verse"
-    },
-    {
-      "id": "style",
-      "body": "Style gives you a starting point for delivery. Mood is how the narrator feels about the scene. Try these readings of the same train ride before you settle on a combination.\n\n- **Boom bap · Reflective.** Tap four steady counts and put a strong word near the end of each bar. Let “tracks” and “slacks” land in the same spot. Leave enough room to hear the snap of those final consonants.\n- **Trap · Confident.** Break the opening into short bursts: “Clock out. Bag packed. Last train.” Give each burst its own space, then try fitting all three into the first half of the bar.\n- **Drill · Dark.** Hold back the first word until after the downbeat. Try “Doors shut” followed by a pause. Listen for the tension that builds before you explain who made it aboard.\n- **Freestyle · Hungry.** Use the last word of a line as a cue. After “tracks,” switch from train tracks to the tracks you’re trying to finish. Follow that second meaning for two bars, even if you leave the original story behind.",
-      "title": "Style and mood: boom bap, trap, drill, freestyle"
-    },
-    {
-      "id": "hook",
-      "body": "The verse gives the listener new information. The hook gives them something they can say with you the second time around. The generated hook for the train example opened with “last train home, been thinking on it late.” After editing the verse, I’d make the hook a promise to the brother:\n\n**Last train home, keep a light on low,**\n**One more time, let me hear that show.**\n\nSing those lines before the verse, then repeat them after bar sixteen. At first, “show” could mean any gig. By the end you know exactly whose voice the narrator wants to hear. If your hook gives away the ending too early, keep the main phrase and replace the reveal with a question.",
-      "title": "How the hook and the verse work together"
-    },
-    {
-      "id": "clean",
-      "body": "Select **Clean version (no profanity)** before generating. Start with a topic you’d be comfortable reading to the group, such as “Our team missed the bus.” Read both the verse and the hook before sharing. A profanity filter can miss slang, and a line without swear words can still embarrass a classmate.\n\nFor a group exercise, give four readers four bars each. Have each reader replace one line with a detail from the trip, keeping the last sound of the original line. Check the edits together, then bring everyone in for the hook.",
-      "title": "Clean mode for classroom and all-ages use"
-    },
-    {
-      "id": "limits",
-      "body": "The generator writes English lyrics. It doesn’t make a backing track, listen to your voice or record a performance. A line on screen is a suggested bar. How it fits depends on your tempo, pauses and pronunciation.\n\nTo rehearse without a beat, count “one, two, three, four” while tapping your hand. Start the next line when you come back to one. If you keep running over, circle the words you naturally stress and cut something between them. Save the revised text before switching to a separate recording app.\n\nNeed a whole song rather than one verse? The [rap song lyrics generator](/rap-song-lyrics-generator/) writes the same way from a topic and adds a second verse and a bridge around the hook.",
-      "title": "What it does not do: no beats, no recording"
+      "id": "limitations",
+      "title": "What this page does not do",
+      "body": "Honest limits, so a practice round is not mistaken for a finished record.",
+      "items": [
+        {
+          "title": "No beat and no vocal",
+          "body": "Words only. Recording over a beat, or matching a tempo, is a different job and is not offered here."
+        },
+        {
+          "title": "Not a live cipher",
+          "body": "The draft arrives as text you edit. It does not listen to a beat and answer in real time."
+        },
+        {
+          "title": "Clean mode is a filter, not a guarantee",
+          "body": "It removes most explicit words. Read the verse before you use it in a classroom or with family."
+        },
+        {
+          "title": "Cloud songs are a paid plan",
+          "body": "A full song with a bridge is not written on this page. Cloud generations are sold on the [pricing page](/pricing/)."
+        }
+      ]
     },
     {
       "id": "faq",
-      "body": "",
-      "title": "Questions people ask"
+      "title": "Practice questions",
+      "body": "Questions the steps above do not already answer."
     }
   ],
   "faq": [
     {
-      "question": "Does the hook count toward the 16 bars?",
-      "answer": "No. The verse has sixteen lines of its own. For a sixteen-bar open mic slot, rehearse the verse alone or replace the last few bars with your hook."
+      "question": "How long should a freestyle practice verse be?",
+      "answer": "Sixteen bars is one verse, about 45 to 60 seconds over a mid-tempo beat. Four rounds of sixteen is a full cipher set. A longer song structure, with a hook and a bridge, is a different page."
     },
     {
-      "question": "How can I keep two different endings?",
-      "answer": "Copy the first version into your notes before changing the last four lines. Download the second version and read both endings after the same opening twelve bars."
+      "question": "Can I use the bars in a recorded song?",
+      "answer": "Yes, after you rewrite them. The draft is AI-written and may resemble other results, so change the lines that are not yours before you release anything. The [terms](/terms/) cover commercial use."
     },
     {
-      "question": "What if the rhyme sounds right but the sentence sounds strange?",
-      "answer": "Say what you mean in ordinary speech first. Try moving the rhyme into the middle of the line. If that still sounds forced, change both end words in the pair so you can keep the thought intact."
+      "question": "Does the practice verse leave my device?",
+      "answer": "No. The verse on this page is written on your device, and the topic you type is not uploaded."
+    },
+    {
+      "question": "What if the rhymes feel forced?",
+      "answer": "Rewrite the four bars that stumble and keep the rest. Forced end rhymes usually mean the scene was too broad; name one object and run it again."
+    },
+    {
+      "question": "Is there a daily limit on practice verses?",
+      "answer": "No. Device-written verses have no count and need no account."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://raplyrics.org/freestyle-rap-generator/#webpage",
+        "url": "https://raplyrics.org/freestyle-rap-generator/",
+        "name": "Freestyle rap generator",
+        "isPartOf": {
+          "@id": "https://raplyrics.org/#website"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://raplyrics.org/freestyle-rap-generator/#app",
+        "name": "Rap Lyrics",
+        "applicationCategory": "WritingApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Rap Lyrics",
+          "url": "https://raplyrics.org/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long should a freestyle practice verse be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sixteen bars is one verse, about 45 to 60 seconds over a mid-tempo beat. Four rounds of sixteen is a full cipher set. A longer song structure, with a hook and a bridge, is a different page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the bars in a recorded song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, after you rewrite them. The draft is AI-written and may resemble other results, so change the lines that are not yours before you release anything."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the practice verse leave my device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The verse on this page is written on your device, and the topic you type is not uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the rhymes feel forced?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rewrite the four bars that stumble and keep the rest. Forced end rhymes usually mean the scene was too broad; name one object and run it again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a daily limit on practice verses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Device-written verses have no count and need no account."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

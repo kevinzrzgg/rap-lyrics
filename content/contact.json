@@ -1,8 +1,8 @@
 {
-  "title": "Contact – Rap Lyrics",
-  "description": "Write to Rap Lyrics about a result that looks wrong, a billing question, a feature idea or a privacy request. Independent site run by its owner.",
+  "title": "Contact Rap Lyrics",
+  "description": "Write to Rap Lyrics through the form on this page: a verse that looks wrong, a missing feature, a billing question, or a privacy request.",
   "h1": "Contact Rap Lyrics",
-  "heroText": "Rap Lyrics is an independent site run by its owner. Use the form below and your message goes straight to them. To report a verse that came out wrong, include the topic, the style you picked and what you expected instead.",
+  "heroText": "Use the form on this page. A person reads it. Say which plan you are on if the message is about a charge.",
   "ctas": [
     {
       "label": "Send a message",
@@ -13,31 +13,52 @@
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to include",
-      "body": "A line or two is enough for most messages.",
+      "title": "What to write about",
+      "body": "Four kinds of message get a useful reply. Anything else is better answered by a page that already exists.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "The topic, the style and mood you chose, and what you expected the verse to do instead."
+          "title": "A verse that looks wrong",
+          "body": "Include the topic you typed, the style and mood you picked, the lines that came back, and the line you expected."
         },
         {
-          "title": "A billing question",
-          "body": "Roughly when you were charged and what happened, so the receipt can be found."
+          "title": "A missing feature",
+          "body": "Name the job you were trying to do, such as a second verse or a different rhyme density, and what you did instead."
         },
         {
-          "title": "A feature idea or a privacy request",
-          "body": "What you would like added, or which account to delete."
+          "title": "A plan or a charge",
+          "body": "Include the date, the amount, and whether it was Pro, Studio or the credit pack. Do not include a card number."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say you want the account deleted, and include the email the account uses. Deletion covers the account, not a verse that never left your device."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What this site cannot help with",
-      "body": "Rap Lyrics writes new lyrics only. It cannot look up the words to existing songs, remove lyrics from other sites, or help with a different site's tool."
+      "id": "not-here",
+      "title": "What this page cannot help with",
+      "body": "The form is not a place to request someone else's lyrics, a beat, or a vocal. Those are not jobs this site does.",
+      "items": [
+        {
+          "title": "Another artist's words",
+          "body": "This site writes new bars from your topic. It does not look up or return published lyrics."
+        },
+        {
+          "title": "A refund decision in the form",
+          "body": "The form collects the receipt details. What is refundable is answered on the pricing page, not decided in a message."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "ContactPage",
+    "url": "https://raplyrics.org/contact/",
+    "name": "Contact Rap Lyrics",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rap Lyrics",
+      "url": "https://raplyrics.org/"
+    }
   }
 }

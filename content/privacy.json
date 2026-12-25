@@ -1,52 +1,76 @@
 {
-  "title": "Privacy Policy – Rap Lyrics",
-  "description": "What Rap Lyrics collects: nothing on the free device path, an account email and payment reference on Pro, and how to reach us about your data.",
+  "title": "Privacy Policy | Rap Lyrics",
+  "description": "What Rap Lyrics stores: nothing from a free verse, an email on a paid account, and no card number. How to ask for deletion.",
   "h1": "Privacy policy",
-  "heroText": "",
-  "ctas": [],
+  "heroText": "Rap Lyrics is an independent site run by its owner. The free verse never leaves your device. A paid song sends only the topic you typed.",
+  "ctas": [
+    {
+      "label": "Ask about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
-    {
-      "id": "what-we-collect",
-      "title": "What is collected",
-      "body": "The free verse never leaves your browser: your topic, style, mood and the written bars stay on your device, in page memory or local storage. Nothing is uploaded and nothing is saved by the site."
-    },
-    {
-      "id": "paid-accounts",
-      "title": "Paid accounts",
-      "body": "Pro requires an account, so the site stores your email and sign-in identifier. Your topic is forwarded through the site's backend to a cloud model and is not kept in full in logs. Payments run through the site's payment provider's hosted checkout; the site never sees your card number and stores only your subscription status and a customer reference. Usage counts are kept to meter your allowance, and page counts are aggregated with no identifier. Server error logs are kept for 30 days."
-    },
-    {
-      "id": "retention-rights",
-      "title": "How long, and your choices",
-      "body": "Account data is kept until you ask for deletion; billing records are kept as tax law requires. To delete your account or ask about your data, write through the contact form. Personal information is never sold or shared for advertising."
-    },
-    {
-      "id": "children",
-      "title": "Children",
-      "body": "The site is for people 13 and older and does not knowingly collect anything from children under 13."
-    },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The generator itself uploads no file: the free verse is written on your device, and the paid cloud path sends only the typed topic text.",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, and how long it took) so the owner can see that the tool is working. That summary has no account, no address and no content from what you typed. A paid cloud song sends only the topic you typed, and the full text is not kept in logs. Ask for deletion of any account data through the contact form."
+    },
+    {
+      "id": "free-path",
+      "title": "The free verse",
+      "body": "Your topic, style, mood and the bars stay in the browser, in page memory. Nothing from a free verse is uploaded, and the site keeps no copy of it.",
       "items": [
         {
-          "title": "While cloud storage is on",
-          "body": "a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked."
+          "title": "No account required",
+          "body": "A free verse needs no sign-in, so there is no email to store for that use."
         },
         {
-          "title": "With cloud storage off",
-          "body": "the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file."
+          "title": "Local only",
+          "body": "If you leave the page, the draft is gone unless you copied it. The site cannot recover a verse it never received."
+        }
+      ]
+    },
+    {
+      "id": "paid-path",
+      "title": "A paid account",
+      "body": "Buying a plan creates an account. The site stores the email, a sign-in identifier, the plan status and a customer reference. It never stores a card number.",
+      "items": [
+        {
+          "title": "What is sent",
+          "body": "A cloud song sends the topic you typed to the site's server so the stronger model can write it. The full text is not kept in logs."
         },
         {
-          "title": "What the site records",
-          "body": "only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+          "title": "How long",
+          "body": "Account data stays until you ask for deletion through the contact form. Billing records are kept as tax law requires. Usage counts exist only to meter the allowance."
+        },
+        {
+          "title": "Who else sees it",
+          "body": "Personal information is not sold and not shared for advertising. The payment provider handles the card on its own checkout page."
+        }
+      ]
+    },
+    {
+      "id": "children",
+      "title": "Age",
+      "body": "The site is for people 13 and older and does not knowingly collect anything from children under 13. Paid accounts are not offered to them.",
+      "items": [
+        {
+          "title": "If a child used a paid account",
+          "body": "Write through the contact form and the account will be deleted."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "url": "https://raplyrics.org/privacy/",
+    "name": "Privacy policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rap Lyrics",
+      "url": "https://raplyrics.org/"
+    }
   }
 }

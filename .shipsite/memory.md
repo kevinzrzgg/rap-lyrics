@@ -14,7 +14,7 @@ _(none yet)_
 - 2026-12-18 · 不要为「ai hindi song generator from lyrics free」建页：本站引擎只按主题写英文说唱歌词，不收歌词输入、不产出印地语或完整歌曲，建页会承诺做不到的功能。 — why: 该页在构建时被拦下；功能与关键词不匹配，属应用明确的非目标。 (from dijiang:turn_50ef1008b7de4dfa8586)
 
 ## Product decisions
-_(none yet)_
+- 2026-12-25 · 访客能看见的价格只写站点事实：Pro 每月 8 美元、每年 80 美元、每月 590 次云端；点数包 3.99 美元一次、140 次、不过期。不在页面上写首月 4.99 或 Studio 的 21.02，除非规划先改站点事实和冻结文案。 — why: 站长算过 2 美元首月会亏、建议首月 4.99，但冻结文案和站点事实已改用 8/80/3.99/590/140；两套数字同时出现会被整站拒绝。 (from run_6f023289-774-design)
 
 ## Open issues
 - 2026-12-22 · QA keeps finding: commerce:site-payment-unwired:pro:/pricing/ — the pricing page sells the "pro" plan but has no checkout link for it: give that plan's call to action <a href="/api/pay/checkout?plan=pro" data-shipsite-ch — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_34b85354-2e9-infra-qa)

@@ -1,0 +1,161 @@
+{
+  "title": "Rap Lyrics: Refunds and Cancellation",
+  "description": "How to cancel a renewing Rap Lyrics plan, which charges can be reviewed, and what to send if a charge or a generation looks wrong.",
+  "h1": "Refunds and cancellation",
+  "heroText": "You can cancel a renewing plan at any time. Cancellation stops the next charge and leaves the period you already paid in place.",
+  "ctas": [
+    {
+      "label": "Write about a charge",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plan prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-handles",
+      "title": "Who handles a refund",
+      "body": "Rap Lyrics is an independent site run by its owner. Billing messages are read from the contact form on this site.",
+      "items": [
+        {
+          "title": "While you wait",
+          "body": "The agreement is in the [terms of service](/terms/). You can [open the generator](/) while a review is open."
+        }
+      ]
+    },
+    {
+      "id": "charges",
+      "title": "Charges a review uses",
+      "body": "A refund review uses these charges. The [pricing page](/pricing/) shows the same cards.",
+      "items": [
+        {
+          "title": "Pro",
+          "body": "Pro is $8 a month for 590 cloud generations a month."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "Pro yearly is $80 a year and uses that same monthly allowance."
+        },
+        {
+          "title": "Credit pack",
+          "body": "The credit pack is $3.99 once for 140 cloud generations once that never expire. It does not renew."
+        },
+        {
+          "title": "No free cloud",
+          "body": "No cloud generations are free."
+        }
+      ]
+    },
+    {
+      "id": "how-to-cancel",
+      "title": "How to cancel",
+      "body": "Cancel the renewing plan from your account after you sign in with Google. If the account does not show a cancel control, use the [contact form](/contact/).",
+      "steps": [
+        {
+          "title": "Use the paying account",
+          "body": "Sign in with Google on the same account that paid. A different account will not show the charge."
+        },
+        {
+          "title": "Cancel before the next bill",
+          "body": "Cancel the renewing plan before the next billing date."
+        },
+        {
+          "title": "What to send if you cannot",
+          "body": "Include the plan name, the charge date, and the email on the account. Do not send a card number."
+        }
+      ]
+    },
+    {
+      "id": "when-reviewed",
+      "title": "When a charge is reviewed",
+      "body": "A refund is a review of a specific charge. It is not an automatic return of every payment.",
+      "items": [
+        {
+          "title": "Duplicate or wrong amount",
+          "body": "If you were charged twice, or the amount does not match the plan, include the date and both amounts you saw."
+        },
+        {
+          "title": "Not delivered",
+          "body": "If a paid cloud generation is not delivered, include the input. That charge is delivered or refunded."
+        },
+        {
+          "title": "Already delivered",
+          "body": "A generation that returned lines is delivered. A change of mind after that is not a failed delivery."
+        },
+        {
+          "title": "Current period",
+          "body": "Cancelling does not by itself return the charge for the period already started."
+        }
+      ]
+    },
+    {
+      "id": "where-it-runs",
+      "title": "Device and server",
+      "body": "The free result is made on your device, and that file is never uploaded. Each cloud generation sends your input to the site's server.",
+      "items": [
+        {
+          "title": "Free use",
+          "body": "Free use needs no sign-in and no count."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I pause a plan instead of cancelling?",
+      "answer": "No. A renewing plan stays active, or you cancel it. There is no pause price."
+    },
+    {
+      "question": "What if I was charged after I cancelled?",
+      "answer": "Write through the contact form with the cancel date, the charge date, and the plan name. That case is a billing-error review, separate from stopping a future renewal."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://raplyrics.org/refund/",
+        "url": "https://raplyrics.org/refund/",
+        "name": "Refunds and cancellation",
+        "description": "How to cancel a renewing Rap Lyrics plan, which charges can be reviewed, and what to send if a charge or a generation looks wrong.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Rap Lyrics",
+          "url": "https://raplyrics.org/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Rap Lyrics",
+          "url": "https://raplyrics.org/"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I pause a plan instead of cancelling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A renewing plan stays active, or you cancel it. There is no pause price."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I was charged after I cancelled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the contact form with the cancel date, the charge date, and the plan name. That case is a billing-error review, separate from stopping a future renewal."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

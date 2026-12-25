@@ -1,38 +1,170 @@
 {
-  "title": "Terms of Service – Rap Lyrics",
-  "description": "The rules for using Rap Lyrics: who may use it, what the AI-generated output is and is not, billing, cancellation and refunds.",
-  "h1": "Terms of service",
-  "heroText": "",
-  "ctas": [],
+  "title": "Rap Lyrics: Terms of Service",
+  "description": "The agreement for using Rap Lyrics: what a draft includes, the plan charges, and what the site does not provide.",
+  "h1": "Terms of Service",
+  "heroText": "These terms are the agreement for Rap Lyrics, including the [freestyle practice page](/freestyle-rap-generator/) and any paid plan.",
+  "ctas": [
+    {
+      "label": "Read plan prices",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Ask about these terms",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "who-may-use",
-      "title": "Who may use the site",
-      "body": "You must be at least 13 years old to use Rap Lyrics, and accounts on the paid plan are not offered to children under 13."
+      "id": "who-runs",
+      "title": "Who runs Rap Lyrics",
+      "body": "Rap Lyrics is an independent site run by its owner. It is not affiliated with any artist, label, or other lyric tool."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "You are responsible for the topics you enter: do not enter anything illegal or infringing. Do not impersonate a living artist or use the site to attack anyone. The site may suspend accounts that break these rules or abuse the service."
+      "id": "what-you-get",
+      "title": "What the generator returns",
+      "body": "You give a topic, a style, a mood, and whether you want a clean version. You get a titled verse you can edit, with end rhymes marked.",
+      "items": [
+        {
+          "title": "Hook",
+          "body": "The draft includes a hook, a short set of lines meant to be repeated."
+        },
+        {
+          "title": "Flow",
+          "body": "Practice flow by reading where the stress lands from one line to the next."
+        },
+        {
+          "title": "Wordplay",
+          "body": "Wordplay is a turn of phrase in the draft, and you can rewrite that line."
+        },
+        {
+          "title": "Style range",
+          "body": "You can ask for a drill style or an old school style. The draft is practice writing, not a recording."
+        }
+      ]
     },
     {
-      "id": "output",
-      "title": "About the output",
-      "body": "Lyrics are AI-generated, on your device on the free path or by a cloud model on Pro. Output is not guaranteed unique and may resemble other results; check before releasing commercially. Clean mode filters most, not all, explicit language, and no speed is guaranteed. You keep the words you generate and edit."
+      "id": "where-it-runs",
+      "title": "Where a result is made",
+      "body": "The free result is made on your device, and that file is never uploaded. Each cloud generation sends your input to the site's server.",
+      "items": [
+        {
+          "title": "Free use",
+          "body": "Free use needs no sign-in and no count."
+        },
+        {
+          "title": "No free cloud",
+          "body": "No cloud generations are free."
+        }
+      ]
     },
     {
-      "id": "billing",
-      "title": "Billing and cancellation",
-      "body": "Pro subscriptions renew automatically each period at the price you signed up at. Cancel anytime and keep access to the end of the period you paid for. What is refundable is described in the billing questions on the [pricing page](/pricing/). Prices are in USD; any tax due is shown at checkout."
+      "id": "plans",
+      "title": "Plans these terms cover",
+      "body": "These are the paid charges these terms cover. The [pricing page](/pricing/) shows the same cards.",
+      "items": [
+        {
+          "title": "Pro",
+          "body": "Pro is $8 a month for 590 cloud generations a month."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "Pro yearly is $80 a year and uses that same monthly allowance."
+        },
+        {
+          "title": "Credit pack",
+          "body": "The credit pack is $3.99 once for 140 cloud generations once that never expire. It does not renew."
+        }
+      ]
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "The site is provided as is, without warranties beyond what the law requires. To the extent the law allows, the site is not liable for indirect or consequential losses arising from your use of it."
+      "id": "your-lines",
+      "title": "How you may use lines",
+      "body": "You may edit the draft and use it in practice or in a recording you have the rights to make. Rap Lyrics does not claim your topic.",
+      "items": [
+        {
+          "title": "No impersonation",
+          "body": "Do not present the site, or a draft, as the work or the endorsement of a real artist."
+        },
+        {
+          "title": "Not a catalog",
+          "body": "The generator writes a new draft from your topic. It does not hand you words from a released track."
+        },
+        {
+          "title": "Check before release",
+          "body": "A draft can resemble other writing. Check it before you release a recording."
+        },
+        {
+          "title": "No group contract",
+          "body": "These terms are for the person using the generator. A class or label contract is not sold here."
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Questions and changes",
+      "body": "Write through the [contact form](/contact/) and quote the sentence you mean. A change to these terms is posted on this page.",
+      "items": [
+        {
+          "title": "Related pages",
+          "body": "Cancellation is covered in [refunds and cancellation](/refund/). Browser storage is covered in the [cookie policy](/cookies/), and personal data in the [privacy policy](/privacy/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I copy a draft into my own notes?",
+      "answer": "Yes. Copy the lines out and keep them in your own notes. Rap Lyrics does not make you store the draft on this site."
+    },
+    {
+      "question": "Are the rhyme marks part of the lines I perform?",
+      "answer": "They are editing marks on the draft. Delete them if you do not want them in the lines you perform."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://raplyrics.org/terms/",
+        "url": "https://raplyrics.org/terms/",
+        "name": "Terms of Service",
+        "description": "The agreement for using Rap Lyrics: what a draft includes, the plan charges, and what the site does not provide.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Rap Lyrics",
+          "url": "https://raplyrics.org/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Rap Lyrics",
+          "url": "https://raplyrics.org/"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I copy a draft into my own notes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Copy the lines out and keep them in your own notes. Rap Lyrics does not make you store the draft on this site."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the rhyme marks part of the lines I perform?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are editing marks on the draft. Delete them if you do not want them in the lines you perform."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

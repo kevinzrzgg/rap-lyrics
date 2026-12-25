@@ -1,266 +1,417 @@
 {
-  "title": "Rap Lyrics Generator – Free, Clean, No Sign-Up",
-  "description": "Turn one line into a rap verse with a title and hook. Runs in your browser, clean mode on by default, edit, copy and download free. Pro adds full songs on a stronger cloud model.",
+  "title": "Rap Lyrics Generator: Write a Verse and Hook Free",
+  "description": "Write rap lyrics from one topic. Free on your device, no sign-up and no daily limit. Clean mode on, with a hook you can edit, copy and download.",
   "brandName": "Rap Lyrics",
-  "domain": "rap-lyrics.shipsite-preview.dev",
+  "domain": "raplyrics.org",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Rap Lyrics Generator – Free, Clean, No Sign-Up | Raplyrics.org",
-      "description": "Type a topic, get a 16-bar verse with a hook. Free rap lyrics generator on your own device: clean mode by default, no sign-up, no daily limit — edit, copy, download.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Lyrics Generator",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "ca120a4458fb790e90bdc5813632d89580ee7d711d26627acc992260fd8cdddc",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:462e04099d6280c92ea0c9f16bc01cc896ea9e3315721c0f19ba8a86bbf5396f",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Rap Lyrics Generator Pricing – $9.99 Pro, Free on Device",
-      "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, or $89.99 a year. Secure Stripe checkout, cancel anytime.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "caef4343c2cc31e344493e3055e0d6ec0142102641800d28ac148afea3cdac3b",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:527247b7df9dad793ceb61de2cc87efdff8f996aa69ca9cc11910b5af6ee284a",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy – Rap Lyrics",
-      "description": "What Rap Lyrics collects: nothing on the free device path, an account email and payment reference on Pro, and how to reach us about your data.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:a3d246369a7995cd5bf0cf6f8e91aa24b7b26252eced21b3667d625eb487f3a7",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service – Rap Lyrics",
-      "description": "The rules for using Rap Lyrics: who may use it, what the AI-generated output is and is not, billing, cancellation and refunds.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:c049b5471f797489ca5255d7872d5cc30c6e04d06b090230efce74587536cfa7",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact – Rap Lyrics",
-      "description": "Write to Rap Lyrics about a result that looks wrong, a billing question, a feature idea or a privacy request. Independent site run by its owner.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "72c3a59e755d8c01450f718faeb428bfdf7ddcd0353404e91eee988c19f5dc7a",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:c034943f5b82d36e507c8a5b8de7121591c6dc038e944b098bff1768bf5aa021",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
-    },
-    {
-      "path": "/freestyle-rap-generator/",
-      "contentKey": "freestyle-rap-generator",
-      "title": "Freestyle Rap Generator: Write 16 Bars and a Hook | Rap Lyrics",
-      "description": "Turn a topic into an editable rap verse on your device. Follow a 16-bar example, choose a style and mood, then fit your words to a beat and save the lyrics.",
-      "index": true,
-      "canonical": "/freestyle-rap-generator/",
-      "navLabel": "Freestyle Rap Generator",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true
-    },
-    {
-      "path": "/rap-song-lyrics-generator/",
-      "contentKey": "rap-song-lyrics-generator",
-      "role": "tool_adjacent",
-      "title": "Rap Song Lyrics Generator – Write a Full Song Free",
-      "description": "Turn a topic into a full rap song: verses, hook and bridge. Free rap song lyrics generator, no sign-up, clean mode by default. Edit, copy, download your song.",
-      "index": true,
-      "navLabel": "Rap song generator",
-      "lastModified": "2026-12-24",
-      "canonical": "/rap-song-lyrics-generator/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Rap Lyrics: Free Rap Lyrics Generator for a Verse",
+    "description": "Write rap lyrics free on your device. A rap lyrics generator turns one topic into a titled verse, a hook, and lines you can edit, copy, and download.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Write",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "58500dceac43534c8614e7673d3c5cf7808eb833c56c37ac95c1949f4336e2c1",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:eb32f82ac3852743e60daea7bd0b190baf58349a40577070e3ac7ee6bf5d2935",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Rap Lyrics Pricing: Free, Pro, Studio, Credit Pack",
+    "description": "Rap Lyrics pricing: free on-device verses, Pro at $8 a month or $80 a year, Studio, and a $3.99 credit pack of 140 cloud generations. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "5cddff7d325b8a74d022e5be6f4ee26929f88c8397e541bd74eb4bea247923b6",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:654ae78ed272a59387e6d76d21ea38f7af5b17ffc5a3c0f488860fd2d9368128",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/freestyle-rap-generator/",
+    "contentKey": "freestyle-rap-generator",
+    "title": "Freestyle Rap Generator: 16 Bars to Practice | Rap Lyrics",
+    "description": "A freestyle rap generator that writes a 16-bar verse from one topic, on your device, free, no sign-up. Practice multisyllabic rhymes, then edit every line.",
+    "index": true,
+    "canonical": "/freestyle-rap-generator/",
+    "navLabel": "Freestyle",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/freestyle-rap-generator/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "44a5c17de74795142d5e8474554c56c7a5bd06aebb646d0cd94409db5e8dd5b4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:8d70e2b4d51bbf8d8d865a6a5a1b9cafeda408d045ff3c0e656e680f388ad31a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/rap-song-lyrics-generator/",
+    "contentKey": "rap-song-lyrics-generator",
+    "title": "Rap Song Lyrics Generator: Verse, Hook and Bridge | Rap Lyrics",
+    "description": "A rap song lyrics generator that lays out verse, hook and bridge. The full song is written by a stronger cloud model on a paid plan. The free verse stays on your device.",
+    "index": false,
+    "canonical": "/rap-song-lyrics-generator/",
+    "navLabel": "Full song",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/rap-song-lyrics-generator/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8b1a6fa95b4c8a5e73dc4e0a820ec8022421e26fd3cf03363bb48301f6e32288",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:2b3a82f7f0b58b9c65593fdd9880f1ba51268cb963e77b749418888420175b9d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Rap Lyrics",
+    "description": "Write to Rap Lyrics through the form on this page: a verse that looks wrong, a missing feature, a billing question, or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "cf281e2adcc4162f511d75d0f595fcbfaf800334f53fdf2a4320816aa5faf469",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7478e0b79a006d26bdacd7e485d240ac971a8c1593c41e8f4a93b8b1d3df9a9e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | Rap Lyrics",
+    "description": "What Rap Lyrics stores: nothing from a free verse, an email on a paid account, and no card number. How to ask for deletion.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6e4f85637e99bdded401c6c53a8868989ce1b52b0caf5b37c5db5570e53616fd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Rap Lyrics: Terms of Service",
+    "description": "The agreement for using Rap Lyrics: what a draft includes, the plan charges, and what the site does not provide.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:20c69be416af7e23eb41fa0fe6da77733195e0614a38f93482ff495681c25b9b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Rap Lyrics: Cookie Policy",
+    "description": "How Rap Lyrics uses cookies for Google sign-in and Stripe checkout, and what blocking those cookies does to a session.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Rap Lyrics: Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3f5b363b332f9e668a3398745fa261ed09b9571979d3f997c8bd0852257dfcac",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Rap Lyrics: Refunds and Cancellation",
+    "description": "How to cancel a renewing Rap Lyrics plan, which charges can be reviewed, and what to send if a charge or a generation looks wrong.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Rap Lyrics: Refunds and Cancellation",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:7699d88f5f52a81b911e6a2397d259eb2bbd1e2a07a5317e42c8dd5871b56840",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  }
+],
   "nav": [
-    {
-      "label": "Lyrics Generator",
-      "href": "/"
-    },
-    {
-      "label": "Rap song generator",
-      "href": "/rap-song-lyrics-generator/"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/"
-    }
-  ],
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#ff819b",
-    "surface": "#ffe7eb",
-    "text": "#310f22",
-    "accent": "#741337",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#ff4f8b",
+  "surface": "#fff0f5",
+  "text": "#2a1020",
+  "accent": "#7a1840",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "navigationModel": "",
-    "radiusFamily": "",
-    "buttonGeometry": "",
-    "surfaceTreatment": "",
-    "backgroundTexture": "",
-    "iconLanguage": "",
-    "sectionSequence": [],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      ""
-    ],
-    "typeScale": 1.25,
-    "headingWeight": 800,
-    "headingCase": "none",
-    "contentMeasure": 80,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#ff819b",
-      "surface": "#ffe7eb",
-      "text": "#310f22",
-      "accent": "#741337",
-      "secondary": "#86425a",
-      "gradient": {
-        "angle": 195,
-        "from": "#ee748f",
-        "to": "#d5607d"
-      },
-      "font": "'Public Sans', sans-serif",
-      "headingFont": "'Barlow Semi Condensed', sans-serif"
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool",
+    "how",
+    "examples",
+    "limits",
+    "faq",
+    "close"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    ""
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#ff4f8b",
+    "surface": "#fff0f5",
+    "text": "#2a1020",
+    "accent": "#7a1840",
+    "secondary": "#ffd0e0",
+    "gradient": {
+      "angle": 195,
+      "from": "#ef4882",
+      "to": "#d73f75"
     },
-    "variantDefaults": {
-      "tool": "",
-      "field": "",
-      "result": ""
-    },
-    "aestheticDirection": "",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1,
-        "section": 1
-      },
-      "headingTracking": "-0.02em",
-      "textureOpacity": 0
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Where does your first rhyme land?",
-      "lede": "Turn a topic into sixteen editable bars and a hook on your own device."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "\"Public Sans\", \"Segoe UI\", sans-serif",
+    "headingFont": "\"Liga Sans\", \"Arial Narrow\", Impact, sans-serif"
   },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "cards": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.6,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.2,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "One topic. A verse you can change.",
+    "lede": "Type a topic and get a titled verse with a hook you can edit, copy and download."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "一行工具标题，别无他物",
+        "source": "how-it-works",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "整宽写词台，词纸在按钮下展开",
+        "source": "how-it-works",
+        "capability": "write-bars"
+      },
+      {
+        "type": "prose",
+        "source": "how-it-works",
+        "emphasis": "normal"
+      },
+      {
+        "type": "steps",
+        "source": "how-it-works"
+      },
+      {
+        "type": "cards",
+        "source": "examples"
+      },
+      {
+        "type": "cards",
+        "source": "limitations"
+      },
+      {
+        "type": "media",
+        "variant": "栏宽照片，一句说明",
+        "source": "how-it-works"
+      },
+      {
+        "type": "faq",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "source": "faq",
+        "label": "Generate rap lyrics"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
     "root": {
       "type": "shell",
       "children": [
@@ -268,63 +419,23 @@
           "type": "nav"
         },
         {
-          "type": "hero"
+          "type": "hero",
+          "variant": "一行定价标题",
+          "source": "plans"
         },
         {
-          "type": "tool",
-          "variant": "Paired rhymes: mark both line endings with matching slanted highlights after generation",
-          "capability": "write-bars"
+          "type": "cards",
+          "variant": "四档并排，免费更安静",
+          "source": "plans"
         },
         {
-          "type": "prose"
+          "type": "table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "steps",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "source": "how-it-works"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "cards",
-              "source": "examples"
-            },
-            {
-              "type": "prose",
-              "source": "limitations"
-            },
-            {
-              "type": "prose",
-              "source": "go-pro"
-            },
-            {
-              "type": "faq"
-            },
-            {
-              "type": "actions"
-            }
-          ]
+          "type": "faq",
+          "source": "faq"
         },
         {
           "type": "footer"
@@ -332,523 +443,440 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "cards",
-            "source": "plans"
-          },
-          {
-            "type": "table",
-            "source": "comparison",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "actions",
-            "label": "Send a message"
-          },
-          {
-            "type": "cards",
-            "source": "what-to-write"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-cannot-help-with"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "Paired rhymes: mark both line endings with matching slanted highlights after generation",
-            "capability": "write-bars"
-          },
-          {
-            "type": "prose"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "cards",
-                "source": "examples"
-              },
-              {
-                "type": "prose",
-                "source": "limitations"
-              },
-              {
-                "type": "prose",
-                "source": "go-pro"
-              },
-              {
-                "type": "faq"
-              },
-              {
-                "type": "actions"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/freestyle-rap-generator/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行工具标题",
+          "source": "how-it-works"
+        },
+        {
+          "type": "tool",
+          "source": "how-it-works",
+          "capability": "write-bars"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "cards",
+          "source": "examples"
+        },
+        {
+          "type": "cards",
+          "source": "limitations"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "faq",
+          "label": "Generate rap lyrics"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/rap-song-lyrics-generator/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "structure"
+        },
+        {
+          "type": "tool",
+          "variant": "同一写词台，预置完整歌曲结构说明在工具下",
+          "source": "structure",
+          "capability": "write-bars"
+        },
+        {
+          "type": "prose",
+          "source": "structure"
+        },
+        {
+          "type": "prose",
+          "source": "who-writes-it"
+        },
+        {
+          "type": "actions",
+          "source": "who-writes-it",
+          "label": "Generate rap lyrics"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-to-write"
+        },
+        {
+          "type": "prose",
+          "source": "not-here"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行工具标题，别无他物",
+          "source": "how-it-works",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "整宽写词台，词纸在按钮下展开",
+          "source": "how-it-works",
+          "capability": "write-bars"
+        },
+        {
+          "type": "prose",
+          "source": "how-it-works",
+          "emphasis": "normal"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "cards",
+          "source": "examples"
+        },
+        {
+          "type": "cards",
+          "source": "limitations"
+        },
+        {
+          "type": "media",
+          "variant": "栏宽照片，一句说明",
+          "source": "how-it-works"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "faq",
+          "label": "Generate rap lyrics"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "write-bars",
-      "title": "Generate lyrics",
-      "jtbd": "From a one-line topic plus chosen style, mood and clean toggle, generate on the visitor's device a rap piece with a title, hook and editable, copyable bars",
-      "inputs": [
-        {
-          "id": "topic",
-          "kind": "text",
-          "label": "Topic or a sentence",
-          "required": true
-        },
-        {
-          "id": "style",
-          "kind": "select",
-          "label": "Style",
-          "required": true,
-          "options": [
-            {
-              "value": "boom",
-              "label": "Boom bap"
-            },
-            {
-              "value": "trap",
-              "label": "Trap"
-            },
-            {
-              "value": "drill",
-              "label": "Drill"
-            },
-            {
-              "value": "conscious",
-              "label": "Conscious"
-            },
-            {
-              "value": "melodic",
-              "label": "Melodic"
-            },
-            {
-              "value": "battle",
-              "label": "Battle rap"
-            }
-          ]
-        },
-        {
-          "id": "mood",
-          "kind": "select",
-          "label": "Mood",
-          "required": true,
-          "options": [
-            {
-              "value": "hungry",
-              "label": "Hungry"
-            },
-            {
-              "value": "confident",
-              "label": "Confident"
-            },
-            {
-              "value": "dark",
-              "label": "Dark"
-            },
-            {
-              "value": "reflective",
-              "label": "Reflective"
-            },
-            {
-              "value": "hype",
-              "label": "Hype"
-            }
-          ]
-        },
-        {
-          "id": "clean",
-          "kind": "select",
-          "label": "Clean version (no profanity)",
-          "required": true,
-          "options": [
-            {
-              "value": "on",
-              "label": "On"
-            },
-            {
-              "value": "off",
-              "label": "Off"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "Lyrics (editable)",
-        "description": "The initial quantized model download can take several minutes. Generate a title, hook and 16-line verse from the topic, style and mood. Clean mode defaults on and flags replacements. Line numbers, rhyme colors and syllables update as you edit. Copy or download plain text and restore previous versions."
+  {
+    "id": "write-bars",
+    "title": "Rap Lyrics Generator",
+    "jtbd": "Turn one topic plus a style, mood and clean-mode choice into a titled rap verse with a hook, end-rhyme marks and editable lines.",
+    "inputs": [
+      {
+        "id": "topic",
+        "kind": "text",
+        "label": "Topic",
+        "placeholder": "A night bus home",
+        "required": true
       },
-      "acceptance": [
-        {
-          "id": "night",
-          "given": {
-            "topic": "Working nights to buy a microphone",
-            "style": "boom",
-            "mood": "hungry",
-            "clean": "on"
+      {
+        "id": "style",
+        "kind": "select",
+        "label": "Style",
+        "required": true,
+        "options": [
+          {
+            "value": "boom-bap",
+            "label": "Boom bap"
           },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Hook"
-            },
-            {
-              "kind": "contains",
-              "value": "Verse"
-            }
-          ]
-        },
-        {
-          "id": "rain",
-          "given": {
-            "topic": "Rain on the last train home",
-            "style": "trap",
-            "mood": "reflective",
-            "clean": "off"
+          {
+            "value": "trap",
+            "label": "Trap"
           },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Hook"
-            },
-            {
-              "kind": "contains",
-              "value": "Verse"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Free lyrics stay on your device. The browser downloads an open model from Hugging Face."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "From a one-line topic plus chosen style, mood and clean toggle, generate on the visitor's device a rap piece with a title, hook and editable, copyable bars"
+          {
+            "value": "conscious",
+            "label": "Conscious"
+          },
+          {
+            "value": "old-school",
+            "label": "Old school"
+          }
+        ]
+      },
+      {
+        "id": "mood",
+        "kind": "select",
+        "label": "Mood",
+        "required": true,
+        "options": [
+          {
+            "value": "confident",
+            "label": "Confident"
+          },
+          {
+            "value": "chill",
+            "label": "Chill"
+          },
+          {
+            "value": "gritty",
+            "label": "Gritty"
+          },
+          {
+            "value": "hopeful",
+            "label": "Hopeful"
+          }
+        ]
+      },
+      {
+        "id": "clean",
+        "kind": "text",
+        "label": "Clean version"
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": true
-  },
+    "output": {
+      "label": "Verse",
+      "description": "A title, a hook, and lines with end-rhyme marks, editable in place."
+    },
+    "acceptance": [
+      {
+        "id": "basic",
+        "given": {
+          "topic": "sample text"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "Hook"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The free verse is made on the visitor's device and that file is never uploaded."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"toolPromises":["Turn one topic plus a style, mood and clean-mode choice into a titled rap verse with a hook, end-rhyme marks and editable lines."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "870dd9642c05b8291cebf498ffaa7bd4bd33086264b256c8ab2db6fd33ec510b",
   "assetPlan": [
-    {
-      "path": "/images/hero-writer.png",
-      "subject": "",
-      "purpose": "",
-      "alt": "A writer drafting bars in a notebook",
-      "source": "https://images.pexels.com/photos/8626375/pexels-photo-8626375.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-writing-in-notebook-8626375/",
-      "license": "pexels-license",
-      "attribution": "cottonbro studio via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": ""
-    },
-    {
-      "path": "/images/entities/cmp-price.svg",
-      "subject": "Price",
-      "purpose": "",
-      "alt": "Price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-price",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-output.svg",
-      "subject": "Output",
-      "purpose": "",
-      "alt": "Output",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-output",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-writer.svg",
-      "subject": "Writer",
-      "purpose": "",
-      "alt": "Writer",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-writer",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-allowance.svg",
-      "subject": "Monthly allowance",
-      "purpose": "",
-      "alt": "Monthly allowance",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-allowance",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-clean.svg",
-      "subject": "Clean mode",
-      "purpose": "",
-      "alt": "Clean mode",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-clean",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-cancel.svg",
-      "subject": "Cancel",
-      "purpose": "",
-      "alt": "Cancel",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-cancel",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#ff819b;--text:#310f22;--surface:#ffe7eb;--surface-alt:#fff;--accent:#741337;--on-accent:#fff;--line:#86425a;--radius:12px}body,.ss-header{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif}h1,h2,.ss-brand{font-family:'Barlow Semi Condensed',sans-serif;font-weight:800}.ss-tool{background:var(--surface);border-radius:12px}.ss-primary{background:#741337;color:white;border-radius:6px}.ss-secondary{background:white;color:#741337;border:2px solid #741337;border-radius:6px}button:disabled,button[aria-disabled=true]{background:#a55470;color:white}input[type=text],textarea,select,input[type=range]{background:white;color:#310f22;border:2px solid #86425a;border-radius:6px}select,progress{appearance:none}progress::-webkit-progress-bar{background:#ffd2df}progress::-webkit-progress-value{background:#741337}input{accent-color:#741337}:is(button,input,textarea,select,a):hover{outline:3px solid #86425a}:focus-visible{outline:3px solid #310f22;outline-offset:4px}button:active{filter:brightness(.8);transform:translateY(2px)}",
+  {
+    "path": "/images/writers-desk.jpg",
+    "subject": "A desk with a laptop, coffee and a notebook",
+    "purpose": "",
+    "alt": "A desk with a laptop, coffee, and a notebook",
+    "source": "https://images.pexels.com/photos/36010276/pexels-photo-36010276.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/cozy-workspace-with-laptop-coffee-and-notebook-36010276/",
+    "license": "pexels-license",
+    "attribution": "azra melek via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "caption": "The verse starts as notes, then gets rewritten."
+  },
+  {
+    "path": "/images/entities/where-it-runs.svg",
+    "subject": "Where it is written",
+    "purpose": "",
+    "alt": "Where it is written",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "where-it-runs",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/output.svg",
+    "subject": "What comes back",
+    "purpose": "",
+    "alt": "What comes back",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "output",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/allowance-shape.svg",
+    "subject": "How the allowance works",
+    "purpose": "",
+    "alt": "How the allowance works",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "allowance-shape",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/billing.svg",
+    "subject": "How you pay",
+    "purpose": "",
+    "alt": "How you pay",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "billing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/account.svg",
+    "subject": "Account",
+    "purpose": "",
+    "alt": "Account",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "account",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#ff4f8b;--surface:#fff0f5;--text:#2a1020;--accent:#7a1840;--secondary:#ffd0e0;--on-accent:#fff7fa}html,body{background:var(--background);color:var(--text)}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "write-bars"
-    ],
-    "authE2E": true,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&display=swap"
+  "executableCapabilityIds": [
+    "write-bars"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Liga+Sans:wght@400;700&display=swap"],
   "ogImage": "/images/hero-writer.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Write",
-      "links": [
-        {
-          "label": "Lyrics Generator",
-          "href": "/"
-        },
-        {
-          "label": "Freestyle Rap Generator",
-          "href": "/freestyle-rap-generator/"
-        },
-        {
-          "label": "Rap song generator",
-          "href": "/rap-song-lyrics-generator/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Support",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Rap Lyrics is an independent site run by its owner.",
-  "analyticsTags": {
-    "ga4": "G-X625EZ30DD",
-    "clarity": "zuh493903m",
-    "cloudflare": "ce8b208b3ce049b1b734451e8d5adbb0",
-    "gtm": "GTM-MRPV9KTB",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "raplyrics.org"
-    }
+  {
+    "title": "Write",
+    "links": [
+      {
+        "label": "Write",
+        "href": "/"
+      },
+      {
+        "label": "Freestyle",
+        "href": "/freestyle-rap-generator/"
+      },
+      {
+        "label": "Full song",
+        "href": "/rap-song-lyrics-generator/"
+      }
+    ]
   },
-  "googleSiteVerification": "gCZoNMdyz_qBT11sl64ptq5RiVT2wReKGsJ1CcSbej8"
+  {
+    "title": "Plans",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Rap Lyrics is an independent site run by its owner. Free verses are written on your device. hello@raplyrics.org"
 }
