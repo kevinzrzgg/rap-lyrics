@@ -1,0 +1,83 @@
+{
+  "title": "AI Rap Lyrics: See a 16-Bar Verse, Then Rewrite It",
+  "description": "See a full AI-written 16-bar rap verse on a night-shift topic, spot where the rhymes are only surface-deep, rewrite the weak bars, then generate your own.",
+  "h1": "AI Rap Lyrics: What a Generated Verse Looks Like — and How to Make It Yours",
+  "heroText": "One real 16-bar verse on the night-shift example, marked and rewritten line by line — then the same topic goes back into the generator so you can edit your own draft.",
+  "ctas": [
+    {
+      "label": "Open the generator with the night-shift topic",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "What the search is really asking",
+      "body": "Type “AI rap lyrics” into a search box and you are not hunting for a definition. You want to see what machine-written rap actually looks like — the rhyme habits, the syllable feel, the places it goes hollow — so you can judge it and know exactly what you would change. Claims cannot show you that. One verse can.\n\nBelow is a complete draft on this site's night-shift example, in exactly the shape the generator hands it over: a title, a hook, sixteen bars in groups of four. Then the draft gets marked where the rhymes are only skin-deep, the weak bars get rewritten in place, and the same topic goes back into the tool so you can run the identical work on your own version. Everything on this page is output and labor, not a promise."
+    },
+    {
+      "id": "verse",
+      "title": "The centerpiece: one real 16-bar verse",
+      "body": "This is a raw first draft, before any editing — title first, then the hook, then the verse:\n\n**Night Shift**\n\n**Hook**\nPunch in, punch out, the whole town’s in bed,\nI trade my nights for the days ahead.\n\n**01–04 · Set the scene**\nScanner beeping, shelves stacked to the top,\nThird shift’s quiet and the clock won’t stop.\nSteel toes tracing the painted line,\nEverybody’s home, so the thought is mine.\n\n**05–08 · Work the room**\nBox cutter out, tape across the seam,\nI’m chasing a dream, or so it would seem.\nFreezer door swings wide at two a.m.,\nFrost on my sleeves, cold up to the hem.\n\n**09–12 · Let something happen**\nFour-fifteen and the forklift’s down,\nSilence so loud it circles the town.\nI think about my brother back at the block,\nRiding his bike to a nine o’clock.\n\n**13–16 · Bring it home**\nSix a.m., the day crew’s in the bay,\nMeditation over, contemplating the day.\nPunch out past the break-room light,\nHome by seven, blinds pulled tight.\n\nRead it once straight through before you judge it. The shape is what you should expect when the draft is good: a scene, a turn toward the brother at bar eleven, a close at punch-out. Notice the syllable feel too — most bars sit near ten to twelve syllables and land a stressed word close to the end, which is what makes them readable over a steady count. Then say bars five and six out loud, and you will feel exactly where the craft drops off. That is the next section."
+    },
+    {
+      "id": "critique",
+      "title": "Where the rhymes are only surface-deep",
+      "body": "Three bars in this draft rhyme cleanly and carry nothing. Marking them here teaches the check you will run on every draft you generate, yours or anyone's. Small models do this because they are built to complete a rhyme, not to keep a story honest: given an end word to match, they reach for whatever fits the sound before they ask whether it fits the scene.",
+      "items": [
+        {
+          "title": "Bar 06 — the filler setup",
+          "body": "“I’m chasing a dream, or so it would seem.” It rhymes with “seam” cleanly, and that is the trap. Ask what bar six added that bar five did not already say: nothing. Swap in any job — cook, nurse, driver — and the line still scans. That is the tell: a bar that survives any topic belongs to no topic."
+        },
+        {
+          "title": "Bar 10 — the rhyme that stands still",
+          "body": "“Silence so loud it circles the town.” It sounds like an image, but the narrator never leaves the warehouse, so “the town” is decoration. The pair rhymes and the story has not moved a foot. When a rhyming pair advances nothing, one line is earning its place and the other is renting it."
+        },
+        {
+          "title": "Bar 14 — the hollow multisyllabics",
+          "body": "“Meditation over, contemplating the day.” Two long words with matching endings — the move that makes small-model output sound accomplished on first listen. A listener cannot picture one thing in that bar. Length is not content: if you cannot see it, you cannot remember it."
+        }
+      ]
+    },
+    {
+      "id": "rewrite",
+      "title": "Rewriting the weak bars, before and after",
+      "body": "The fix is the same every time, and it is the pass you will run on your own drafts. One: ask what the bar added that the bar before it did not say. Two: keep the end sound — the rhyme pair is doing its job even when the words are not. Three: trade the decoration for a detail you can see or hear in the scene. Here are the three marked bars, before and after.",
+      "items": [
+        {
+          "title": "Bar 06 · before and after",
+          "body": "**Before:** “I’m chasing a dream, or so it would seem.”\n**After:** “Somebody’s order, somebody’s dream.”\n\nThe dream now belongs to the boxes the narrator is taping, so the bar earns its rhyme instead of borrowing a cliché. The “seam / dream” pair survives; the meaning moves."
+        },
+        {
+          "title": "Bar 10 · before and after",
+          "body": "**Before:** “Silence so loud it circles the town.”\n**After:** “Freezer hum the only sound around.”\n\n“Around” is a weaker rhyme than “town” on paper, but the line now names the actual sound in the room, so the quiet becomes something the listener hears. Trade a pretty rhyme for a true one — the listener keeps the true one."
+        },
+        {
+          "title": "Bar 14 · before and after",
+          "body": "**Before:** “Meditation over, contemplating the day.”\n**After:** “I hand off the silence, they hand me the day.”\n\nSame end sound, no borrowed vocabulary, and the bar now shows the shift change — the one thing actually happening at six a.m. When two long words impress but say nothing, cut both and state the action."
+        }
+      ]
+    },
+    {
+      "id": "regenerate",
+      "title": "Open the same topic in the generator",
+      "body": "The verse above started as a topic, a style and a mood — the same three inputs the generator on the home page takes. The button below sends the night-shift topic straight into it. Pick a style and a mood, then tap **Generate lyrics**. When your draft comes back, run the pass from the last section before you change anything else: mark the bars that rhyme but stand still, keep the end sounds, trade decoration for detail. Once your version reads the way you want, take it to the [freestyle rap generator](/freestyle-rap-generator/) drill — read two bars, look away, make up the next two — and find out which lines you actually remember."
+    },
+    {
+      "id": "limits",
+      "title": "What to expect from the free on-device model",
+      "body": "The free model is small, so its first drafts are starting points, not keepers — plan the marking-and-rewriting pass shown above into every session, because that pass is where the verse gets good. How long a draft takes depends on your device, and the first load is slower than the ones after it, so give the opening a moment before judging the pace. When you regenerate, the previous version stays on screen, so you can compare drafts instead of losing the one you almost liked. Beyond that, no promises: judge every draft by the read-through, not by the wait."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the generator write lyrics in languages other than English?",
+      "answer": "No. The generator writes English lyrics, which is what this site covers."
+    },
+    {
+      "question": "Can I take my verse off the page when it's done?",
+      "answer": "Yes. Once your edits are in, the generator lets you copy the lyrics or download them as a text file."
+    }
+  ]
+}

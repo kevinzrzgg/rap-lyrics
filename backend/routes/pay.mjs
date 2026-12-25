@@ -7,13 +7,17 @@ function providerEnvironment(env) {
 
 const WAFFO_API_BASE = "https://api.waffo.ai";
 
-// The pricing contract (plan pricing.md): Free $0 on device; Pro $9.99 a month
-// (400 full-song generations); Pro yearly $89.99 (the same 400, save 25%
-// against twelve monthly payments); Studio $21.02 a month, monthly only
-// (1,200 generations, priced so the tier's gross margin stays at or above 50%
-// at the contract's provider cost). The contract sells no intro price and no
-// credit pack: these tiers are the only things checkout can charge, and the
-// ids here match the contract's tier ids exactly (pro, pro-annual, studio).
+// The pricing contract (plan pricing.md) as the owner extended it on the
+// pricing page (offer decisions, owner's chat 2026-12-25): four tiers — Free,
+// Pro (month + year), Studio (month + year) and a one-off Credit Pack. Pro
+// $9.99 a month (400 full-song generations), Pro yearly $89.99; Studio
+// $21.02 a month (1,200 generations, priced so the tier's gross margin stays
+// at or above 50% at the contract's provider cost) or $249.99 a year; Credit
+// Pack $3.99 once for 140 cloud generations that never expire. No intro
+// price anywhere: the owner worked out a $2 first month would lose money, so
+// every tier renews at its preset price. These tiers are the only things
+// checkout can charge, and the ids here match the page's tier ids exactly
+// (pro, pro-annual, studio, studio-annual, pack).
 const PRICES = {
   free: {
     id: "free", name: "Free", amount_usd: 0, period: "month",
@@ -30,6 +34,14 @@ const PRICES = {
   studio: {
     id: "studio", name: "Studio", amount_usd: 21.02, period: "month",
     cloud_generations_per_month: 1200,
+  },
+  "studio-annual": {
+    id: "studio-annual", name: "Studio yearly", amount_usd: 249.99, period: "year",
+    cloud_generations_per_month: 1200,
+  },
+  pack: {
+    id: "pack", name: "Credit Pack", amount_usd: 3.99, period: "once",
+    cloud_generations_total: 140,
   },
 };
 
@@ -162,12 +174,26 @@ async function handlePay(request, env, ctx, pathname) {
     const { getUserFromSession } = await import("../session.mjs");
     const user = await getUserFromSession(env, request);
     const active = user && (!user.currentPeriodEnd || Date.parse(user.currentPeriodEnd) > Date.now());
-    const plan = active && ["pro", "pro-annual", "studio"].includes(user.tier) ? user.tier : "free";
+    const plan = active && ["pro", "pro-annual", "studio", "studio-annual", "pack"].includes(user.tier)
+      ? user.tier
+      : "free";
     const paid = plan !== "free";
     const limits = paid
-      ? { metered_units_per_month: plan === "studio" ? 1200 : 400, song_sections: "verses + hook + bridge" }
+      ? plan === "pack"
+        ? { metered_units_total: PRICES.pack.cloud_generations_total, no_expiry: true, song_sections: "verses + hook + bridge" }
+        : { metered_units_per_month: plan === "studio" || plan === "studio-annual" ? 1200 : 400, song_sections: "verses + hook + bridge" }
       : { metered_units_per_month: 0, verse_bars: 16, song_sections: "verse + hook" };
-    return json({ paid, plan, limits, used: {} });
+    // What each tier's allowance is, in the numbers the Worker enforces above —
+    // so a caller (and QA) can read the entitlements without re-deriving them.
+    const plans = {
+      free: { limits: { metered_units_per_month: 0, verse_bars: 16, song_sections: "verse + hook" } },
+      pro: { limits: { metered_units_per_month: 400, song_sections: "verses + hook + bridge" } },
+      "pro-annual": { limits: { metered_units_per_month: 400, song_sections: "verses + hook + bridge" } },
+      studio: { limits: { metered_units_per_month: 1200, song_sections: "verses + hook + bridge" } },
+      "studio-annual": { limits: { metered_units_per_month: 1200, song_sections: "verses + hook + bridge" } },
+      pack: { limits: { metered_units_total: 140, no_expiry: true, song_sections: "verses + hook + bridge" } },
+    };
+    return json({ paid, plan, limits, plans, used: {} });
   }
 
   if (pathname === "/api/pay/status") {

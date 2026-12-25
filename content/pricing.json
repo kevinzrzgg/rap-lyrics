@@ -1,6 +1,6 @@
 {
   "title": "Rap Lyrics Generator Pricing – $9.99 Pro, Free on Device",
-  "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, or $89.99 a year, and Studio is $21.02 a month for 1,200 generations. Secure hosted checkout, cancel anytime.",
+  "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, or $89.99 a year, Studio is $21.02 a month (or $249.99 a year) for 1,200 generations, and a $3.99 credit pack buys 140 one-off generations. Secure hosted checkout, cancel anytime.",
   "h1": "Rap Lyrics generator pricing",
   "heroText": "Rap Lyrics pricing is simple: the verse on your device is free, no sign-up and no daily limit, and Pro is for writers who want the whole song, written faster and with tighter rhymes.",
   "ctas": [
@@ -52,8 +52,23 @@
           "title": "Studio",
           "billing": "month",
           "price": "$21.02",
-          "priceNote": "a month, monthly only",
+          "priceNote": "a month, cancel anytime",
           "body": "Everything in Pro, three times the volume: 1,200 full-song generations a month. Spread over a 30-day month, that is 40 full songs a day — three times what the Pro allowance covers."
+        },
+        {
+          "title": "Studio yearly",
+          "billing": "year",
+          "price": "$20.83",
+          "priceWas": "$21.02",
+          "priceNote": "a month when billed yearly — $249.99 a year",
+          "body": "Everything in Studio, billed once a year: 1,200 full-song generations every month of the year. Cancel anytime, keep access to the end of the period."
+        },
+        {
+          "title": "Credit Pack",
+          "billing": "once",
+          "price": "$3.99",
+          "priceNote": "one payment — 140 cloud generations that never expire",
+          "body": "No subscription: one $3.99 payment buys 140 full-song generations on the cloud model, with no expiry date. When the pack runs out, buy another or move up to Pro."
         }
       ]
     },

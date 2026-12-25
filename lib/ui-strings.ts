@@ -60,6 +60,8 @@ const primary = {
   prCtaPro: "Get Pro monthly",
   prCtaProYearly: "Get Pro yearly",
   prCtaStudio: "Get Studio — $21.02 a month",
+  prCtaStudioYearly: "Get Studio yearly",
+  prCtaPack: "Buy the credit pack",
   prManage: "Manage or cancel your plan",
   prSoon: "Paid plans are not on sale yet. The on-device verse is free today.",
   vgExampleCredit: "Examples written with this tool, free to use and adapt",
