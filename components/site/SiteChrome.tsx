@@ -28,12 +28,19 @@ function brandMark() {
   );
 }
 
-// Shown when the worker sent the visitor home with ?sign_in=unavailable
-// (Google sign-in not configured): a plain-language note, never a raw error.
+// Shown when the worker sends the visitor back with ?sign_in=failed (a
+// Google sign-in that did not finish, including one that began at a paid-plan
+// checkout — the pricing page keeps that visitor near the button they
+// clicked) or ?sign_in=unavailable (Google sign-in not configured): a
+// plain-language note, never a raw error.
 function SignInUnavailableNote() {
-  const [show, setShow] = useState(false);
-  useEffect(() => { setShow(new URLSearchParams(window.location.search).get("sign_in") === "unavailable"); }, []);
-  if (!show) return null;
+  const [kind, setKind] = useState<null | "failed" | "unavailable">(null);
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("sign_in");
+    setKind(value === "failed" ? "failed" : value === "unavailable" ? "unavailable" : null);
+  }, []);
+  if (!kind) return null;
+  const failed = kind === "failed";
   return (
     <div className="ss-container" role="status">
       <p
@@ -45,7 +52,9 @@ function SignInUnavailableNote() {
           background: "var(--paper, #fff)",
         }}
       >
-        Signing in isn&apos;t available right now, so starting a paid plan checkout is paused too. The free generator still works — and once sign-in is back, buying a plan takes it up from there.
+        {failed
+          ? "Google sign-in didn’t finish, so the checkout was paused — nothing was charged and your plan didn’t change. Try the plan button again, or keep using the free generator."
+          : "Signing in isn’t available right now, so starting a paid plan checkout is paused too. The free generator still works — and once sign-in is back, buying a plan takes it up from there."}
       </p>
     </div>
   );

@@ -111,6 +111,9 @@ function json(body, status = 200) {
 // checkout route writes them straight into shipsite_events here, in
 // events.mjs's row shape. A measurement failure must never change the
 // redirect or the human page, so the insert is wrapped in its own try/catch.
+// Owner's funnel names map onto these one-to-one: checkout_started =
+// checkout_opened, checkout_signin_required = login_required,
+// checkout_error = payment_error.
 async function recordEvent(env, name, path, props) {
   if (!env.DB) return;
   try {
@@ -236,9 +239,9 @@ async function handlePay(request, env, ctx, pathname) {
           const here = `${checkoutUrl.pathname}${checkoutUrl.search}`;
           return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(here)}`, request.url).toString(), 302);
         }
-        // Google sign-in is not configured: a plain-language note on the home
-        // page (not a raw error page).
-        return Response.redirect(new URL("/?sign_in=unavailable", request.url).toString(), 302);
+        // Google sign-in is not configured: back to the pricing page with a
+        // plain-language note (not a raw error page, not home).
+        return Response.redirect(new URL("/pricing/?sign_in=failed", request.url).toString(), 302);
       }
       // JSON/fetch callers keep a machine answer.
       return json({ error: "sign_in_required" }, 401);

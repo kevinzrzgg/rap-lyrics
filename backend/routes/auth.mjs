@@ -6,6 +6,15 @@ const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
 const GOOGLE_USERINFO = "https://openidconnect.googleapis.com/v1/userinfo";
 
+// Where a failed sign-in goes. A sign-in that started from a paid-plan
+// checkout (the pricing page's buttons set rl_next=/api/pay/checkout?…)
+// must come back to the pricing page with a friendly note — never home.
+function signInFailedRedirect(request, url) {
+  const nextCookie = request.headers.get("Cookie")?.match(/rl_next=([^;]+)/)?.[1];
+  const fromCheckout = Boolean(nextCookie && decodeURIComponent(nextCookie).startsWith("/api/pay/"));
+  return Response.redirect(`${url.origin}${fromCheckout ? "/pricing/?sign_in=failed" : "/?sign_in=failed"}`, 302);
+}
+
 export function googleReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
@@ -28,7 +37,12 @@ export async function handleAuth(request, env, ctx, pathname) {
       // get the 409 machine error.
       const accept = request.headers.get("Accept") ?? "";
       if (accept.includes("text/html")) {
-        return Response.redirect(`${url.origin}/?sign_in=unavailable`, 302);
+        const nextRaw = url.searchParams.get("next") ?? url.searchParams.get("returnTo") ?? "";
+        const nextStart = nextRaw.startsWith("/") && !nextRaw.startsWith("//") ? nextRaw : "";
+        return Response.redirect(
+          `${url.origin}${nextStart.startsWith("/api/pay/") ? "/pricing/?sign_in=failed" : "/?sign_in=unavailable"}`,
+          302,
+        );
       }
       return new Response(JSON.stringify({ error: "google_auth_not_configured" }), { status: 409, headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
@@ -48,8 +62,11 @@ export async function handleAuth(request, env, ctx, pathname) {
     authUrl.searchParams.set("state", state);
     authUrl.searchParams.set("prompt", "select_account");
     const headers = new Headers({ Location: authUrl.toString(), "Cache-Control": "no-store" });
-    headers.append("Set-Cookie", `rl_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
-    if (nextSafe) headers.append("Set-Cookie", `rl_next=${encodeURIComponent(nextSafe)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+      // Thirty minutes: Google sign-in can take a slow reader far longer
+      // than ten, and an expired rl_next cookie was the way a mid-checkout
+      // sign-in sent the visitor home instead of back to their plan.
+      headers.append("Set-Cookie", `rl_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=1800`);
+    if (nextSafe) headers.append("Set-Cookie", `rl_next=${encodeURIComponent(nextSafe)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=1800`);
     return new Response(null, { status: 302, headers });
   }
 
@@ -61,7 +78,7 @@ export async function handleAuth(request, env, ctx, pathname) {
       const state = url.searchParams.get("state");
       const stateCookie = request.headers.get("Cookie")?.match(/rl_oauth_state=([^;]+)/)?.[1];
       if (!code || !state || !stateCookie || state !== decodeURIComponent(stateCookie)) {
-        return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+        return signInFailedRedirect(request, url);
       }
       // First DB use of the deployment: make sure the schema exists before the
       // user row is written.
@@ -77,10 +94,10 @@ export async function handleAuth(request, env, ctx, pathname) {
         grant_type: "authorization_code",
       }),
     });
-    if (!tokenRes.ok) return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+    if (!tokenRes.ok) return signInFailedRedirect(request, url);
     const tokens = await tokenRes.json();
     const infoRes = await fetch(GOOGLE_USERINFO, { headers: { Authorization: `Bearer ${tokens.access_token}` } });
-    if (!infoRes.ok) return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+    if (!infoRes.ok) return signInFailedRedirect(request, url);
     const info = await infoRes.json();
     const sub = String(info.sub);
     await env.DB.prepare(
@@ -102,9 +119,10 @@ export async function handleAuth(request, env, ctx, pathname) {
     headers.append("Set-Cookie", `rl_next=; Path=/; HttpOnly; Max-Age=0`);
       return new Response(null, { status: 302, headers });
     } catch {
-      // Never hand the visitor a raw error body: send them home with a flag
-      // the page can read.
-      return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+      // Never hand the visitor a raw error body: send them back to where the
+      // sign-in began (pricing page for a paused checkout) with a flag the
+      // page can read.
+      return signInFailedRedirect(request, url);
     }
   }
 

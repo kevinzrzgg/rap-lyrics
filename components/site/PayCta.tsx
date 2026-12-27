@@ -16,41 +16,50 @@ type PayStatus = { keysBound?: boolean; salesOpen?: boolean; ready?: boolean; mo
  * studio), so a link charges exactly the card it sits on.
  */
 export default function PayCta({ plan, label, className, note = true, noteText }: { plan: string; label: string; className?: string; note?: boolean; noteText?: string }) {
-  const [open, setOpen] = useState(false);
+  // Three states: null = the status call is still in flight or failed, in
+  // which case the button stays a plain link — the checkout route itself
+  // answers with a plain-language page if sales are really closed, so a
+  // visitor's click is never silently held. false = the backend answered and
+  // sales are closed; true = live checkout.
+  const [open, setOpen] = useState<boolean | null>(null);
   useEffect(() => {
     let gone = false;
     fetch("/api/pay/status")
       .then((res) => (res.ok ? res.json() : null))
       .then((status: PayStatus | null) => {
-        if (!gone && status && status.ready !== false && status.mode !== "setup" && status.salesOpen === true && status.keysBound === true) setOpen(true);
+        if (gone) return;
+        setOpen(Boolean(status && status.ready !== false && status.mode !== "setup" && status.salesOpen === true && status.keysBound === true));
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!gone) setOpen(null);
+      });
     return () => {
       gone = true;
     };
   }, []);
+  const closed = open === false;
   return (
-    <span className={`pay-cta-soon ${className ?? ""}`} data-sales-open={open ? "true" : "false"}>
+    <span className={`pay-cta-soon ${className ?? ""}`} data-sales-open={open === true ? "true" : closed ? "false" : "pending"}>
       <a
-        className={`btn btn-primary plan-cta${open ? "" : " btn-ghost-disabled"}`}
+        className={`btn btn-primary plan-cta${closed ? " btn-ghost-disabled" : ""}`}
         href={`/api/pay/checkout?plan=${plan}`}
         data-shipsite-checkout="true"
         data-product={plan}
         data-shipsite-cta="true"
         data-shipsite-moment="page"
         data-shipsite-offer={plan}
-        aria-disabled={open ? undefined : "true"}
+        aria-disabled={closed ? "true" : undefined}
         onClick={
-          open
-            ? undefined
-            : (event) => {
+          closed
+            ? (event) => {
                 event.preventDefault();
               }
+            : undefined
         }
       >
         {label}
       </a>
-      {!open && note ? (
+      {closed && note ? (
         <span className="pay-cta-note">{noteText ?? "Paid plans are coming soon. The on-device verse is free today."}</span>
       ) : null}
     </span>
