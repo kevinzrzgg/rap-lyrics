@@ -10,7 +10,7 @@
 //     /api/auth/google/start?returnTo=<this page>; not ready or no answer, a disabled "Sign-in coming soon" button.
 //   - Signed in: the avatar (the Google picture, else the initial) and the name or the email before the @
 //     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
-//     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
+//     Upgrade (straight to Pro checkout) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
 //     data-shipsite-sign-out — a button that fetches, never a bare link to the API).
 //   - The state is read from GET /api/auth/me on every page load and on pageshow (a page restored by Back), so the page
 //     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked only
@@ -217,7 +217,12 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
-        : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+        : plan === "free" ? (
+            // A control that names the Pro plan goes straight to that plan's
+            // checkout (never to the pricing page): the browser leaves at once,
+            // and checkout itself handles the signed-out sign-in step.
+            <a href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta="true" data-shipsite-moment="account" data-shipsite-offer="pro" style={look.item}>{words.upgrade}</a>
+          ) : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );

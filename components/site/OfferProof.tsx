@@ -39,9 +39,22 @@ export default function OfferProof() {
 
   return (
     <aside className="offer-proof" role="region" data-conversion-proof="usage" aria-label="Offer terms and recent results">
-      <p className="offer-proof-terms">
-        <strong>Refund and cancel.</strong> Pro is not on sale yet, so nothing is charged and there is nothing to cancel. When Pro opens, you cancel any time and a refund follows the terms on this page. No charge before that.
-      </p>
+      <table className="offer-terms">
+        <tbody>
+          <tr>
+            <th scope="row">Charged now</th>
+            <td>Nothing — Pro is not on sale yet.</td>
+          </tr>
+          <tr>
+            <th scope="row">Cancel</th>
+            <td>Nothing to cancel today. When Pro opens, you cancel any time.</td>
+          </tr>
+          <tr>
+            <th scope="row">Refund</th>
+            <td>Follows the refund terms on this page once Pro is on sale.</td>
+          </tr>
+        </tbody>
+      </table>
       <p className="offer-proof-count" data-results-7d={results ?? ""}>
         {results === null
           ? "Recent results are counted on this site and shown here once the count loads."

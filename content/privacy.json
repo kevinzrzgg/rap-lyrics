@@ -18,7 +18,17 @@
     {
       "id": "retention-rights",
       "title": "How long, and your choices",
-      "body": "Account data is kept until you ask for deletion; billing records are kept as tax law requires. To delete your account or ask about your data, write through the contact form. Personal information is never sold or shared for advertising."
+      "body": "Account data is kept until you ask for deletion; billing records are kept as tax law requires. To delete your account or ask about your data, write through the contact form. Personal information is never sold or shared for advertising.",
+      "table": {
+        "caption": "How long each kind of data is kept",
+        "columns": ["Data", "How long it is kept"],
+        "rows": [
+          { "cells": ["Account data", "Until you ask for deletion"] },
+          { "cells": ["Billing records", "As tax law requires"] },
+          { "cells": ["Server error logs", "30 days"] },
+          { "cells": ["Files processed with cloud storage on", "At most 7 days, then deleted automatically"] }
+        ]
+      }
     },
     {
       "id": "children",

@@ -387,6 +387,11 @@ ul.doc-points ul.doc-point-list {
 .plan-card .btn.btn-quiet:hover { border-color: var(--accent); color: var(--accent); }
 .offer-proof { margin: 12px 0 0; }
 .offer-proof p { font-size: 0.875rem; }
+.offer-terms { border-collapse: collapse; font-size: 0.875rem; inline-size: 100%; margin: 0 0 8px; }
+.offer-terms th, .offer-terms td { border-bottom: 1px solid var(--edge); padding: 5px 0; text-align: left; vertical-align: top; }
+.offer-terms tr:last-child th, .offer-terms tr:last-child td { border-bottom: 0; }
+.offer-terms th { font-weight: 700; white-space: nowrap; padding-inline-end: 12px; }
+.offer-terms td { color: var(--text); }
 .plan-featured { border: 2px solid var(--accent); }
 .plan-featured .plan-cta { min-height: 52px; }
 .hint-error { color: #92002a; }

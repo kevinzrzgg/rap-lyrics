@@ -1,4 +1,4 @@
-import type { PageContent, SiteConfig, Route } from "@/lib/content";
+import type { PageContent, PageTable, SiteConfig, Route } from "@/lib/content";
 import { Section, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
@@ -7,7 +7,8 @@ import BillingToggle from "@/components/site/BillingToggle";
 import OfferProof from "@/components/site/OfferProof";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
+import FactsTable from "@/components/site/FactsTable";
+
 type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
 
 /** The paid control names its plan and the contract's price. Sales are not
@@ -29,29 +30,6 @@ function planCtaId(plan: PlanItem): string {
   if (plan.title.startsWith("Studio")) return "studio";
   if (plan.title.startsWith("Credit Pack")) return "pack";
   return "pro";
-}
-
-/** A facts table from the content: first column reads as row labels, every other cell carries its column's name for the phone restack. */
-function FactsTableBlock({ table }: { table: FactsTable }) {
-  return (
-    <div className="table-wrap">
-      <table>
-        {table.caption ? <caption>{table.caption}</caption> : null}
-        <thead>
-          <tr>{table.columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>
-        </thead>
-        <tbody>
-          {table.rows.map((r, i) => (
-            <tr key={i}>
-              {r.cells.map((c, j) =>
-                j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j} data-label={table.columns[j] ?? ""}>{c}</td>
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
 }
 
 /**
@@ -121,20 +99,27 @@ export default function PricingPage({ content, config, route }: { content: PageC
           if (section.table) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body} band={section.id === "comparison"}>
-                <FactsTableBlock table={section.table} />
-                {(section.table as FactsTable).lastCheckedAt ? (
-                  <p className="table-checked">
-                    Checked{" "}
-                    <time dateTime={(section.table as FactsTable).lastCheckedAt}>
-                      {new Date(`${(section.table as FactsTable).lastCheckedAt}T00:00:00Z`).toLocaleDateString("en-GB", {
-                        day: "numeric",
-                        month: "long",
-                        year: "numeric",
-                        timeZone: "UTC",
-                      })}
-                    </time>
-                  </p>
-                ) : null}
+                {(() => {
+                  const table = section.table as PageTable & { lastCheckedAt?: string };
+                  return (
+                    <>
+                      <FactsTable table={table} />
+                      {table.lastCheckedAt ? (
+                        <p className="table-checked">
+                          Checked{" "}
+                          <time dateTime={table.lastCheckedAt}>
+                            {new Date(`${table.lastCheckedAt}T00:00:00Z`).toLocaleDateString("en-GB", {
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                              timeZone: "UTC",
+                            })}
+                          </time>
+                        </p>
+                      ) : null}
+                    </>
+                  );
+                })()}
               </Section>
             );
           }
