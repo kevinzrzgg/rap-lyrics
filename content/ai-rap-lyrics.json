@@ -14,7 +14,7 @@
     {
       "id": "answer",
       "title": "What the search is really asking",
-      "body": "Type “AI rap lyrics” into a search box and you are not hunting for a definition. You want to see what machine-written rap actually looks like — the rhyme habits, the syllable feel, the places it goes hollow — so you can judge it and know exactly what you would change. Claims cannot show you that. One verse can.\n\nBelow is a complete draft on this site's night-shift example, in exactly the shape the generator hands it over: a title, a hook, sixteen bars in groups of four. Then the draft gets marked where the rhymes are only skin-deep, the weak bars get rewritten in place, and the same topic goes back into the tool so you can run the identical work on your own version. Everything on this page is output and labor, not a promise."
+      "body": "Type “AI rap lyrics” into a search box and you are not hunting for a definition. You want to see what machine-written rap actually looks like — the rhyme habits, the syllable feel, the places it goes hollow — so you can judge it and know exactly what you would change. Claims cannot show you that. One verse can.\n\nThe tool that made the draft below is this site's own AI rap lyrics generator — the free rap lyrics generator on the home page. It runs in your browser: type a topic, pick a style and a mood, and it writes a 16-bar verse with a hook back on the spot, no sign-up. Reading one real draft through that whole life cycle — read, mark, rewrite, regenerate — is the fastest way to judge what the tool gives you, on this site or anywhere else.\n\nBelow is a complete draft on this site's night-shift example, in exactly the shape the generator hands it over: a title, a hook, sixteen bars in groups of four. Then the draft gets marked where the rhymes are only skin-deep, the weak bars get rewritten in place, and the same topic goes back into the tool so you can run the identical work on your own version. Everything on this page is output and labor, not a promise."
     },
     {
       "id": "verse",
@@ -61,16 +61,24 @@
     },
     {
       "id": "regenerate",
-      "title": "Open the same topic in the generator",
-      "body": "The verse above started as a topic, a style and a mood — the same three inputs the generator on the home page takes. The button below sends the night-shift topic straight into it. Pick a style and a mood, then tap **Generate lyrics**. When your draft comes back, run the pass from the last section before you change anything else: mark the bars that rhyme but stand still, keep the end sounds, trade decoration for detail. Once your version reads the way you want, take it to the [freestyle rap generator](/freestyle-rap-generator/) drill — read two bars, look away, make up the next two — and find out which lines you actually remember."
+      "title": "Open the same topic in the online rap lyrics generator",
+      "body": "The verse above started as a topic, a style and a mood — the same three inputs the online rap lyrics generator on the home page takes.\n\nThe button below sends the night-shift topic straight into it. Pick a style and a mood, then tap **Generate lyrics**. When your draft comes back, run the pass from the last section before you change anything else: mark the bars that rhyme but stand still, keep the end sounds, trade decoration for detail. Once your version reads the way you want, take it to the [freestyle rap generator](/freestyle-rap-generator/) drill — read two bars, look away, make up the next two — and find out which lines you actually remember."
     },
     {
       "id": "limits",
-      "title": "What to expect from the free on-device model",
-      "body": "The free model is small, so its first drafts are starting points, not keepers — plan the marking-and-rewriting pass shown above into every session, because that pass is where the verse gets good. How long a draft takes depends on your device, and the first load is slower than the ones after it, so give the opening a moment before judging the pace. When you regenerate, the previous version stays on screen, so you can compare drafts instead of losing the one you almost liked. Beyond that, no promises: judge every draft by the read-through, not by the wait."
+      "title": "What to expect from the free rap lyrics generator",
+      "body": "The free rap lyrics generator runs a small model on your own device, so its first drafts are starting points, not keepers — plan the marking-and-rewriting pass shown above into every session, because that pass is where the verse gets good. How long a draft takes depends on your device, and the first load is slower than the ones after it, so give the opening a moment before judging the pace. When you regenerate, the previous version stays on screen, so you can compare drafts instead of losing the one you almost liked. Beyond that, no promises: judge every draft by the read-through, not by the wait."
     }
   ],
   "faq": [
+    {
+      "question": "Is this a free rap lyrics generator?",
+      "answer": "Yes. The generator on the home page is a free rap lyrics generator: it runs entirely in your browser, and generating, editing, copying and downloading a verse cost nothing. There is no daily limit on the on-device path, and no account is needed to use it."
+    },
+    {
+      "question": "Can I use this as an online rap lyrics generator without signing up?",
+      "answer": "Yes. The AI rap lyrics generator runs in your browser, so you can open the home page, type a topic and get a verse without signing up or creating an account. Sign-in only comes into it if you later decide to buy a plan for the paid cloud features — the free path never asks for one."
+    },
     {
       "question": "Does the generator write lyrics in languages other than English?",
       "answer": "No. The generator writes English lyrics, which is what this site covers."

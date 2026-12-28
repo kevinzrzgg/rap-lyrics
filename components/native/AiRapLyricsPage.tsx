@@ -8,7 +8,7 @@ import { RichText } from "@/components/site/RichText";
 // The AI rap lyrics guide: the six approved sections in order — the raw
 // 16-bar verse, the marked critique cards, the before/after rewrite cards,
 // the generator hand-off (its primary CTA sits right under the section whose
-// copy says "the button below"), and the expectations — with the two FAQs.
+// copy says "the button below"), and the expectations — with the FAQs.
 // Words come straight from content/ai-rap-lyrics.json; nothing is reworded.
 
 export default function AiRapLyricsPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
