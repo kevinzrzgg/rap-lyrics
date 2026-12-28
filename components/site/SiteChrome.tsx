@@ -28,14 +28,36 @@ function brandMark() {
   );
 }
 
-// Shown when the worker sent the visitor home with ?sign_in=unavailable
-// (Google sign-in not configured): a plain-language note, never a raw error.
-function SignInUnavailableNote() {
-  const [show, setShow] = useState(false);
-  useEffect(() => { setShow(new URLSearchParams(window.location.search).get("sign_in") === "unavailable"); }, []);
-  if (!show) return null;
+// Shown when the worker sent the visitor back from the sign-in / checkout
+// chain with a flag (?sign_in=unavailable: Google sign-in not configured;
+// ?sign_in=failed or ?checkout_error=…: the flow didn't finish). A
+// plain-language note, never a raw error, and never a silent home bounce.
+function FlowNote() {
+  const [note, setNote] = useState<{ kind: "error" | "status"; text: string } | null>(null);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const signIn = params.get("sign_in");
+    const checkoutError = params.get("checkout_error");
+    if (signIn === "unavailable") {
+      setNote({
+        kind: "status",
+        text: "Signing in isn't available right now, so starting a paid plan checkout is paused too. The free generator still works — and once sign-in is back, buying a plan takes it up from there.",
+      });
+    } else if (signIn === "failed" || checkoutError === "sign_in") {
+      setNote({
+        kind: "error",
+        text: "Sign-in didn't complete, so the checkout didn't open and nothing was charged. Your plan is still waiting on the pricing page — click its button again and sign in when Google asks. If it keeps failing, check that cookies are allowed for this site.",
+      });
+    } else if (checkoutError === "start") {
+      setNote({
+        kind: "error",
+        text: "The checkout couldn't be started, so nothing was charged. Try the plan's button again in a moment.",
+      });
+    }
+  }, []);
+  if (!note) return null;
   return (
-    <div className="ss-container" role="status">
+    <div className="ss-container" role={note.kind === "error" ? "alert" : "status"}>
       <p
         style={{
           margin: "12px 0 0",
@@ -45,7 +67,7 @@ function SignInUnavailableNote() {
           background: "var(--paper, #fff)",
         }}
       >
-        Signing in isn&apos;t available right now, so starting a paid plan checkout is paused too. The free generator still works — and once sign-in is back, buying a plan takes it up from there.
+        {note.text}
       </p>
     </div>
   );
@@ -70,7 +92,7 @@ export function SiteHeader({
   return (
     <>
       <header className="site-header">
-        <SignInUnavailableNote />
+        <FlowNote />
       <div className="ss-container">
         <a className="brand" href="/" aria-label={`${config.brandName} home`}>
           {config.brandLogo ? (

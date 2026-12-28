@@ -236,9 +236,9 @@ async function handlePay(request, env, ctx, pathname) {
           const here = `${checkoutUrl.pathname}${checkoutUrl.search}`;
           return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(here)}`, request.url).toString(), 302);
         }
-        // Google sign-in is not configured: a plain-language note on the home
-        // page (not a raw error page).
-        return Response.redirect(new URL("/?sign_in=unavailable", request.url).toString(), 302);
+        // Google sign-in is not configured: back to the pricing page with a
+        // plain-language note (not a raw error page, never a home bounce).
+        return Response.redirect(new URL("/pricing/?sign_in=unavailable", request.url).toString(), 302);
       }
       // JSON/fetch callers keep a machine answer.
       return json({ error: "sign_in_required" }, 401);
@@ -287,7 +287,13 @@ async function handlePay(request, env, ctx, pathname) {
       checkoutUrl = result.checkoutUrl;
     } catch {
       await recordEvent(env, "checkout_error", "/api/pay/checkout", { plan_id: plan.id });
-      return humanPage("Checkout could not start", "The payment provider did not return a checkout page. Try again in a minute.");
+      // Failure stays where the visitor decided: back on the pricing page
+      // with a visible error note, never bounced to the homepage. Fetch
+      // callers keep a machine answer.
+      if (isBrowserNav(request)) {
+        return Response.redirect(new URL("/pricing/?checkout_error=start", request.url).toString(), 302);
+      }
+      return json({ error: "checkout_start_failed" }, 503);
     }
     return Response.redirect(checkoutUrl, 302);
   }

@@ -10,6 +10,25 @@ export function googleReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+/** Where a failed sign-in sends the visitor back: the page the flow started
+ * on (read from the rl_next cookie), with a flag that page shows as a note.
+ * A checkout resume (/api/pay/checkout?...) returns to the pricing page with
+ * a checkout_error flag, so a failed sign-in never bounces the visitor home
+ * in the middle of buying. */
+function failedReturnPath(request) {
+  const raw = request.headers.get("Cookie")?.match(/rl_next=([^;]+)/)?.[1];
+  if (!raw) return "/?sign_in=failed";
+  let next = "";
+  try {
+    next = decodeURIComponent(raw);
+  } catch {
+    next = "";
+  }
+  if (!next.startsWith("/") || next.startsWith("//")) return "/?sign_in=failed";
+  if (next.startsWith("/api/")) return "/pricing/?checkout_error=sign_in";
+  return `${next}${next.includes("?") ? "&" : "?"}sign_in=failed`;
+}
+
 export async function handleAuth(request, env, ctx, pathname) {
   const url = new URL(request.url);
 
@@ -28,7 +47,7 @@ export async function handleAuth(request, env, ctx, pathname) {
       // get the 409 machine error.
       const accept = request.headers.get("Accept") ?? "";
       if (accept.includes("text/html")) {
-        return Response.redirect(`${url.origin}/?sign_in=unavailable`, 302);
+        return Response.redirect(`${url.origin}/pricing/?sign_in=unavailable`, 302);
       }
       return new Response(JSON.stringify({ error: "google_auth_not_configured" }), { status: 409, headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
@@ -61,7 +80,7 @@ export async function handleAuth(request, env, ctx, pathname) {
       const state = url.searchParams.get("state");
       const stateCookie = request.headers.get("Cookie")?.match(/rl_oauth_state=([^;]+)/)?.[1];
       if (!code || !state || !stateCookie || state !== decodeURIComponent(stateCookie)) {
-        return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+        return Response.redirect(`${url.origin}${failedReturnPath(request)}`, 302);
       }
       // First DB use of the deployment: make sure the schema exists before the
       // user row is written.
@@ -77,10 +96,10 @@ export async function handleAuth(request, env, ctx, pathname) {
         grant_type: "authorization_code",
       }),
     });
-    if (!tokenRes.ok) return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+    if (!tokenRes.ok) return Response.redirect(`${url.origin}${failedReturnPath(request)}`, 302);
     const tokens = await tokenRes.json();
     const infoRes = await fetch(GOOGLE_USERINFO, { headers: { Authorization: `Bearer ${tokens.access_token}` } });
-    if (!infoRes.ok) return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+    if (!infoRes.ok) return Response.redirect(`${url.origin}${failedReturnPath(request)}`, 302);
     const info = await infoRes.json();
     const sub = String(info.sub);
     await env.DB.prepare(
@@ -102,9 +121,10 @@ export async function handleAuth(request, env, ctx, pathname) {
     headers.append("Set-Cookie", `rl_next=; Path=/; HttpOnly; Max-Age=0`);
       return new Response(null, { status: 302, headers });
     } catch {
-      // Never hand the visitor a raw error body: send them home with a flag
-      // the page can read.
-      return Response.redirect(`${url.origin}/?sign_in=failed`, 302);
+      // Never hand the visitor a raw error body, and never bounce them home:
+      // send them back to the page the flow started on with a flag it shows
+      // as a plain-language note.
+      return Response.redirect(`${url.origin}${failedReturnPath(request)}`, 302);
     }
   }
 
