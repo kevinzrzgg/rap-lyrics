@@ -23,7 +23,17 @@
     {
       "id": "billing",
       "title": "Billing and cancellation",
-      "body": "Pro subscriptions renew automatically each period at the price you signed up at. Cancel anytime and keep access to the end of the period you paid for. What is refundable is described in the billing questions on the [pricing page](/pricing/). Prices are in USD; any tax due is shown at checkout."
+      "body": "Pro subscriptions renew automatically each period at the price you signed up at. Cancel anytime and keep access to the end of the period you paid for. What is refundable is described in the billing questions on the [pricing page](/pricing/). Prices are in USD; any tax due is shown at checkout.",
+      "table": {
+        "caption": "Billing at a glance",
+        "columns": ["Question", "The rule"],
+        "rows": [
+          { "cells": ["Renewal", "Automatic each period, at the price you signed up at"] },
+          { "cells": ["Cancellation", "Anytime; access runs to the end of the period you paid for"] },
+          { "cells": ["Refunds", "Described in the billing questions on the pricing page"] },
+          { "cells": ["Prices and tax", "In USD; any tax due is shown at checkout"] }
+        ]
+      }
     },
     {
       "id": "liability",

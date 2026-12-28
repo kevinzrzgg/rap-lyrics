@@ -456,7 +456,7 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
   );
 
   return (
-    <div className="vg" data-tool="rap-verse-generator" data-capability="rap-verse-generator" data-operation="generate" data-state={state === "prompt" ? "error" : state} data-error={state === "prompt" ? "empty-topic" : state === "error" ? "generation" : undefined}>
+    <div className="vg" data-tool="rap-verse-generator" data-capability="write-bars" data-operation="generate" data-state={state === "prompt" ? "error" : state} data-error={state === "prompt" ? "empty-topic" : state === "error" ? "generation" : undefined}>
       <div className="vg-grid">
         {state === "result" ? (
           <details

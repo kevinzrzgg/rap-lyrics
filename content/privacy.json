@@ -32,17 +32,27 @@
       "items": [
         {
           "title": "While cloud storage is on",
-          "body": "a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked."
+          "body": "the file is kept at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked."
         },
         {
           "title": "With cloud storage off",
-          "body": "the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file."
+          "body": "the file is deleted as soon as the job finishes; processing that runs on your device uploads no file."
         },
         {
           "title": "What the site records",
-          "body": "only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+          "body": "an anonymous summary of each job only — its length, format and whether it succeeded — never a file's content or name."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Your file, under each setting",
+        "columns": ["Setting or record", "What happens"],
+        "rows": [
+          { "cells": ["Cloud storage on", "File kept at most 7 days, then deleted automatically"] },
+          { "cells": ["Cloud storage off", "File deleted as soon as the job finishes"] },
+          { "cells": ["On-device processing", "Uploads no file at all"] },
+          { "cells": ["Site job records", "Anonymous summary only — never a file's content or name"] }
+        ]
+      }
     }
   ],
   "schema": {

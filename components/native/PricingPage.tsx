@@ -6,60 +6,33 @@ import PayCta from "@/components/site/PayCta";
 import BillingToggle from "@/components/site/BillingToggle";
 import OfferProof from "@/components/site/OfferProof";
 import { uiStringsFor } from "@/lib/ui-strings";
+import FactsTableBlock, { type FactsTable } from "@/components/site/FactsTable";
 
-type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
 type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
 
-/** The paid control names its plan and the contract's price. Sales are not
- * open yet, so the control stays an honest coming-soon button (PayCta); the
- * price it states is the pricing contract's own number — the current
- * contract sells no intro price and no credit pack, so none is named. */
+/** The paid control names its plan and the contract's price and goes
+ * straight to that tier's checkout (PayCta); the price it states is the
+ * pricing contract's own number. The contract's paid tiers are pro,
+ * pro-annual and studio — no other plan is sold here. */
 function planCtaLabel(plan: PlanItem, t: ReturnType<typeof uiStringsFor>): string {
   if (plan.title.startsWith("Pro yearly")) return t.prCtaProYearly;
-  if (plan.title.startsWith("Studio yearly")) return t.prCtaStudioYearly;
   if (plan.title.startsWith("Studio")) return t.prCtaStudio;
-  if (plan.title.startsWith("Credit Pack")) return t.prCtaPack;
   return t.prCtaPro;
 }
 
 /** The contract tier id this card's control buys — the checkout link must charge exactly this plan. */
 function planCtaId(plan: PlanItem): string {
   if (plan.title.startsWith("Pro yearly")) return "pro-annual";
-  if (plan.title.startsWith("Studio yearly")) return "studio-annual";
   if (plan.title.startsWith("Studio")) return "studio";
-  if (plan.title.startsWith("Credit Pack")) return "pack";
   return "pro";
 }
 
-/** A facts table from the content: first column reads as row labels, every other cell carries its column's name for the phone restack. */
-function FactsTableBlock({ table }: { table: FactsTable }) {
-  return (
-    <div className="table-wrap">
-      <table>
-        {table.caption ? <caption>{table.caption}</caption> : null}
-        <thead>
-          <tr>{table.columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>
-        </thead>
-        <tbody>
-          {table.rows.map((r, i) => (
-            <tr key={i}>
-              {r.cells.map((c, j) =>
-                j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j} data-label={table.columns[j] ?? ""}>{c}</td>
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 /**
- * /pricing/ — the owner's four tiers (offer decisions, owner's chat
- * 2026-12-25): Free on device, Pro monthly or yearly, Studio monthly or
- * yearly, and a one-off Credit Pack, behind one billing toggle (monthly
- * default; the once-billed cards show in both views). The price each card
- * shows is the contract's, with its billing period; there is no intro price.
+ * /pricing/ — the contract's tiers: Free on device, Pro monthly or yearly
+ * (pro / pro-annual) and Studio (studio), behind one billing toggle
+ * (monthly default). The price each card shows is the contract's, with its
+ * billing period; every paid card's control goes straight to that tier's
+ * checkout.
  */
 export default function PricingPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const plansSection = content.sections.find((s) => s.id === "plans");
@@ -107,6 +80,35 @@ export default function PricingPage({ content, config, route }: { content: PageC
                   );
                 })}
               </BillingToggle>
+              <figure className="plan-allowances">
+                <table>
+                  <caption>What each plan's cloud lane writes a month</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Plan</th>
+                      <th scope="col">Price</th>
+                      <th scope="col">Cloud full-song generations a month</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Free</th>
+                      <td>$0</td>
+                      <td>0 — the on-device writer, no cloud lane</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Pro</th>
+                      <td>$9.99</td>
+                      <td>400</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Studio</th>
+                      <td>$21.02</td>
+                      <td>1,200</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </figure>
               <p className="plans-manage">
                 <a className="link-quiet" href="/api/pay/portal" data-shipsite-billing-portal="true">
                   {t.prManage}
