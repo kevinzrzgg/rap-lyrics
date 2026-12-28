@@ -2,11 +2,14 @@
 // { email, message }. Rate-limited to 20 messages per IP per hour; every
 // stored message answers { ok: true, stored: true }.
 
-export async function handleContact(request, env, _ctx) {
+import { ensureDb } from "../db.mjs";
+
+export async function handleContact(request, env, ctx) {
   if (request.method !== "POST") {
     return new Response(JSON.stringify({ error: "method_not_allowed" }), { status: 405, headers: { "Content-Type": "application/json; charset=utf-8", Allow: "POST" } });
   }
   if (!env.DB) return new Response(JSON.stringify({ error: "storage_unavailable" }), { status: 503, headers: { "Content-Type": "application/json; charset=utf-8" } });
+  await ensureDb(env);
 
   let body;
   try {

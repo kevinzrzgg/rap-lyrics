@@ -58,6 +58,15 @@ export function ensureDb(env) {
           created_at TEXT NOT NULL DEFAULT (datetime('now'))
         )`
       ).run();
+      // Contact form messages: the contact route inserts into this table.
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+          id TEXT PRIMARY KEY,
+          path TEXT,
+          payload TEXT,
+          created_at TEXT
+        )`
+      ).run();
       await env.DB.prepare(
         `CREATE TABLE IF NOT EXISTS pay_events (
           id TEXT PRIMARY KEY,
