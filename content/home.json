@@ -17,63 +17,67 @@
   ],
   "sections": [
     {
-      "body": "Type a topic in a few words, pick a style and a mood, and press Generate lyrics. The verse is written in your browser on your own device: nothing is uploaded, no account is needed, and there is no daily limit. The first run downloads a small writer to this browser and shows its progress and the time left; later runs start at once. The bars stream in line by line, and Stop keeps what is already there.",
       "id": "how-it-works",
+      "title": "How the generator works",
+      "body": "Type a topic, pick a style and a mood, and press Write my verse. The first run downloads a small writer to your browser (about 1 GB, with a progress bar and a time estimate); after that, verses are written on your device with nothing sent to a server. Clean mode is on by default, so the result has no profanity.",
       "items": [
-        "Topic: what the verse is about, in plain words (a night bus, a first cheque, your block).",
-        "Style and mood: two dropdowns that set the flow and the feeling.",
-        "Clean version: on by default, so every verse passes a radio check."
+        "Topic: one line about what the verse is about. A place, a person or a moment works better than an abstract idea.",
+        "Style and mood: two dropdowns. They set the flow and the tone, not the rhyme scheme.",
+        "Bars: 4, 8 or 16, under More options.",
+        "Clean mode: on by default; turn it off only if you want raw language."
       ],
       "steps": [
-        "Type a topic.",
-        "Pick a style and a mood.",
-        "Press Generate lyrics and read the bars as they arrive.",
-        "Edit any line, copy it or download the verse as a .txt file."
-      ],
-      "title": "How the generator works"
+        "The first run waits for the writer to download. Later runs start at once.",
+        "Bars stream in line by line, numbered, with rhymes marked.",
+        "Edit any line in place, then Copy or Download .txt."
+      ]
     },
     {
-      "body": "Every bar is numbered and editable: click a line, change the words, and the syllable count and rhyme mark stay under it. Under the verse, What should change? takes a note such as make the hook about my sister and writes another version; the last verse is kept beside the new one so you can go back. Rewrite suggestion gives you one alternative line at a time.",
       "id": "examples",
+      "title": "What a verse looks like, and how to change it",
+      "body": "Every result arrives with a title, a hook and numbered verses you can edit line by line. Select a line to see the Write another version button beside it: it rewrites that bar against the same topic and keeps the last version, so a rewrite you like less costs nothing.",
       "items": [
-        "Write another version keeps your previous verse.",
-        "Copy puts one bar or the whole verse on your clipboard.",
-        "Download saves the verse as plain text (.txt) with the title and hook.",
-        "Paste your own bars to get syllable, rhyme and cadence notes on them."
-      ],
-      "title": "What a verse looks like, and how to change it"
+        "Rewrite one line: Write another version, then Undo to bring back the previous line.",
+        "Change the place: swap the topic for a more specific street, object or hour and write again; concrete detail is what makes a bar land.",
+        "Rhyme check: paste your own 4 or 8 bars into the editor and the tool marks the rhymes and syllable counts against the beat."
+      ]
     },
     {
-      "body": "This tool writes English rap verses from a topic. It does not take your own lyrics as input to turn into a song, and it does not make audio. If the writer cannot run on this device, a built-in pattern writer writes the verse instead and the result says so.",
       "id": "limitations",
-      "title": "What it does not do"
+      "title": "What it does not do",
+      "body": "The writer runs in your browser and writes English rap verses from a topic. It does not take lyrics as input, write in other languages, or produce a recorded song, a beat or vocals. For a full song with a hook on a stronger cloud model, Pro and Studio do that in your account.",
+      "items": [
+        "English only.",
+        "Verse, hook and title: no audio.",
+        "Your text stays on your device for the free writer."
+      ]
     },
     {
-      "body": "The verse writer runs with WebGPU in your browser and does not send your topic or your lyrics anywhere. There is no account, no cookie wall and no watermark. A paid plan adds cloud whole-song writing when you need a full track rather than one verse; the pricing page lists what each plan includes.",
       "id": "go-pro",
-      "title": "Free, on your device, no sign-up"
+      "title": "Free, on your device, no sign-up",
+      "body": "The verse writer is free on your own device: no account and no daily cap. Pro is $4.99 for the first month, then $9.99 a month (or $89.99 a year) for full songs on a stronger cloud model. Studio adds a 1,200 generations a month allowance and priority generation for $21.02 a month. Cancel anytime."
     }
   ],
   "faq": [
     {
-      "answer": "Yes. The verse writer is free on your own device: no account and no daily cap.",
-      "question": "Is the rap lyrics generator free?"
+      "question": "Is the rap lyrics generator free?",
+      "answer": "Yes. The verse writer is free on your own device: no account and no daily cap. The first run downloads the writer to your browser; after that it works offline."
     },
     {
-      "answer": "Clean version is on by default: the word list is scanned and flagged lines are replaced with clean suggestions. You can switch it off.",
-      "question": "Does it write clean lyrics?"
+      "question": "How do I get clean lyrics?",
+      "answer": "Clean mode is on by default. Every verse is checked against a word list and anything flagged is replaced with a suggested alternative before you see it."
     },
     {
-      "answer": "Every line is editable in place, with syllable and rhyme notes. Write another version keeps your previous verse so nothing is lost.",
-      "question": "Can I edit the bars after they are written?"
+      "question": "Can I edit the lyrics after they are written?",
+      "answer": "Yes. Each line is editable in place. Write another version rewrites one bar and keeps the last version, so you can undo. Copy the text or download it as a .txt file."
     },
     {
-      "answer": "No. It writes English rap verses, a title and a hook as text. Download is a .txt file.",
-      "question": "Does it make a song or audio?"
+      "question": "Does it write a whole song?",
+      "answer": "The free tool writes a verse with a title and a hook. A full song on a stronger cloud model is part of Pro ($4.99 the first month, then $9.99 a month) and Studio."
     },
     {
-      "answer": "The same tool in one column: stacked controls and a full-width Generate button you can reach with a thumb.",
-      "question": "What happens on a phone?"
+      "question": "Is my text uploaded anywhere?",
+      "answer": "Not by the free writer. It runs in your browser and the topic you type never leaves your device. Cloud generation, which Pro and Studio use, sends your topic to the model."
     }
   ],
   "schema": {

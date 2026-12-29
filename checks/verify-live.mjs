@@ -10,8 +10,8 @@
 import { chromium, webkit } from "playwright";
 import { readFileSync } from "fs";
 
-const URL = process.env.SHIPSITE_URL;
-if (!URL) {
+const SITE = process.env.SHIPSITE_URL;
+if (!SITE) {
   console.error("SHIPSITE_URL is not set");
   process.exit(1);
 }
@@ -36,7 +36,7 @@ function watch(page) {
   });
   page.on("requestfailed", (r) => results.failedRequests.push(r.url().slice(0, 120)));
   page.on("response", (r) => {
-    if (r.status() >= 400 && new URL(r.url()).origin === new URL(URL).origin && !r.url().includes("_next/static")) {
+    if (r.status() >= 400 && new URL(r.url()).origin === new URL(SITE).origin && !r.url().includes("_next/static")) {
       results.failedRequests.push(`${r.status()} ${r.url().slice(0, 110)}`);
     }
   });
@@ -71,7 +71,7 @@ async function openFold(page, phone) {
 }
 
 async function toolLoop(page, label, phone) {
-  await page.goto(URL + "/", { waitUntil: "networkidle" });
+  await page.goto(SITE + "/", { waitUntil: "networkidle" });
 
   const shown = await page.evaluate(() => {
     const el = document.querySelector('[data-tool="write-bars"]');
@@ -95,6 +95,11 @@ async function toolLoop(page, label, phone) {
   record(`${label}: empty press made no result`, (await page.locator(OUTPUT).count()) === 0, "no result box on empty");
 
   // An example chip loads a real topic.
+  const options = page.locator(".vg-options");
+  if (await options.count() && !(await options.evaluate((el) => el.open))) {
+    await page.locator(".vg-options > summary").click();
+    await page.waitForTimeout(150);
+  }
   await page.locator(".vg-example-chip").first().click();
   const chipTopic = await page.inputValue("#topic");
   record(`${label}: example chip`, chipTopic.length > 3, `topic="${chipTopic.slice(0, 40)}"`);
@@ -193,7 +198,7 @@ async function toolLoop(page, label, phone) {
 }
 
 async function pricingChecks(page, label) {
-  await page.goto(URL + "/pricing/", { waitUntil: "networkidle" });
+  await page.goto(SITE + "/pricing/", { waitUntil: "networkidle" });
   const cards = await page.locator(".plan-card").count();
   record(`${label}: pricing cards`, cards >= 4, `${cards} cards`);
   const manage = await page.locator("[data-shipsite-billing-portal]").count();
@@ -219,7 +224,7 @@ async function pricingChecks(page, label) {
 
 async function checkRoutes(page, label) {
   for (const path of ["/privacy/", "/terms/", "/contact/"]) {
-    await page.goto(URL + path, { waitUntil: "networkidle" });
+    await page.goto(SITE + path, { waitUntil: "networkidle" });
     const h1 = ((await page.locator("h1").first().textContent()) || "").trim();
     record(`${label}: ${path} renders`, h1.length > 3, `h1="${h1.slice(0, 50)}"`);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -228,7 +233,7 @@ async function checkRoutes(page, label) {
 }
 
 async function driveContact(page) {
-  await page.goto(URL + "/contact/", { waitUntil: "networkidle" });
+  await page.goto(SITE + "/contact/", { waitUntil: "networkidle" });
   await page.fill("#contact-email", "verify-live@example.com");
   await page.fill("#contact-message", "verify-live test message — please ignore.");
   await page.locator('form[data-shipsite-contact] button[type="submit"]').click();
