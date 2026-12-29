@@ -74,7 +74,7 @@ async function toolLoop(page, label, phone) {
   await page.goto(URL + "/", { waitUntil: "networkidle" });
 
   const shown = await page.evaluate(() => {
-    const el = document.querySelector('[data-tool="rap-verse-generator"]');
+    const el = document.querySelector('[data-tool="write-bars"]');
     if (!el) return false;
     const r = el.getBoundingClientRect();
     return r.top >= -4 && r.top < window.innerHeight * 0.9;

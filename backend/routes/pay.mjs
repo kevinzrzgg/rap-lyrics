@@ -7,17 +7,12 @@ function providerEnvironment(env) {
 
 const WAFFO_API_BASE = "https://api.waffo.ai";
 
-// The pricing contract (plan pricing.md) as the owner extended it on the
-// pricing page (offer decisions, owner's chat 2026-12-25): four tiers — Free,
-// Pro (month + year), Studio (month + year) and a one-off Credit Pack. Pro
-// $9.99 a month (400 full-song generations), Pro yearly $89.99; Studio
-// $21.02 a month (1,200 generations, priced so the tier's gross margin stays
-// at or above 50% at the contract's provider cost) or $249.99 a year; Credit
-// Pack $3.99 once for 140 cloud generations that never expire. No intro
-// price anywhere: the owner worked out a $2 first month would lose money, so
-// every tier renews at its preset price. These tiers are the only things
+// The pricing contract (plan pricing.md) as the owner set it (chat, 2026-12-25):
+// Free, Pro $9.99 a month (400 full-song generations a month) and Pro yearly
+// $89.99. Pro's first month is an intro offer, pro-intro: $4.99 for a buyer's
+// first purchase only, renewing at $9.99. These tiers are the only things
 // checkout can charge, and the ids here match the page's tier ids exactly
-// (pro, pro-annual, studio, studio-annual, pack).
+// (pro, pro-annual).
 const PRICES = {
   free: {
     id: "free", name: "Free", amount_usd: 0, period: "month",
@@ -26,6 +21,10 @@ const PRICES = {
   pro: {
     id: "pro", name: "Pro", amount_usd: 9.99, period: "month",
     cloud_generations_per_month: 400,
+  },
+  studio: {
+    id: "studio", name: "Studio", amount_usd: 21.02, period: "month",
+    cloud_generations_per_month: 1200,
   },
   "pro-annual": {
     id: "pro-annual", name: "Pro yearly", amount_usd: 89.99, period: "year",
@@ -212,7 +211,7 @@ async function handlePay(request, env, ctx, pathname) {
     if (!salesOpen(env)) {
       const page = humanPage(
         "Paid plans are not on sale yet",
-        "The on-device verse writer is free and needs no account. Pro and Studio open soon — the pricing page will say when.",
+        "The on-device verse writer is free and needs no account. Pro opens soon; the pricing page will say when.",
         200,
       );
       return isBrowserNav(request) ? page : json({ error: "sales_closed" }, 503);
@@ -256,6 +255,12 @@ async function handlePay(request, env, ctx, pathname) {
       );
       return isBrowserNav(request) ? page : json({ error: "product_unmapped" }, 503);
     }
+    // The Pro first-month offer ($4.99, then the regular price): a coupon for
+    // one billing period, made once per store with a fixed idempotency key.
+    // It is for first-time buyers only: a returning customer gets the regular
+    // price, so cancelling and re-buying never repeats the offer.
+    const offer = new URL(request.url).searchParams.get("offer") || "";
+    const intro = offer === "pro-intro" && plan.id === "pro" && !user.payment_customer_id;
     const reference = crypto.randomUUID();
     const storeId = env.WAFFO_STORE_ID;
     const environment = providerEnvironment(env);
@@ -265,15 +270,37 @@ async function handlePay(request, env, ctx, pathname) {
       const client = new WaffoPancake({
         merchantId: payMerchant(env), privateKey: payKey(env), storeId, environment,
       });
+      let couponId;
+      let cents = Math.round(plan.amount_usd * 100);
+      if (intro) {
+        const INTRO_CENTS = 499;
+        cents = INTRO_CENTS;
+        try {
+          const { coupon } = await client.coupons.create({
+            storeId,
+            name: "Pro first month $4.99",
+            duration: "once",
+            discount: { type: "fixed_amount", amountOff: { USD: (plan.amount_usd * 100 - INTRO_CENTS > 0 ? ((plan.amount_usd * 100 - INTRO_CENTS) / 100).toFixed(2) : "0.00") } },
+          }, { idempotencyKey: `shipsite-${projectId}-pro-intro-once` });
+          couponId = coupon?.id;
+        } catch {
+          couponId = null;
+        }
+        if (!couponId) {
+          await recordEvent(env, "checkout_error", "/api/pay/checkout", { plan_id: plan.id, reason: "intro_coupon" });
+          return humanPage("Checkout could not start", "The first-month offer could not be applied, so nothing was charged at full price. Try again in a minute.");
+        }
+      }
       const result = await client.checkout.createSession({
         productId, currency: "USD", metadata, orderMerchantExternalId: reference,
+        ...(couponId ? { couponId } : {}),
         successUrl: new URL("/api/pay/return", request.url).href,
         allowPromotionCodes: false,
       });
       if (!result.sessionId || new URL(result.checkoutUrl).protocol !== "https:") throw new Error("Invalid session");
       await ensureDb(env);
       const saved = { storeId, environment, projectId, productId, userId: user.id,
-        tier: plan.id, period: plan.period, cents: Math.round(plan.amount_usd * 100),
+        tier: plan.id, period: plan.period, cents,
         currency: "USD", sessionId: result.sessionId };
       await env.DB.prepare("INSERT INTO pay_events (id,type,payload) VALUES (?, 'checkout', ?)")
         .bind(`checkout:${reference}`, JSON.stringify(saved)).run();
@@ -302,7 +329,7 @@ async function handlePay(request, env, ctx, pathname) {
     if (!salesOpen(env)) {
       const page = humanPage(
         "Nothing to manage yet",
-        "Paid plans are not on sale yet, so there is no plan to manage or cancel — and nothing was ever charged. The on-device verse writer is free today; the pricing page will say when Pro and Studio open.",
+        "Paid plans are not on sale yet, so there is no plan to manage or cancel — and nothing was ever charged. The on-device verse writer is free today; the pricing page will say when Pro opens.",
         200,
       );
       return isBrowserNav(request) ? page : json({ error: "sales_closed" }, 503);

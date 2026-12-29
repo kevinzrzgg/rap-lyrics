@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { generateVerse, countSyllables, cleanText, type StyleId, type MoodId, type VerseResult } from "@/lib/verse-engine";
+import { countSyllables, cleanText, generateVerse, type StyleId, type MoodId, type VerseResult } from "@/lib/verse-engine";
+import { writeLyrics, WriterError, writerGpu } from "@/lib/on-device-writer";
 import type { UiStrings } from "@/lib/ui-strings";
 
 const STYLES: { v: StyleId; label: string }[] = [
@@ -55,6 +56,11 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
   const [state, setState] = useState<"empty" | "working" | "result" | "error" | "prompt">("empty");
   const [pct, setPct] = useState(0);
   const [stage, setStage] = useState(0);
+  // The working state in two parts: the model download (first run only) and
+  // the write, whose bars stream in line by line.
+  const [phase, setPhase] = useState<"load" | "write">("load");
+  const [eta, setEta] = useState(0);
+  const [live, setLive] = useState("");
   const [hint, setHint] = useState("");
   const [verse, setVerse] = useState<VerseResult | null>(null);
   const [barsText, setBarsText] = useState("");
@@ -73,14 +79,19 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
   // Where verse 1 ends and verse 2 ends inside barsText — the song layout's
   // part boundaries (null on the single-verse variant).
   const [parts, setParts] = useState<{ v1End: number; v2End: number } | null>(null);
-  const timer = useRef<number | null>(null);
   const lineTimer = useRef<number | null>(null);
+  const [patternNote, setPatternNote] = useState(false);
 
   const hasTopic = topic.trim().length > 0;
   const ready = hasTopic && state !== "working";
   const chipIndex = pct >= 75 ? 3 : pct >= 50 ? 2 : pct >= 25 ? 1 : 0;
 
-  function run(changeNote?: string) {
+  // One run at a time: a stop or a newer run bumps the id, and the old
+  // promise's later events are dropped.
+  const runId = useRef(0);
+  const loadMark = useRef({ pct: 0, at: 0 });
+
+  async function run(changeNote?: string) {
     const base = topic.trim();
     if (!base) {
       setHint(t.vgErrEmpty);
@@ -92,72 +103,115 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
     setState("working");
     setPct(0);
     setStage(0);
-    let p = 0;
-    const tick = () => {
-      p += 12 + Math.random() * 14;
-      if (p >= 100) {
-        setPct(100);
-        // A result on screen is kept as the previous version when a new one
-        // takes its place (parity: the last take is never lost).
-        if (verse) setPrev({ title: verse.title, hook: verse.hook, bars: barsText.split("\n") });
-        const asked = changeNote ? `${base} (${changeNote})` : base;
-        try {
-          const v = generateVerse(asked.slice(0, 200), style, mood, clean);
-          let bars: string[];
-          if (song) {
-            // A full song from the same engine: verse two and a four-bar
-            // bridge are two more takes of the same ask, each its own seed.
-            const v2 = generateVerse((asked + " second verse").slice(0, 220), style, mood, clean);
-            const b3 = generateVerse((asked + " bridge turn").slice(0, 230), style, mood, clean);
-            bars = [...v.bars, ...v2.bars, ...b3.bars.slice(0, 4)].map((b) => b.text);
-            setParts({ v1End: v.bars.length, v2End: v.bars.length + v2.bars.length });
+    setPhase("load");
+    setLive("");
+    setEta(0);
+    loadMark.current = { pct: 0, at: Date.now() };
+    const id = ++runId.current;
+    const cancelled = () => runId.current !== id;
+    // Without WebGPU there is nothing to download: the site's own pattern
+    // writer makes the verse at once and the result says so.
+    const gpu = await writerGpu();
+    if (cancelled()) return;
+    if (gpu !== "hardware") return patternVerse(base, changeNote, cancelled);
+    try {
+      const sheetOut = await writeLyrics(
+        { topic: base.slice(0, 200), note: changeNote, style, mood, clean, song },
+        (ev) => {
+          if (cancelled()) return;
+          if (ev.type === "load") {
+            setPhase("load");
+            setPct(Math.min(99, ev.pct));
+            const now = Date.now();
+            if (ev.pct > 0 && now - loadMark.current.at > 1500) {
+              setEta(Math.round(((now - loadMark.current.at) * (100 - ev.pct)) / ev.pct / 1000));
+            }
+          } else if (ev.type === "stage") {
+            setStage(ev.index);
           } else {
-            bars = v.bars.map((b) => b.text);
-            setParts(null);
+            setPhase("write");
+            setLive((l) => l + ev.text);
+            setPct(Math.min(99, Math.round((ev.length / (song ? 1700 : 1100)) * 100)));
           }
-          setExportError("");
-          setEditing(false);
-          setVerse(v);
-          setBarsText(bars.join("\n"));
-          setLineEdit(null);
-          setState("result");
-          setInputsOpen(!window.matchMedia("(max-width: 899px)").matches);
-          setNote("");
-        } catch {
-          setState("error");
-          setHint(t.vgErrRetry);
-        }
-        if (timer.current) window.clearInterval(timer.current);
-        timer.current = null;
-      } else {
-        setPct(Math.round(p));
-        setStage(Math.min(stages.length - 1, Math.floor((p / 100) * stages.length)));
-      }
-    };
-    timer.current = window.setInterval(tick, 220);
+        },
+        cancelled,
+      );
+      if (cancelled()) return;
+      // A result on screen is kept as the previous version when a new one
+      // takes its place (parity: the last take is never lost).
+      if (verse) setPrev({ title: verse.title, hook: verse.hook, bars: barsText.split("\n") });
+      const v: VerseResult = {
+        title: sheetOut.title,
+        hook: sheetOut.hook,
+        bars: sheetOut.bars.map((text) => ({
+          text,
+          syllables: countSyllables(text),
+          rhyme: (text.trim().split(/\s+/).pop() ?? "").slice(-2).toLowerCase(),
+        })),
+        readout: { syllablesPerBar: "about 10 syllables a bar", pocket: "laid in the pocket" },
+        style,
+        mood,
+        clean,
+        topic: base,
+      };
+      setParts(sheetOut.parts);
+      setPatternNote(false);
+      setExportError("");
+      setEditing(false);
+      setVerse(v);
+      setBarsText(sheetOut.bars.join("\n"));
+      setLineEdit(null);
+      setPct(100);
+      setState("result");
+      setInputsOpen(!window.matchMedia("(max-width: 899px)").matches);
+      setNote("");
+    } catch (e) {
+      if (cancelled()) return;
+      const code = e instanceof WriterError ? e.code : "generate";
+      if (code === "stopped") return;
+      setState("error");
+      setHint(t.vgErrRetry);
+    }
+  }
+
+  // The writer could not run here (no WebGPU, or its download failed): the
+  // built-in pattern writer answers with a verse in the chosen style instead
+  // of an error, and the note beside the result says which writer made it.
+  function patternVerse(base: string, changeNote: string | undefined, cancelled: () => boolean) {
+    if (changeNote) setHint(t.vgNoteOffline);
+    const v = generateVerse(base, style, mood, clean);
+    if (cancelled()) return;
+    if (verse) setPrev({ title: verse.title, hook: verse.hook, bars: barsText.split("\n") });
+    setParts(null);
+    setPatternNote(true);
+    setExportError("");
+    setEditing(false);
+    setVerse(v);
+    setBarsText(v.bars.map((b) => b.text).join("\n"));
+    setLineEdit(null);
+    setPct(100);
+    setState("result");
+    setInputsOpen(!window.matchMedia("(max-width: 899px)").matches);
+    setNote("");
   }
 
   function stop() {
-    if (timer.current) window.clearInterval(timer.current);
-    timer.current = null;
+    runId.current += 1;
     setPct(0);
     setStage(0);
+    setLive("");
     setState(verse ? "result" : "empty");
   }
 
   function newVersion() {
-    if (timer.current) window.clearInterval(timer.current);
-    timer.current = null;
-    run();
+    void run();
   }
 
   function submitChange(e: React.FormEvent) {
     e.preventDefault();
     const n = note.trim();
     if (!n) return;
-    if (timer.current) window.clearInterval(timer.current);
-    timer.current = null;
-    run(n);
+    void run(n);
   }
 
   function onTopic(v: string) {
@@ -178,6 +232,10 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
     document.getElementById("topic")?.focus();
   }
 
+  const liveLines = useMemo(
+    () => live.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !/^(title|hook|verse|bridge|\[|\*|```)/i.test(l)).slice(-20),
+    [live],
+  );
   const sheet = useMemo(() => {
     if (!verse) return null;
     const rows = barsText
@@ -348,7 +406,7 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
               aria-label={t.vgBarCopyAria}
               onClick={() => copyLine(i, l)}
             >
-              {copiedLine === i ? t.vgBarCopied : "⧉"}
+              {copiedLine === i ? t.vgBarCopied : t.vgCopy}
             </button>
           </li>
         );
@@ -456,7 +514,7 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
   );
 
   return (
-    <div className="vg" data-tool="rap-verse-generator" data-capability="rap-verse-generator" data-operation="generate" data-state={state === "prompt" ? "error" : state} data-error={state === "prompt" ? "empty-topic" : state === "error" ? "generation" : undefined}>
+    <div className="vg" data-tool="write-bars" data-capability="write-bars" data-operation="generate" data-state={state === "prompt" ? "error" : state} data-error={state === "prompt" ? "empty-topic" : state === "error" ? (hint === t.vgLoadFail ? "model-load" : "generation") : undefined}>
       <div className="vg-grid">
         {state === "result" ? (
           <details
@@ -475,13 +533,15 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
         )}
 
         {(state === "working" || state === "prompt" || state === "error") && (
-          <div className="vg-result" data-tool-output="rap-verse-generator" aria-live="polite">
+          <div className="vg-result" data-tool-output="write-bars" aria-live="polite">
             {state === "working" ? (
               <div className="vg-progress">
                 <span role="status" className="vg-progress-stage">
-                  {t.vgWorking}: {stages[stage]}
+                  {phase === "load"
+                    ? `${t.vgDownloading} ${pct}%${eta > 1 ? ` · ${t.vgLoadEta.replace("{sec}", String(eta))}` : ""}`
+                    : `${t.vgWorking}: ${stages[stage]}`}
                 </span>
-                <span className="vg-progress-pct">{pct}%</span>
+                <span className="vg-progress-pct">{phase === "load" ? t.vgLoadStep : `${pct}%`}</span>
                 <div className="vg-chips">
                   {[t.vgChipReady, t.vgChipHook, t.vgChipVerse, t.vgChipReview].map((label, i) => (
                     <span
@@ -503,6 +563,13 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
                 >
                   <div className="bar-fill" style={{ width: pct + "%" }} />
                 </div>
+                {phase === "write" ? (
+                  <ol className="bars vg-live-bars" aria-label={t.vgWritingLive}>
+                    {liveLines.map((l, i) => (
+                      <li key={i}>{l}</li>
+                    ))}
+                  </ol>
+                ) : null}
               </div>
             ) : (
               <div className="vg-waiting">
@@ -516,7 +583,7 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
                 ) : state === "error" ? (
                   <>
                     <p className="vg-error-line" role="status">{hint || t.vgErrRetry}</p>
-                    <button type="button" className="vg-fix-link" onClick={() => run()}>
+                    <button type="button" className="vg-fix-link" onClick={() => void run()}>
                       {t.vgErrRetryGo}
                     </button>
                   </>
@@ -529,10 +596,11 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
         )}
 
         {state !== "working" && verse && sheet && (
-          <div className="vg-result vg-result-live" data-tool-output="rap-verse-generator" data-state="result-ready">
+          <div className="vg-result vg-result-live" data-tool-output="write-bars" data-state="result-ready">
             <div className="sheet-head">
               <span className="sheet-title">{verse.title}</span>
               <span className="readout">
+                {patternNote && <em className="pattern-note">{t.vgPatternNote}</em>}
                 {sheet.avg && verse.readout.syllablesPerBar.replace(/^[0-9.]+/, sheet.avg) + ", "}{verse.readout.pocket}
               </span>
             </div>

@@ -54,7 +54,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
       <SiteHeader config={config} route={route} />
       <main id="main">
         <Section id="hero" level={1} title={content.h1} className="home-hero">
-          <div className="tool-frame" id={generatorId} data-tool="rap-verse-generator">
+          <div className="tool-frame" id={generatorId} data-tool="write-bars">
             <VerseGenerator t={uiStringsFor(config.language)} />
           </div>
           <p className="home-intro"><InlineText text={content.heroText} /></p>
@@ -84,7 +84,7 @@ export default function HomePage({ content, config, route }: { content: PageCont
           }
           if (section.steps) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined} band>
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body && !section.body.includes("](") ? section.body : undefined}>
                 <Points items={section.steps.map((s) => ({ key: s.title, title: s.title, text: s.body }))} ordered />
               </Section>
             );
