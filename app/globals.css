@@ -39,11 +39,11 @@ html:root { --ss-measure: 60ch; }
 
 :root {
   --surface-alt: #ffffff;
-  --text-quiet: #5a2340;
+  --text-quiet: #4a1028;
   --quiet: var(--text-quiet);
   --secondary: var(--text-quiet);
   --text-muted: var(--text-quiet);
-  --line: #86425a;
+  --line: #7a1840;
   --edge: var(--line);
   --accent-ink: var(--on-accent, #ffffff);
   --container: 1120px;
@@ -474,9 +474,10 @@ dl.faq[data-one-col] dd { max-width: 60ch; }
 
 /* pricing: billing toggle, card grid, plan price figure */
 .billing-toggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-alt); margin: 0 0 24px; }
-.bt-btn { appearance: none; border: 0; background: transparent; color: var(--secondary); font: inherit; font-weight: 700; padding: 10px 22px; min-height: 44px; border-radius: 8px; cursor: pointer; }
+.bt-btn { appearance: none; border: 2px solid var(--line, var(--border, currentColor)); background: transparent; color: var(--text); font: inherit; font-weight: 700; padding: 10px 22px; min-height: 44px; border-radius: 8px; cursor: pointer; }
 .bt-btn:hover { color: var(--text); }
-.bt-btn.bt-active { background: var(--accent); color: var(--accent-ink); }
+.bt-btn.bt-active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.bt-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .billing-toggle-wrap[data-billing="month"] .plan-yearly { display: none; }
 .billing-toggle-wrap[data-billing="year"] .plan-monthly { display: none; }
 .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; align-items: stretch; margin: 0; padding: 0; }
@@ -556,3 +557,27 @@ body .ss-faq { border-block-start: 0; gap: var(--space-s, 16px); }
 .rap-flow-box strong { display: block; }
 .rap-flow-box--hook { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .rap-flow-link { text-align: center; color: var(--text-quiet, var(--secondary, inherit)); }
+
+/* ---------- the approved look: rhyme-marked notebook on signal pink ---------- */
+/* One display face for titles and prices (Anton), one text face (Figtree). */
+h1, h2, .plan-price, .brand {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400; letter-spacing: .015em;
+}
+.brand { font-size: 1.35rem; }
+.plan-name { font-family: "Figtree", system-ui, sans-serif; font-weight: 800; letter-spacing: 0; }
+/* On the pink ground the accent plum is a fill, not a text colour (3.3:1):
+   text, links and the current page mark read in ink, which holds 5.6:1. */
+.site-nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--text); }
+.site-nav a:hover { color: var(--text); border-bottom-color: var(--text); }
+.faq-list h3 { color: var(--text); }
+.prose a:hover, .rich p a:hover { color: var(--text); text-decoration-thickness: 3px; }
+.btn-outline { background: var(--surface); }
+/* the footer: the deep plum the design draws, pale pink text */
+.site-footer { background: #5c1230; color: #ffd0e0; }
+.footer-group h3, .footer-group a, .footer-smallprint, .footer-smallprint a { color: #ffd0e0; }
+.footer-group a:hover, .footer-smallprint a:hover { color: #ffffff; text-decoration: underline; }
+.site-footer .prose { color: #ffd0e0; }
+@media (max-width: 719px) {
+  .hdr-acct-phone { border-top-color: var(--edge); }
+}

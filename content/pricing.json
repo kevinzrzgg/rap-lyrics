@@ -1,22 +1,32 @@
 {
   "title": "Rap Lyrics Generator Pricing – $9.99 Pro, Free on Device",
-  "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, or $89.99 a year, Studio is $21.02 a month (or $249.99 a year) for 1,200 generations, and a $3.99 credit pack buys 140 one-off generations. Secure hosted checkout, cancel anytime.",
-  "h1": "Rap Lyrics generator pricing",
+  "description": "The verse on your device is free. Pro is $9.99 a month for full songs on a stronger cloud model, with the first month at $4.99, or $89.99 a year. Secure checkout, cancel anytime.",
+  "h1": "Rap Lyrics Generator pricing",
   "heroText": "Rap Lyrics pricing is simple: the verse on your device is free, no sign-up and no daily limit, and Pro is for writers who want the whole song, written faster and with tighter rhymes.",
   "ctas": [
     {
       "label": "Start Pro",
-      "href": "/api/pay/checkout?plan=pro",
+      "href": "/pricing/",
       "primary": true,
       "action": "checkout",
-      "product": "pro"
+      "product": "pro",
+      "provider": "waffo"
     },
     {
       "label": "Start Pro yearly",
-      "href": "/api/pay/checkout?plan=pro-annual",
+      "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "pro-annual"
+      "product": "pro-annual",
+      "provider": "waffo"
+    },
+    {
+      "label": "Start Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "waffo"
     }
   ],
   "sections": [
@@ -27,48 +37,19 @@
       "items": [
         {
           "title": "Free",
-          "billing": "once",
-          "price": "$0",
-          "priceNote": "free forever, nothing to cancel",
-          "body": "Write one 16-bar verse with a hook from your topic, style and mood. Clean mode on by default. Edit, regenerate, copy and download, no watermark, no sign-in. Runs on your own device; the time it takes is shown as it works."
+          "body": "Write one 16-bar verse with a hook from your topic, style and mood. Clean mode on by default. Edit, regenerate, copy and download, no watermark, no sign-in. Runs on your own device; the time it takes is shown as it works. $0."
         },
         {
           "title": "Pro – Recommended",
-          "billing": "month",
-          "price": "$9.99",
-          "priceNote": "a month, cancel anytime",
-          "featured": true,
-          "body": "A full song in seconds: verses, hook and bridge written by a stronger cloud model. Tighter rhymes and a steadier flow than the on-device writer. Clean mode holds on every generation. Priority generation, first in line. 400 full-song generations a month. Edit and regenerate keep your previous version."
-        },
-        {
-          "title": "Pro yearly",
-          "billing": "year",
-          "price": "$7.50",
-          "priceWas": "$9.99",
-          "priceNote": "a month when billed yearly — $89.99 a year, save 25%",
-          "body": "Everything in Pro, billed once a year. Cancel anytime, keep access to the end of the period."
+          "body": "A full song in seconds: verses, hook and bridge written by a stronger cloud model. Tighter rhymes and a steadier flow than the on-device writer. Clean mode holds on every generation. Priority generation, first in line. 400 full-song generations a month. Edit and regenerate keep your previous version. $9.99 a month."
         },
         {
           "title": "Studio",
-          "billing": "month",
-          "price": "$21.02",
-          "priceNote": "a month, cancel anytime",
-          "body": "Everything in Pro, three times the volume: 1,200 full-song generations a month. Spread over a 30-day month, that is 40 full songs a day — three times what the Pro allowance covers."
+          "body": "Everything in Pro with a 1,200 full-song generations a month allowance for people writing every day. Same stronger cloud model, same clean mode, priority generation. $21.02 a month, cancel anytime."
         },
         {
-          "title": "Studio yearly",
-          "billing": "year",
-          "price": "$20.83",
-          "priceWas": "$21.02",
-          "priceNote": "a month when billed yearly — $249.99 a year",
-          "body": "Everything in Studio, billed once a year: 1,200 full-song generations every month of the year. Cancel anytime, keep access to the end of the period."
-        },
-        {
-          "title": "Credit Pack",
-          "billing": "once",
-          "price": "$3.99",
-          "priceNote": "one payment — 140 cloud generations that never expire",
-          "body": "No subscription: one $3.99 payment buys 140 full-song generations on the cloud model, with no expiry date. When the pack runs out, buy another or move up to Pro."
+          "title": "Pro yearly",
+          "body": "Everything in Pro, billed once a year: $7.50 a month, save 25%, billed $89.99 yearly. Cancel anytime, keep access to the end of the period."
         }
       ]
     },
@@ -79,7 +60,6 @@
       "table": {
         "caption": "Free vs Pro",
         "columns": [
-          "Feature",
           "Free",
           "Pro"
         ],
@@ -88,7 +68,7 @@
             "cells": [
               "Price",
               "$0",
-              "$9.99 a month"
+              "$4.99 for the first month, then $9.99 a month, or $89.99 a year"
             ],
             "status": "working",
             "recordKey": "cmp-price",
@@ -118,7 +98,7 @@
             "cells": [
               "Monthly allowance",
               "No daily limit on device-written verses",
-              "400 full-song generations"
+              "400 full-song generations a month"
             ],
             "status": "working",
             "recordKey": "cmp-allowance",
@@ -144,18 +124,19 @@
             "recordKey": "cmp-cancel",
             "observedAt": "2026-12-06"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-06"
       }
     }
   ],
   "faq": [
     {
       "question": "How does billing work, and how do I cancel?",
-      "answer": "Pro renews automatically at the price you signed up at. Cancel anytime and you keep access to the end of the period you paid for. Cancellation happens in your account, or by message through the contact form."
+      "answer": "Pro monthly is $4.99 for the first month, then renews at $9.99 a month; Pro yearly renews at $89.99. Cancel anytime and you keep access to the end of the period you paid for. Cancellation happens in your account, or by message through the contact form."
     },
     {
       "question": "What is refundable?",
-      "answer": "If a charge went wrong (billed after cancelling, charged twice), write through the contact form with your receipt and it will be put right. Used generations are not refundable on request."
+      "answer": "If a charge went wrong — billed after cancelling, charged twice — write through the contact form with your receipt and it will be put right. Used generations are not refundable on request."
     },
     {
       "question": "What counts as one generation?",
@@ -163,7 +144,7 @@
     },
     {
       "question": "Are taxes included?",
-      "answer": "Prices are in USD. If tax applies where you are, checkout shows it before you pay anything."
+      "answer": "Prices are in USD. If tax applies where you are, Checkout shows it before you pay anything."
     },
     {
       "question": "Do my free verses use the Pro allowance?",
@@ -201,13 +182,6 @@
             "price": "89.99",
             "priceCurrency": "USD",
             "description": "per year"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "21.02",
-            "priceCurrency": "USD",
-            "description": "per month"
           }
         ]
       },
@@ -219,7 +193,7 @@
             "name": "How does billing work, and how do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro renews automatically. Cancel anytime and you keep access to the end of the period you paid for."
+              "text": "Pro monthly is $4.99 for the first month, then $9.99 a month. Pro yearly is $89.99 a year. Cancel anytime and keep access to the end of the period you paid for."
             }
           },
           {

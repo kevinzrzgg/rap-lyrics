@@ -1,6 +1,6 @@
 {
-  "title": "Rap Lyrics Generator – Free, Clean, No Sign-Up | Raplyrics.org",
-  "description": "Type a topic, get a 16-bar verse with a hook. Free rap lyrics generator on your own device: clean mode by default, no sign-up, no daily limit — edit, copy, download.",
+  "title": "Free Rap Lyrics Generator – Clean, No Sign-Up | Rap Lyrics",
+  "description": "Type a topic, get a 16-bar verse with a hook, free on your own device. Clean mode on by default, no sign-up, no daily limit. Edit, copy and download free.",
   "h1": "Rap Lyrics Generator",
   "heroText": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download. This free rap lyrics generator runs entirely on your own device: no sign-up, no daily limit, no watermark. Clean mode is on by default and filters most explicit language.",
   "ctas": [
@@ -18,99 +18,66 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Everything happens in your browser. Four steps, start to finish.",
+      "title": "How the generator works",
+      "body": "Type a topic, pick a style and a mood, and press Write my verse. The first run downloads a small writer to your browser (about 1 GB, with a progress bar and a time estimate); after that, verses are written on your device with nothing sent to a server. Clean mode is on by default, so the result has no profanity.",
+      "items": [
+        "Topic: one line about what the verse is about. A place, a person or a moment works better than an abstract idea.",
+        "Style and mood: two dropdowns. They set the flow and the tone, not the rhyme scheme.",
+        "Bars: 4, 8 or 16, under More options.",
+        "Clean mode: on by default; turn it off only if you want raw language."
+      ],
       "steps": [
-        {
-          "title": "Give the topic",
-          "body": "One line is enough: a feeling, a day, a story. The writer turns it into bars that stay on your subject."
-        },
-        {
-          "title": "Choose style and mood",
-          "body": "Old school, boom bap, trap, drill or freestyle, then set the mood from laid-back to aggressive."
-        },
-        {
-          "title": "Choose your language setting",
-          "body": "Turn off clean mode if you want freer wordplay. Then select Generate lyrics."
-        },
-        {
-          "title": "Edit and take it",
-          "body": "Rewrite any bar, regenerate the whole verse, then copy it or download it as text. No watermark, no account."
-        }
+        "The first run waits for the writer to download. Later runs start at once.",
+        "Bars stream in line by line, numbered, with rhymes marked.",
+        "Edit any line in place, then Copy or Download .txt."
       ]
     },
     {
       "id": "examples",
-      "title": "What it can write",
-      "body": "The writer knows the craft the way you talk about it. Name the sound and the tools of the trade, and it shapes the verse around them.",
+      "title": "What a verse looks like, and how to change it",
+      "body": "Every result arrives with a title, a hook and numbered verses you can edit line by line. Select a line to see the Write another version button beside it: it rewrites that bar against the same topic and keeps the last version, so a rewrite you like less costs nothing.",
       "items": [
-        {
-          "title": "Boom bap and old school",
-          "body": "Swinging cadences and multisyllabic rhymes that fit the classic drum-break sound."
-        },
-        {
-          "title": "Trap and drill",
-          "body": "Hard-hitting patterns with tight syllable counts that ride a modern beat."
-        },
-        {
-          "title": "Freestyle practice",
-          "body": "Short punchy bars to riff over when you are training your flow."
-        },
-        {
-          "title": "Wordplay and punchlines",
-          "body": "Double meanings, setups and punchlines counted out so lines land on the beat."
-        }
+        "Rewrite one line: Write another version, then Undo to bring back the previous line.",
+        "Change the place: swap the topic for a more specific street, object or hour and write again; concrete detail is what makes a bar land.",
+        "Rhyme check: paste your own 4 or 8 bars into the editor and the tool marks the rhymes and syllable counts against the beat."
       ]
     },
     {
       "id": "limitations",
-      "title": "What to know before you use it",
-      "body": "Honest limits, so you know what you are holding.",
+      "title": "What it does not do",
+      "body": "The writer runs in your browser and writes English rap verses from a topic. It does not take lyrics as input, write in other languages, or produce a recorded song, a beat or vocals. For a full song with a hook on a stronger cloud model, Pro and Studio do that in your account.",
       "items": [
-        {
-          "title": "Check the verse before sharing",
-          "body": "For classroom or family use, read through the verse and edit any lines that don’t suit your audience."
-        },
-        {
-          "title": "AI-generated words",
-          "body": "The output is written by an AI model and may resemble other results. Check it before releasing a track commercially."
-        },
-        {
-          "title": "Written on your device",
-          "body": "Nothing uploads and nothing to download: the verse is written by the engine on the machine you are using, so it arrives in seconds, even on a phone. That also sets this rap lyrics generator apart from cloud ones, which send every prompt to a server and queue it there."
-        },
-        {
-          "title": "No beats or recording",
-          "body": "This site writes words only. Making beats or recording vocals is a different job we do not take on here."
-        }
+        "English only.",
+        "Verse, hook and title: no audio.",
+        "Your text stays on your device for the free writer."
       ]
     },
     {
       "id": "go-pro",
-      "title": "Need the whole song?",
-      "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model. The details are on the [Pro pricing](/pricing/) page. The free rap lyrics generator stays free either way: no account, no daily limit, and the same engine writing on your device."
+      "title": "Free, on your device, no sign-up",
+      "body": "The verse writer is free on your own device: no account and no daily cap. Pro is $4.99 for the first month, then $9.99 a month (or $89.99 a year) for full songs on a stronger cloud model. Studio adds a 1,200 generations a month allowance and priority generation for $21.02 a month. Cancel anytime."
     }
   ],
   "faq": [
     {
-      "question": "Does anything I type get uploaded?",
-      "answer": "No. Your topic, style and mood stay in your browser, and the verse is written on your own device. Nothing is sent to a server. The [privacy policy](/privacy/) lists the few things a paid account does store."
+      "question": "Is the rap lyrics generator free?",
+      "answer": "Yes. The verse writer is free on your own device: no account and no daily cap. The first run downloads the writer to your browser; after that it works offline."
     },
     {
-      "question": "Can I use the lyrics commercially?",
-      "answer": "The words are yours to edit and use, but they are AI-generated and may resemble other results. Review them carefully before releasing a track, and see the [terms of service](/terms/) for the details."
+      "question": "How do I get clean lyrics?",
+      "answer": "Clean mode is on by default. Every verse is checked against a word list and anything flagged is replaced with a suggested alternative before you see it."
     },
     {
-      "question": "How old do I have to be to use it?",
-      "answer": "At least 13. The site does not knowingly collect anything from children under 13, and accounts on the paid plan are not offered to them."
+      "question": "Can I edit the lyrics after they are written?",
+      "answer": "Yes. Each line is editable in place. Write another version rewrites one bar and keeps the last version, so you can undo. Copy the text or download it as a .txt file."
     },
     {
-      "question": "What does the Pro plan add?",
-      "answer": "It writes full songs (verses, hook and bridge) on a stronger cloud model, first in line, with a monthly allowance of generations. The free verse stays free on your device. Prices are on [pricing](/pricing/)."
+      "question": "Does it write a whole song?",
+      "answer": "The free tool writes a verse with a title and a hook. A full song on a stronger cloud model is part of Pro ($4.99 the first month, then $9.99 a month) and Studio."
     },
     {
-      "question": "A verse came out wrong. Can I tell someone?",
-      "answer": "Yes. Send the topic, the style you picked and what you expected through the [contact page](/contact/) and it will be looked at. There is no sign-up needed to report a problem."
+      "question": "Is my text uploaded anywhere?",
+      "answer": "Not by the free writer. It runs in your browser and the topic you type never leaves your device. Cloud generation, which Pro and Studio use, sends your topic to the model."
     }
   ],
   "schema": {

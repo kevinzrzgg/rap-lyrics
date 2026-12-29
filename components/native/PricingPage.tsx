@@ -10,24 +10,18 @@ import { uiStringsFor } from "@/lib/ui-strings";
 type FactsTable = { caption?: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
 type PlanItem = { title: string; body: string; billing?: string; price?: string; priceWas?: string; priceNote?: string; featured?: boolean };
 
-/** The paid control names its plan and the contract's price. Sales are not
- * open yet, so the control stays an honest coming-soon button (PayCta); the
- * price it states is the pricing contract's own number — the current
- * contract sells no intro price and no credit pack, so none is named. */
+/* Each card's control buys its own contract tier; Pro monthly leads with the
+ * first-month offer ($4.99, then $9.99), yearly has none. */
 function planCtaLabel(plan: PlanItem, t: ReturnType<typeof uiStringsFor>): string {
-  if (plan.title.startsWith("Pro yearly")) return t.prCtaProYearly;
-  if (plan.title.startsWith("Studio yearly")) return t.prCtaStudioYearly;
   if (plan.title.startsWith("Studio")) return t.prCtaStudio;
-  if (plan.title.startsWith("Credit Pack")) return t.prCtaPack;
+  if (plan.title.startsWith("Pro yearly")) return t.prCtaProYearly;
   return t.prCtaPro;
 }
 
 /** The contract tier id this card's control buys — the checkout link must charge exactly this plan. */
 function planCtaId(plan: PlanItem): string {
   if (plan.title.startsWith("Pro yearly")) return "pro-annual";
-  if (plan.title.startsWith("Studio yearly")) return "studio-annual";
   if (plan.title.startsWith("Studio")) return "studio";
-  if (plan.title.startsWith("Credit Pack")) return "pack";
   return "pro";
 }
 
@@ -55,12 +49,8 @@ function FactsTableBlock({ table }: { table: FactsTable }) {
 }
 
 /**
- * /pricing/ — the owner's four tiers (offer decisions, owner's chat
- * 2026-12-25): Free on device, Pro monthly or yearly, Studio monthly or
- * yearly, and a one-off Credit Pack, behind one billing toggle (monthly
- * default; the once-billed cards show in both views). The price each card
- * shows is the contract's, with its billing period; there is no intro price.
- */
+ * /pricing/ — Free on device, Pro monthly (first month $4.99, then $9.99) and
+ * Pro yearly ($89.99) and Studio monthly ($21.02) behind one billing toggle (monthly default). */
 export default function PricingPage({ content, config, route }: { content: PageContent; config: SiteConfig; route?: Route }) {
   const plansSection = content.sections.find((s) => s.id === "plans");
   const t = uiStringsFor(config.language);
@@ -100,7 +90,7 @@ export default function PricingPage({ content, config, route }: { content: PageC
                       ) : (
                         <>
                           {!plan.title.startsWith("Pro yearly") ? <OfferProof /> : null}
-                          <PayCta plan={planCtaId(plan)} label={planCtaLabel(plan, t)} note={false} />
+                          <PayCta plan={planCtaId(plan)} label={planCtaLabel(plan, t)} offer={planCtaId(plan) === "pro" ? "pro-intro" : undefined} note={false} />
                         </>
                       )}
                     </article>

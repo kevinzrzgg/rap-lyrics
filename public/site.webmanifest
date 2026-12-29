@@ -4,8 +4,8 @@
   "description": "Turn one line into a rap verse with a title and hook. Runs in your browser, clean mode on by default, edit, copy and download free. Pro adds full songs on a stronger cloud model.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ff819b",
-  "theme_color": "#ff819b",
+  "background_color": "#ff4f8b",
+  "theme_color": "#ff4f8b",
   "icons": [
     {
       "src": "/favicon.svg",
