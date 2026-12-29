@@ -295,6 +295,18 @@ ul.doc-points ul.doc-point-list {
 @keyframes vg-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .vg-result-live { animation: none; } }
 
+/* desktop: the written result gets its own scroll area, so the whole tool loop
+   fits on one screen after a run and the page does not grow by a verse's height */
+@media (min-width: 900px) {
+  .vg[data-state="result"] .vg-result-live {
+    max-height: calc(100vh - 250px);
+    min-height: 320px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  .vg[data-state="result"] .vg-result-live .bars { max-height: none; overflow: visible; }
+}
 /* phone: keep the whole tool loop on the first screen */
 @media (max-width: 899px) {
   .home-hero { padding-block: 12px; }

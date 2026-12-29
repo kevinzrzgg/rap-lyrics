@@ -49,7 +49,7 @@
         },
         {
           "title": "Pro yearly",
-          "body": "Everything in Pro, billed once a year: $7.50 a month, save 25%, billed $89.99 yearly. Cancel anytime, keep access to the end of the period."
+          "body": "Everything in Pro, billed once a year: $7.50 a month, billed $89.99 yearly. That is about 22% less than Pro monthly in your first year ($114.88 with the $4.99 first month), and 25% less than the regular monthly price ($119.88). Cancel anytime, keep access to the end of the period."
         }
       ]
     },
@@ -60,6 +60,7 @@
       "table": {
         "caption": "Free vs Pro",
         "columns": [
+          "Plan feature",
           "Free",
           "Pro"
         ],
