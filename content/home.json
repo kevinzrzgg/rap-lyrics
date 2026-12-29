@@ -1,6 +1,6 @@
 {
-  "title": "Rap Lyrics Generator – Free, Clean, No Sign-Up | Raplyrics.org",
-  "description": "Type a topic, get a 16-bar verse with a hook. Free rap lyrics generator on your own device: clean mode by default, no sign-up, no daily limit — edit, copy, download.",
+  "title": "Free Rap Lyrics Generator – Clean, No Sign-Up | Rap Lyrics",
+  "description": "Type a topic, get a 16-bar verse with a hook, free on your own device. Clean mode on by default, no sign-up, no daily limit. Edit, copy and download free.",
   "h1": "Rap Lyrics Generator",
   "heroText": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download. This free rap lyrics generator runs entirely on your own device: no sign-up, no daily limit, no watermark. Clean mode is on by default and filters most explicit language.",
   "ctas": [
@@ -30,8 +30,8 @@
           "body": "Old school, boom bap, trap, drill or freestyle, then set the mood from laid-back to aggressive."
         },
         {
-          "title": "Choose your language setting",
-          "body": "Turn off clean mode if you want freer wordplay. Then select Generate lyrics."
+          "title": "Keep clean mode on",
+          "body": "It filters most explicit language by default. Turn it off when you want freer wordplay."
         },
         {
           "title": "Edit and take it",
@@ -68,8 +68,8 @@
       "body": "Honest limits, so you know what you are holding.",
       "items": [
         {
-          "title": "Check the verse before sharing",
-          "body": "For classroom or family use, read through the verse and edit any lines that don’t suit your audience."
+          "title": "Clean is not a guarantee",
+          "body": "Clean mode filters most explicit language, not all of it. Read the verse before classroom or family use."
         },
         {
           "title": "AI-generated words",
@@ -77,7 +77,7 @@
         },
         {
           "title": "Written on your device",
-          "body": "Nothing uploads and nothing to download: the verse is written by the engine on the machine you are using, so it arrives in seconds, even on a phone. That also sets this rap lyrics generator apart from cloud ones, which send every prompt to a server and queue it there."
+          "body": "The first load takes a while, and each verse is written on the machine you are using, so speed depends on it."
         },
         {
           "title": "No beats or recording",
@@ -88,7 +88,7 @@
     {
       "id": "go-pro",
       "title": "Need the whole song?",
-      "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model. The details are on the [Pro pricing](/pricing/) page. The free rap lyrics generator stays free either way: no account, no daily limit, and the same engine writing on your device."
+      "body": "The Pro plan writes verses, hook and bridge on a stronger cloud model — the details are on the [Pro pricing](/pricing/) page."
     }
   ],
   "faq": [
@@ -106,7 +106,7 @@
     },
     {
       "question": "What does the Pro plan add?",
-      "answer": "It writes full songs (verses, hook and bridge) on a stronger cloud model, first in line, with a monthly allowance of generations. The free verse stays free on your device. Prices are on [pricing](/pricing/)."
+      "answer": "It writes full songs — verses, hook and bridge — on a stronger cloud model, first in line, with a monthly allowance of generations. The free verse stays free on your device. Prices are on [pricing](/pricing/)."
     },
     {
       "question": "A verse came out wrong. Can I tell someone?",
