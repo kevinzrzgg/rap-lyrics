@@ -2,7 +2,7 @@
   "title": "Free Rap Lyrics Generator – Clean, No Sign-Up | Rap Lyrics",
   "description": "Type a topic, get a 16-bar verse with a hook, free on your own device. Clean mode on by default, no sign-up, no daily limit. Edit, copy and download free.",
   "h1": "Rap Lyrics Generator",
-  "heroText": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download. This free rap lyrics generator runs entirely on your own device: no sign-up, no daily limit, no watermark. Clean mode is on by default and filters most explicit language.",
+  "heroText": "Type a topic, pick a style and a mood, and get a 16-bar verse with a hook you can edit, copy and download. This free rap lyrics generator runs entirely on your own device: no sign-up, no daily limit, no watermark.",
   "ctas": [
     {
       "label": "Write a verse now",
@@ -19,11 +19,11 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Everything happens in your browser. Four steps, start to finish.",
+      "body": "Everything happens in your browser. Four steps, start to finish, and no step asks for an account.",
       "steps": [
         {
           "title": "Give the topic",
-          "body": "One line is enough: a feeling, a day, a story. The writer turns it into bars that stay on your subject."
+          "body": "One line is enough: a feeling, a day, a story, a person. For example, try ‘late bus, first day at a new job’ and the bars stay on that subject."
         },
         {
           "title": "Choose style and mood",
@@ -31,7 +31,7 @@
         },
         {
           "title": "Keep clean mode on",
-          "body": "It filters most explicit language by default. Turn it off when you want freer wordplay."
+          "body": "It is on by default and swaps most explicit language for a cleaner alternative. Turn it off when you want freer wordplay."
         },
         {
           "title": "Edit and take it",
@@ -69,7 +69,7 @@
       "items": [
         {
           "title": "Clean is not a guarantee",
-          "body": "Clean mode filters most explicit language, not all of it. Read the verse before classroom or family use."
+          "body": "A word list is not a reader: slang and innuendo can get through. Read the verse before classroom or family use."
         },
         {
           "title": "AI-generated words",
