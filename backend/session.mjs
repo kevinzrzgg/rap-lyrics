@@ -1,6 +1,7 @@
 // Shared session helpers for the Rap Lyrics Worker API.
 
 export const SESSION_COOKIE = "rl_sess";
+export const SESSION_HINT_COOKIE = "shipsite_session_hint";
 const SESSION_DAYS = 30;
 
 export function getCookie(request, name) {
@@ -14,6 +15,11 @@ export function getCookie(request, name) {
 
 export function sessionCookie(id, maxAgeSeconds = SESSION_DAYS * 86400) {
   return `${SESSION_COOKIE}=${encodeURIComponent(id)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSeconds}`;
+}
+
+/** A readable (not HttpOnly) marker that a session is stored: pages read it to know /api/auth/me is worth asking. */
+export function sessionHintCookie(maxAgeSeconds = SESSION_DAYS * 86400) {
+  return `${SESSION_HINT_COOKIE}=1; Path=/; Secure; SameSite=Lax; Max-Age=${maxAgeSeconds}`;
 }
 
 export function newId() {

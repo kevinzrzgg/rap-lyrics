@@ -88,7 +88,7 @@ export async function handleAuth(request, env, ctx, pathname) {
        ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, name = excluded.name`
     ).bind(sub, String(info.email ?? ""), String(info.name ?? "")).run();
     const user = await env.DB.prepare(`SELECT id FROM users WHERE google_sub = ?1`).bind(sub).first();
-    const { createSession, sessionCookie } = await import("../session.mjs");
+    const { createSession, sessionCookie, sessionHintCookie } = await import("../session.mjs");
     const sid = await createSession(env, user.id);
     const nextCookie = request.headers.get("Cookie")?.match(/rl_next=([^;]+)/)?.[1];
     let nextPath = "/?signed_in=1";
@@ -98,6 +98,9 @@ export async function handleAuth(request, env, ctx, pathname) {
     }
     const headers = new Headers({ Location: `${url.origin}${nextPath}`, "Cache-Control": "no-store" });
     headers.append("Set-Cookie", sessionCookie(sid));
+    // The readable hint lets the header's account area ask /api/auth/me and
+    // show the account at once on the page Google returned to.
+    headers.append("Set-Cookie", sessionHintCookie());
     headers.append("Set-Cookie", `rl_oauth_state=; Path=/; HttpOnly; Max-Age=0`);
     headers.append("Set-Cookie", `rl_next=; Path=/; HttpOnly; Max-Age=0`);
       return new Response(null, { status: 302, headers });
@@ -109,19 +112,27 @@ export async function handleAuth(request, env, ctx, pathname) {
   }
 
   if (pathname === "/api/auth/me") {
+    // A session lookup that throws must not become a 500: read as signed out.
+    return new Response(JSON.stringify({ signedIn: false }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+
+  if (pathname === "/api/auth/me") {
     const { getUserFromSession } = await import("../session.mjs");
     const user = await getUserFromSession(env, request);
-    if (!user) return new Response(JSON.stringify({ user: null }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
-    return new Response(JSON.stringify({ user: { id: user.id, email: user.email, name: user.name, tier: user.tier } }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+    const json = (data) => new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+    if (!user) return json({ signedIn: false });
+    const subscription = Boolean(user.tier && user.tier !== "free");
+    return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: null }, plan: user.tier && user.tier !== "free" ? user.tier : "free", subscription });
   }
 
   if (pathname === "/api/auth/logout") {
-    const { SESSION_COOKIE, getCookie } = await import("../session.mjs");
+    const { SESSION_COOKIE, SESSION_HINT_COOKIE, getCookie } = await import("../session.mjs");
     const sid = getCookie(request, SESSION_COOKIE);
     if (sid && env.DB) await env.DB.prepare(`DELETE FROM sessions WHERE id = ?1`).bind(sid).run();
     const headers = new Headers({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
     headers.append("Set-Cookie", `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
-    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+    headers.append("Set-Cookie", `${SESSION_HINT_COOKIE}=; Path=/; SameSite=Lax; Max-Age=0`);
+    return new Response(JSON.stringify({ ok: true, signedIn: false }), { status: 200, headers });
   }
 
   return null;

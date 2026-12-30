@@ -29,13 +29,27 @@ function brandMark() {
 }
 
 // Shown when the worker sent the visitor home with ?sign_in=unavailable
-// (Google sign-in not configured): a plain-language note, never a raw error.
-function SignInUnavailableNote() {
-  const [show, setShow] = useState(false);
-  useEffect(() => { setShow(new URLSearchParams(window.location.search).get("sign_in") === "unavailable"); }, []);
-  if (!show) return null;
+// (Google sign-in not configured) or ?sign_in=failed (Google sign-in did not
+// complete): a plain-language note, never a raw error. It stays until the
+// visitor navigates away.
+function SignInNote() {
+  const [state, setState] = useState<"" | "unavailable" | "failed">("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setState(params.get("sign_in") === "unavailable" ? "unavailable" : params.get("sign_in") === "failed" ? "failed" : "");
+  }, []);
+  if (!state) return null;
+  // Retry lands back on this page (a same-origin path only), without the flag.
+  let returnTo = "/";
+  if (state === "failed" && typeof window !== "undefined") {
+    const params = new URLSearchParams(window.location.search);
+    params.delete("sign_in");
+    const query = params.toString();
+    const path = `${window.location.pathname}${query ? `?${query}` : ""}`;
+    if (path.startsWith("/") && !path.startsWith("//")) returnTo = path;
+  }
   return (
-    <div className="ss-container" role="status">
+    <div className="ss-container" role="status" data-sign-in-note={state}>
       <p
         style={{
           margin: "12px 0 0",
@@ -45,7 +59,11 @@ function SignInUnavailableNote() {
           background: "var(--paper, #fff)",
         }}
       >
-        Signing in isn&apos;t available right now, so starting a paid plan checkout is paused too. The free generator still works — and once sign-in is back, buying a plan takes it up from there.
+        {state === "unavailable"
+          ? "Signing in isn't available right now, so starting a paid plan checkout is paused too. The free generator still works — and once sign-in is back, buying a plan takes it up from there."
+          : <>Your sign-in did not complete, so you are not signed in. Nothing is lost: the free generator still works, and you can try again.{" "}
+              <a className="btn btn-outline" style={{ marginInlineStart: "10px" }} href={`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`}>Try signing in again</a>
+            </>}
       </p>
     </div>
   );
@@ -70,7 +88,7 @@ export function SiteHeader({
   return (
     <>
       <header className="site-header">
-        <SignInUnavailableNote />
+        <SignInNote />
       <div className="ss-container">
         <a className="brand" href="/" aria-label={`${config.brandName} home`}>
           {config.brandLogo ? (

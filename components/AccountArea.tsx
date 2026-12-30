@@ -69,7 +69,9 @@ async function readAccount(): Promise<void> {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
       if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
-      if (response.status === 401) clearSessionHint();
+      // 200 {signedIn:false} ({user:null}) means the session is gone: drop the
+      // stale hint so the next load does not ask again.
+      if (response.status === 401 || response.ok) clearSessionHint();
     } catch { /* read as signed out */ }
   }
   publish({ status: "signed-out", signInReady: await readiness });
