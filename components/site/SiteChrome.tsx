@@ -33,17 +33,28 @@ function brandMark() {
 // complete): a plain-language note, never a raw error. It stays until the
 // visitor navigates away.
 function SignInNote() {
-  const [state, setState] = useState<"" | "unavailable" | "failed">("");
+  // Every sign-in failure flag a handler may send: the site's (unavailable,
+  // failed) and the platform's (google_auth_not_configured, auth_callback_failed,
+  // and ?sign_in_error=… when the visitor closed Google's account chooser).
+  const [state, setState] = useState<"" | "unavailable" | "failed" | "cancelled">("");
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setState(params.get("sign_in") === "unavailable" ? "unavailable" : params.get("sign_in") === "failed" ? "failed" : "");
+    const flag = params.get("sign_in") ?? "";
+    const cancelled = params.has("sign_in_error");
+    setState(
+      cancelled ? "cancelled"
+        : flag === "unavailable" || flag === "google_auth_not_configured" ? "unavailable"
+          : flag ? "failed"
+            : "",
+    );
   }, []);
   if (!state) return null;
-  // Retry lands back on this page (a same-origin path only), without the flag.
+  // Retry lands back on this page (a same-origin path only), without the flags.
   let returnTo = "/";
-  if (state === "failed" && typeof window !== "undefined") {
+  if (state !== "unavailable" && typeof window !== "undefined") {
     const params = new URLSearchParams(window.location.search);
     params.delete("sign_in");
+    params.delete("sign_in_error");
     const query = params.toString();
     const path = `${window.location.pathname}${query ? `?${query}` : ""}`;
     if (path.startsWith("/") && !path.startsWith("//")) returnTo = path;
@@ -61,8 +72,8 @@ function SignInNote() {
       >
         {state === "unavailable"
           ? "Signing in isn't available right now, so starting a paid plan checkout is paused too. The free generator still works — and once sign-in is back, buying a plan takes it up from there."
-          : <>Your sign-in did not complete, so you are not signed in. Nothing is lost: the free generator still works, and you can try again.{" "}
-              <a className="btn btn-outline" style={{ marginInlineStart: "10px" }} href={`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`}>Try signing in again</a>
+          : <>{state === "cancelled" ? "Google sign-in was cancelled, so you are not signed in yet." : "Your sign-in did not complete, so you are not signed in."} Nothing is lost: the free generator still works, and you can try again.{" "}
+              <a className="btn btn-outline" style={{ marginInlineStart: "10px" }} href={`/api/auth/google/start?next=${encodeURIComponent(returnTo)}&returnTo=${encodeURIComponent(returnTo)}`}>Try signing in again</a>
             </>}
       </p>
     </div>

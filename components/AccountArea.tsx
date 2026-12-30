@@ -164,7 +164,15 @@ const PAID_PLAN_IDS = new Set(["pro", "pro-annual"]);
 function signInNext(here: string): string {
   const params = new URLSearchParams(here.includes("?") ? here.slice(here.indexOf("?") + 1) : "");
   const plan = params.get("plan") ?? "";
-  return PAID_PLAN_IDS.has(plan) ? `/api/pay/checkout?plan=${encodeURIComponent(plan)}` : here;
+  if (PAID_PLAN_IDS.has(plan)) return `/api/pay/checkout?plan=${encodeURIComponent(plan)}`;
+  // A sign-in that did not complete lands here with its flag: a retry resumes on the page, not on the notice.
+  if (params.has("sign_in") || params.has("sign_in_error")) {
+    params.delete("sign_in");
+    params.delete("sign_in_error");
+    const query = params.toString();
+    return `${here.slice(0, here.indexOf("?"))}${query ? `?${query}` : ""}`;
+  }
+  return here;
 }
 
 function Avatar({ user }: { user: AccountUser }) {
@@ -202,11 +210,14 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
   if (account.status !== "signed-in") {
+    // Both handlers read where sign-in resumes: the site's takes `next`, the
+    // platform's `returnTo`; sending both keeps the visitor on their page.
+    const next = signInNext(here);
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?next=${encodeURIComponent(signInNext(here))}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a href={`/api/auth/google/start?next=${encodeURIComponent(next)}&returnTo=${encodeURIComponent(next)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );

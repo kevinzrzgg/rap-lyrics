@@ -69,6 +69,19 @@ export function ensureDb(env) {
       await env.DB.prepare(
         "CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id)"
       ).run();
+      // The contact form's store, same contract as the migration: created
+      // here too, so a preview database that never ran the migration stores.
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+          id TEXT PRIMARY KEY,
+          path TEXT NOT NULL DEFAULT '/',
+          payload TEXT NOT NULL DEFAULT '{}',
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        "CREATE INDEX IF NOT EXISTS idx_shipsite_contact_created ON shipsite_contact_messages (created_at)"
+      ).run();
       return true;
     })().catch((err) => {
       ready = null;
