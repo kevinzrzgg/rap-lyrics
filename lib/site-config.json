@@ -45,6 +45,20 @@
       "lastModified": "2026-12-29"
     },
     {
+      "path": "/rap-lyrics-generator/",
+      "contentKey": "rap-lyrics-generator",
+      "title": "Rap Lyrics Generator: One Topic Into a 16-Bar Verse With a Hook",
+      "description": "Turn one topic line, a style and a mood into a 16-bar rap verse with a hook you can edit bar by bar. Free, in your browser, clean mode on by default. Copy or download as text.",
+      "index": true,
+      "canonical": "/rap-lyrics-generator/",
+      "navLabel": "Rap Lyrics Generator",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Rap Lyrics Generator Pricing – $9.99 Pro, Free on Device",
@@ -913,6 +927,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Rap Lyrics Generator",
+          "href": "/rap-lyrics-generator/"
         }
       ]
     },

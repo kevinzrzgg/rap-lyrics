@@ -65,7 +65,7 @@
     {
       "id": "limitations",
       "title": "What to know before you use it",
-      "body": "Honest limits, so you know what you are holding.",
+      "body": "Honest limits, so you know what you are holding. For the full walkthrough of the inputs, the 16-bar result and the rewriting pass, see the [rap lyrics generator guide](/rap-lyrics-generator/).",
       "items": [
         {
           "title": "Clean is not a guarantee",
