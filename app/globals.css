@@ -228,7 +228,8 @@ ul.doc-points ul.doc-point-list {
   .vg[data-state="error"] .vg-grid,
   .vg[data-state="result"] .vg-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
 }
-@media (max-width: 899px) { .vg-grid .vg-result { order: -1; } }
+/* phone: the tool reads in the order it is used — inputs, start button, then
+   the result with its controls and download (DOM order, no reordering). */
 .vg-fields { display: grid; gap: 14px; align-content: start; }
 .vg-fields > label, .pick > label {
   font-weight: 700; font-size: .95rem; color: var(--text);
@@ -527,6 +528,8 @@ main p a, main li a, main dd a, figcaption a { text-decoration: underline; text-
 .vg-fold-topic { overflow-wrap: anywhere; }
 .vg-fold-word { color: var(--accent); white-space: nowrap; }
 @media (min-width: 900px) { .vg-fold > summary { display: none; } }
+/* the fold stays a native block so it collapses; its fields keep the grid */
+@media (max-width: 899px) { .vg-fold[open] > .vg-fields { margin-top: 6px; } }
 
 /* Pricing page: the manage/cancel entry lives on the page, next to the
    cards it manages; the coming-soon line states the free-first truth once. */

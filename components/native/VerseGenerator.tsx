@@ -518,7 +518,7 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
       <div className="vg-grid">
         {state === "result" ? (
           <details
-            className="vg-fields vg-fold"
+            className="vg-fold"
             open={inputsOpen}
             onToggle={(e) => setInputsOpen((e.target as HTMLDetailsElement).open)}
           >
@@ -526,7 +526,7 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
               <span className="vg-fold-topic">{topic}</span>
               <span className="vg-fold-word">{inputsOpen ? t.vgFoldHide : t.vgFoldEdit}</span>
             </summary>
-            {fieldsNode}
+            <div className="vg-fields">{fieldsNode}</div>
           </details>
         ) : (
           <div className="vg-fields">{fieldsNode}</div>
