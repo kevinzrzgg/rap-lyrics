@@ -242,11 +242,12 @@ async function handlePay(request, env, ctx, pathname) {
       // JSON/fetch callers keep a machine answer.
       return json({ error: "sign_in_required" }, 401);
     }
-    const plan = PRICES[planId];
-    if (!plan || plan.id === "free") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);
+    const resolved = resolveCheckoutPlan(env, planId, new URL(request.url).searchParams.get("interval") ?? "");
+    const plan = resolved.plan;
+    if (!resolved.ok && resolved.reason !== "missing_price") return humanPage("Unknown plan", "That plan id is not one of the pricing plans.", 404);
     const projectId = env.SHIPSITE_PROJECT_ID;
     if (!projectId) return humanPage("Not configured", "The site's project id is missing; checkout is disabled.", 503);
-    const productId = productMap(env)[plan.id];
+    const productId = resolved.productId;
     if (!productId) {
       const page = humanPage(
         "Checkout is not wired for this plan yet",
@@ -361,6 +362,19 @@ async function handlePay(request, env, ctx, pathname) {
   }
 
   if (pathname === "/api/pay/webhook") {
+    // A Stripe event signed with STRIPE_WEBHOOK_SECRET: verified here, then
+    // handed to the shared fulfillStripeEvent (the relay does the same after
+    // the kit verifies Stripe-Signature with OWNER_RELAY_SECRET).
+    if ((request.headers.get("stripe-signature") ?? "") !== "" && env.STRIPE_WEBHOOK_SECRET) {
+      let event;
+      try {
+        event = await verifyStripeSignature(request, env.STRIPE_WEBHOOK_SECRET);
+      } catch {
+        return json({ error: "bad_signature" }, 400);
+      }
+      const ok = await fulfillStripeEvent(event, env);
+      return ok ? json({ received: true }) : json({ error: "fulfillment_failed" }, 503);
+    }
     let event;
     const environment = providerEnvironment(env);
     try {
@@ -379,6 +393,18 @@ async function handlePay(request, env, ctx, pathname) {
     // undefined and 500 every valid purchase event.
     await ensureDb(env);
     const db = env.DB;
+    // Dedupe by provider order (and event kind): a retried Waffo event for
+    // an order already processed does nothing a second time.
+    const orderKey = `waffo:${event.type}:${event.orderId ?? event.id ?? ""}`;
+    if (orderKey !== "waffo:" + event.type + ":") {
+      const seen = await db.prepare("SELECT id FROM pay_events WHERE id = ?1").bind(orderKey).first();
+      if (seen) return json({ received: true, duplicate: true });
+      await db.prepare("INSERT INTO pay_events (id,type,payload) VALUES (?1, 'event', ?2)")
+        .bind(orderKey, JSON.stringify({ type: event.type, tier: event.tier ?? null, customer: event.customerId ?? null })).run();
+    }
+    await recordEvent(env, grant === "grant" ? "purchase" : "refund", "/api/pay/webhook", {
+      plan_id: event.tier ?? null, provider: "waffo", order_id: event.orderId ?? null, reason: event.type,
+    });
     if (grant === "grant") {
       await db
         .prepare("UPDATE users SET tier = ?2, payment_customer_id = ?3 WHERE id = ?1")
@@ -393,4 +419,126 @@ async function handlePay(request, env, ctx, pathname) {
   return humanPage("Not found", "That payment route does not exist.", 404);
 }
 
-export { handlePay, PRICES };
+// Stripe-Signature verification (t=...,v1=...; HMAC-SHA256 over "t.raw", 300s).
+async function verifyStripeSignature(request, secret) {
+  const header = request.headers.get("stripe-signature") ?? "";
+  const ts = header.match(/(?:^|\s)t=(\d+)/)?.[1];
+  const sig = header.match(/(?:^|\s)v1=([0-9a-f]+)/)?.[1];
+  if (!ts || !sig) throw new Error("missing_signature");
+  if (Math.abs(Date.now() / 1000 - Number(ts)) > 300) throw new Error("stale_signature");
+  const raw = await request.text();
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${ts}.${raw}`)));
+  const expected = Array.from(mac, (b) => b.toString(16).padStart(2, "0")).join("");
+  if (expected !== sig) throw new Error("bad_signature");
+  return JSON.parse(raw);
+}
+
+// Shared Stripe fulfillment for an ALREADY VERIFIED event: called by
+// /api/pay/webhook after its Stripe-Signature check and by the relay after the
+// kit's check. No signature or relay-secret test happens here.
+//  - checkout.session.completed / async_payment_succeeded with payment_status
+//    "paid" grant the tier; an unpaid session stays pending (nothing written).
+//  - charge.refunded revokes the tier (dedupe by refund id).
+//  - Dedupe by Stripe event id and by order (session id) across both callers.
+//  - The project tag on the session must be this site's, and the saved order
+//    (pay_events checkout row) must agree with the event.
+// Returns true only after the DB writes commit; false/throw otherwise so
+// Stripe retries.
+export async function fulfillStripeEvent(event, env) {
+  if (!event || !event.id || !env.DB) return false;
+  const type = String(event.type ?? "");
+  if (!["checkout.session.completed", "checkout.session.async_payment_succeeded", "charge.refunded"].includes(type)) return true;
+  await ensureDb(env);
+  const db = env.DB;
+  const eventId = `stripeevt:${event.id}`;
+  const seen = await db.prepare("SELECT id FROM pay_events WHERE id = ?1").bind(eventId).first();
+  if (seen) return true;
+
+  const obj = event.data?.object ?? {};
+  if (type === "charge.refunded") {
+    const refundId = obj.refunds?.data?.[0]?.id ?? obj.id;
+    const orderKey = `striperefund:${refundId}`;
+    if (await db.prepare("SELECT id FROM pay_events WHERE id = ?1").bind(orderKey).first()) {
+      await db.prepare("INSERT INTO pay_events (id,type,payload) VALUES (?1, 'event', ?2)").bind(eventId, JSON.stringify({ type, duplicate: "refund" })).run();
+      return true;
+    }
+    const savedRow = obj.metadata?.order_id
+      ? await db.prepare("SELECT payload FROM pay_events WHERE id = ?1").bind(`checkout:${obj.metadata.order_id}`).first()
+      : null;
+    const saved = savedRow ? JSON.parse(savedRow.payload) : null;
+    if (saved) {
+      await db.prepare("UPDATE users SET tier = 'free', current_period_end = NULL WHERE id = ?1").bind(saved.userId).run();
+      await recordEvent(env, "refund", "/api/pay/webhook", {
+        plan_id: saved.tier, provider: "stripe", order_id: obj.metadata.order_id,
+        amount_usd: obj.amount_refunded != null ? obj.amount_refunded / 100 : null,
+      });
+    }
+    await db.prepare("INSERT INTO pay_events (id,type,payload) VALUES (?1, 'event', ?2)")
+      .bind(orderKey, JSON.stringify({ type, eventId: event.id })).run();
+    await db.prepare("INSERT INTO pay_events (id,type,payload) VALUES (?1, 'event', ?2)")
+      .bind(eventId, JSON.stringify({ type })).run();
+    return true;
+  }
+
+  if (obj.object !== "checkout.session") return true;
+  if (obj.payment_status !== "paid") {
+    // Unpaid (async methods still pending): nothing granted yet.
+    return true;
+  }
+  const meta = obj.metadata ?? {};
+  if (meta.shipsite_project_id && meta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return true;
+  const orderKey = `stripeorder:${obj.id}`;
+  if (await db.prepare("SELECT id FROM pay_events WHERE id = ?1").bind(orderKey).first()) {
+    await db.prepare("INSERT INTO pay_events (id,type,payload) VALUES (?1, 'event', ?2)").bind(eventId, JSON.stringify({ type, duplicate: "order" })).run();
+    return true;
+  }
+  // The saved checkout row binds this session to its order, buyer, tier,
+  // price and currency; an event that contradicts it is not granted.
+  const reference = meta.order_id ?? meta.reference ?? null;
+  const savedRow = reference
+    ? await db.prepare("SELECT payload FROM pay_events WHERE id = ?1").bind(`checkout:${reference}`).first()
+    : null;
+  const saved = savedRow ? JSON.parse(savedRow.payload) : null;
+  const tier = String(meta.shipsite_tier_id ?? "");
+  const plan = PRICES[tier];
+  if (!plan || plan.id === "free" || !saved || saved.tier !== tier) return true;
+  const userId = Number(saved.userId ?? meta.user_id ?? obj.client_reference_id);
+  if (!userId) return true;
+  const amountUsd = Number(obj.amount_total ?? 0) / 100;
+  if (saved.cents != null && Math.abs(amountUsd * 100 - saved.cents) > 1) return true;
+  if (obj.currency && saved.currency && obj.currency.toUpperCase() !== String(saved.currency).toUpperCase()) return true;
+  const periodEnd = obj.mode === "subscription" && obj.subscription
+    ? null // the subscription's invoice events renew it; no end known yet
+    : null;
+  await db.prepare(
+    "UPDATE users SET tier = ?2, payment_customer_id = COALESCE(?3, payment_customer_id), current_period_end = COALESCE(?4, current_period_end) WHERE id = ?1",
+  ).bind(userId, tier, obj.customer ?? null, periodEnd).run();
+  await recordEvent(env, "purchase", "/api/pay/webhook", {
+    plan_id: tier, provider: "stripe", order_id: reference ?? obj.id, session_id: obj.id,
+    amount_usd: amountUsd, currency: String(obj.currency ?? "usd").toUpperCase(),
+    period: plan.period, livemode: Boolean(event.livemode),
+    subscription: obj.mode === "subscription",
+  });
+  await db.prepare("INSERT INTO pay_events (id,type,payload) VALUES (?1, 'event', ?2)")
+    .bind(orderKey, JSON.stringify({ type, eventId: event.id, tier, userId, amount_usd: amountUsd, session_id: obj.id })).run();
+  await db.prepare("INSERT INTO pay_events (id,type,payload) VALUES (?1, 'event', ?2)")
+    .bind(eventId, JSON.stringify({ type, session_id: obj.id })).run();
+  return true;
+}
+
+export { handlePay, PRICES, resolveCheckoutPlan };
+
+// The checkout mapping, as one pure rule so an offline harness can prove it
+// without a provider: a plan id the contract sells, with a product mapped for
+// it in this environment. A period asked for that disagrees with the plan's
+// own (a yearly id with ?interval=month) is rejected, as are unknown plans
+// and plans whose price has no product yet.
+function resolveCheckoutPlan(env, planId, interval) {
+  const plan = PRICES[planId];
+  if (!plan || plan.id === "free") return { ok: false, reason: "unknown_plan" };
+  if (interval && interval !== plan.period) return { ok: false, reason: "wrong_interval" };
+  const productId = productMap(env)[plan.id];
+  if (!productId) return { ok: false, reason: "missing_price" };
+  return { ok: true, plan, productId };
+}

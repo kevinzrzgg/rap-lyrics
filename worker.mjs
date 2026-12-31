@@ -168,6 +168,9 @@ async function retainedStyle(request, response, env, ctx) {
 
 import { handleApi } from "./backend/api.mjs";
 import { handleSharePage } from "./backend/routes/share.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/routes/pay.mjs";
 
 export default {
   async fetch(request, env, ctx) {
@@ -194,6 +197,28 @@ export default {
         return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: location, "Cache-Control": "public, max-age=3600" } });
       }
     }
+    // Platform-owned sign-in broker, mounted first: it answers only while the
+    // bridge pair (SHIPSITE_SIGN_IN_BROKER + _KEY) is bound, and returns null
+    // otherwise, so the site's own Google handlers below serve the request.
+    // Never fall back to the broker once it has answered (even with an error).
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) {
+      const headers = new Headers(authResponse.headers);
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      return new Response(authResponse.body, { status: authResponse.status, statusText: authResponse.statusText, headers });
+    }
+
+    // Stripe callback relay: signed events from the owner's gateway Worker.
+    // Signature verification and event-id dedupe live in the kit; business
+    // fulfillment is the site's own fulfillStripeEvent, shared with the webhook.
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
+
     const pathname = new URL(request.url).pathname;
     if (pathname === "/api" || pathname.startsWith("/api/")) {
       const response = await handleApi(request, env);

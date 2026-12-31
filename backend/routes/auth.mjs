@@ -5,6 +5,7 @@ import { ensureDb } from "../db.mjs";
 const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
 const GOOGLE_USERINFO = "https://openidconnect.googleapis.com/v1/userinfo";
+const PAID_TIERS = ["pro", "pro-annual", "studio", "studio-annual", "pack"];
 
 export function googleReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
@@ -113,26 +114,57 @@ export async function handleAuth(request, env, ctx, pathname) {
 
   if (pathname === "/api/auth/me") {
     // A session lookup that throws must not become a 500: read as signed out.
-    return new Response(JSON.stringify({ signedIn: false }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+    try {
+      const { getUserFromSession } = await import("../session.mjs");
+      const user = await getUserFromSession(env, request);
+      const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+      // Fallback for the broker's own sessions (shipsite_sessions, written by
+      // the auth kit) lives in getUserFromSession; existing rows stay valid.
+      const active = user && (!user.currentPeriodEnd || Date.parse(user.currentPeriodEnd) > Date.now());
+      const plan = active && PAID_TIERS.includes(user.tier) ? user.tier : "free";
+      // A subscription is a recurring tier; the one-off credit pack is not.
+      const subscription = plan !== "free" && plan !== "pack";
+      if (!user) return json({ signedIn: false }, 401);
+      return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: user.picture ?? null }, plan, subscription });
+    } catch {
+      return new Response(JSON.stringify({ signedIn: false }), { status: 401, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+    }
   }
 
-  if (pathname === "/api/auth/me") {
-    const { getUserFromSession } = await import("../session.mjs");
-    const user = await getUserFromSession(env, request);
-    const json = (data) => new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
-    if (!user) return json({ signedIn: false });
-    const subscription = Boolean(user.tier && user.tier !== "free");
-    return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: null }, plan: user.tier && user.tier !== "free" ? user.tier : "free", subscription });
-  }
 
   if (pathname === "/api/auth/logout") {
     const { SESSION_COOKIE, SESSION_HINT_COOKIE, getCookie } = await import("../session.mjs");
     const sid = getCookie(request, SESSION_COOKIE);
-    if (sid && env.DB) await env.DB.prepare(`DELETE FROM sessions WHERE id = ?1`).bind(sid).run();
-    const headers = new Headers({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
-    headers.append("Set-Cookie", `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
-    headers.append("Set-Cookie", `${SESSION_HINT_COOKIE}=; Path=/; SameSite=Lax; Max-Age=0`);
-    return new Response(JSON.stringify({ ok: true, signedIn: false }), { status: 200, headers });
+    const acceptHeader = request.headers.get("accept") ?? "";
+    const browserNav =
+      (request.headers.get("sec-fetch-mode") ?? "") === "navigate" ||
+      (acceptHeader.includes("text/html") && !acceptHeader.includes("application/json"));
+    const cleared = new Headers({ "Cache-Control": "no-store" });
+    cleared.append("Set-Cookie", `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+    cleared.append("Set-Cookie", `${SESSION_HINT_COOKIE}=; Path=/; SameSite=Lax; Max-Age=0`);
+    cleared.append("Set-Cookie", `shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+    const headers = new Headers(cleared);
+    headers.set("Content-Type", "application/json; charset=utf-8");
+    const jsonOut = (data, status = 200) => new Response(JSON.stringify(data), { status, headers });
+    // Deleting the row must not block the sign-out: a failure still clears
+    // the cookies, and the stale row simply expires.
+    try {
+      if (env.DB) {
+        if (sid) await env.DB.prepare(`DELETE FROM sessions WHERE id = ?1`).bind(sid).run();
+        const { brokerToken, brokerTokenHash } = await import("../session.mjs");
+        const hash = brokerTokenHash(brokerToken(request));
+        if (hash) await env.DB.prepare(`DELETE FROM shipsite_sessions WHERE token_hash = ?1`).bind(hash).run();
+      }
+    } catch {
+      cleared.set("Location", new URL("/", url).toString());
+      if (browserNav) return new Response(null, { status: 303, headers: cleared });
+      return jsonOut({ ok: true, signedIn: false, revoked: false }, 200);
+    }
+    // A browser navigation lands on the home page (303, a GET); a fetch call
+    // gets the JSON answer.
+    cleared.set("Location", new URL("/", url).toString());
+    if (browserNav) return new Response(null, { status: 303, headers: cleared });
+    return jsonOut({ ok: true, signedIn: false, revoked: true });
   }
 
   return null;
