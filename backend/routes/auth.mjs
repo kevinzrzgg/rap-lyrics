@@ -111,27 +111,41 @@ export async function handleAuth(request, env, ctx, pathname) {
     }
   }
 
-  if (pathname === "/api/auth/me") {
-    // A session lookup that throws must not become a 500: read as signed out.
-    return new Response(JSON.stringify({ signedIn: false }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
-  }
 
   if (pathname === "/api/auth/me") {
-    const { getUserFromSession } = await import("../session.mjs");
-    const user = await getUserFromSession(env, request);
-    const json = (data) => new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
-    if (!user) return json({ signedIn: false });
-    const subscription = Boolean(user.tier && user.tier !== "free");
-    return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: null }, plan: user.tier && user.tier !== "free" ? user.tier : "free", subscription });
+    const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+    // A session lookup that throws must not become a 500: read as signed out.
+    try {
+      const { getUserFromSession } = await import("../session.mjs");
+      const user = await getUserFromSession(env, request);
+      if (!user) return json({ signedIn: false }, 401);
+      const plan = user.tier && user.tier !== "free" ? user.tier : "free";
+      return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: null }, plan, subscription: plan !== "free" });
+    } catch {
+      return json({ signedIn: false }, 401);
+    }
   }
 
   if (pathname === "/api/auth/logout") {
-    const { SESSION_COOKIE, SESSION_HINT_COOKIE, getCookie } = await import("../session.mjs");
-    const sid = getCookie(request, SESSION_COOKIE);
-    if (sid && env.DB) await env.DB.prepare(`DELETE FROM sessions WHERE id = ?1`).bind(sid).run();
-    const headers = new Headers({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+    const { SESSION_COOKIE, SESSION_HINT_COOKIE, getCookie, sha256Hex } = await import("../session.mjs");
+    try {
+      const sid = getCookie(request, SESSION_COOKIE);
+      const token = getCookie(request, "shipsite_session");
+      if (env.DB) {
+        if (sid) await env.DB.prepare(`DELETE FROM sessions WHERE id = ?1`).bind(sid).run();
+        if (token) {
+          try { await env.DB.prepare(`DELETE FROM shipsite_sessions WHERE token_hash = ?1`).bind(await sha256Hex(token)).run(); } catch {}
+        }
+      }
+    } catch {}
+    const accept = request.headers.get("Accept") ?? "";
+    const browser = !accept.includes("application/json") && (accept.includes("text/html") || request.headers.get("Sec-Fetch-Mode") === "navigate");
+    const headers = new Headers({ "Cache-Control": "no-store" });
     headers.append("Set-Cookie", `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
     headers.append("Set-Cookie", `${SESSION_HINT_COOKIE}=; Path=/; SameSite=Lax; Max-Age=0`);
+    headers.append("Set-Cookie", "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+    if (browser) { headers.set("Location", new URL(request.url).origin + "/"); return new Response(null, { status: 303, headers }); }
+    headers.set("Content-Type", "application/json; charset=utf-8");
     return new Response(JSON.stringify({ ok: true, signedIn: false }), { status: 200, headers });
   }
 
