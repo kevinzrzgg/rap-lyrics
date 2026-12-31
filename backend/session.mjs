@@ -26,13 +26,44 @@ export function newId() {
   return crypto.randomUUID();
 }
 
+export async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// A visitor is signed in through the site's own sessions table (rl_sess) or
+// through shipsite_sessions, written by the platform's sign-in module
+// (shipsite_session cookie; token_hash = SHA-256 hex of the token).
 export async function getUserFromSession(env, request) {
   const sid = getCookie(request, SESSION_COOKIE);
-  if (!sid || !env.DB) return null;
-  const row = await env.DB.prepare(
-    `SELECT u.id, u.email, u.name, u.tier, u.current_period_end, s.expires_at
-     FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?1`
-  ).bind(sid).first();
+  const token = getCookie(request, "shipsite_session");
+  if (!env.DB || (!sid && !token)) return null;
+  let row = null;
+  if (sid) {
+    row = await env.DB.prepare(
+      `SELECT u.id, u.email, u.name, u.tier, u.current_period_end, s.expires_at
+       FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?1`
+    ).bind(sid).first();
+    if (row && row.expires_at < new Date().toISOString()) {
+      await env.DB.prepare(`DELETE FROM sessions WHERE id = ?1`).bind(sid).run();
+      row = null;
+    }
+  }
+  if (!row && token) {
+    const hash = await sha256Hex(token);
+    try {
+      row = await env.DB.prepare(
+        `SELECT u.id, u.email, u.name, u.tier, u.current_period_end, s.expires_at
+         FROM shipsite_sessions s JOIN users u ON u.google_sub = s.user_sub WHERE s.token_hash = ?1`
+      ).bind(hash).first();
+    } catch {
+      row = null; // table not created yet on this deployment
+    }
+    if (row && row.expires_at < new Date().toISOString()) {
+      await env.DB.prepare(`DELETE FROM shipsite_sessions WHERE token_hash = ?1`).bind(hash).run();
+      row = null;
+    }
+  }
   if (!row) return null;
   if (row.expires_at < new Date().toISOString()) {
     await env.DB.prepare(`DELETE FROM sessions WHERE id = ?1`).bind(sid).run();

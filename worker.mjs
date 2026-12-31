@@ -168,6 +168,10 @@ async function retainedStyle(request, response, env, ctx) {
 
 import { handleApi } from "./backend/api.mjs";
 import { handleSharePage } from "./backend/routes/share.mjs";
+// Platform modules: rewritten by the build, mounted before every site route.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/fulfill.mjs";
 
 export default {
   async fetch(request, env, ctx) {
@@ -196,6 +200,12 @@ export default {
     }
     const pathname = new URL(request.url).pathname;
     if (pathname === "/api" || pathname.startsWith("/api/")) {
+      const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse) return authResponse;
+
+      const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e ?? env) });
+      if (relayResponse) return relayResponse;
+
       const response = await handleApi(request, env);
       const headers = new Headers(response.headers);
       headers.set("X-Content-Type-Options", "nosniff");

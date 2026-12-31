@@ -69,6 +69,13 @@ export function ensureDb(env) {
       await env.DB.prepare(
         "CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id)"
       ).run();
+      // Idempotency keys for the payment grants and revocations.
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS pay_effects (
+          id TEXT PRIMARY KEY,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
       // The contact form's store, same contract as the migration: created
       // here too, so a preview database that never ran the migration stores.
       await env.DB.prepare(

@@ -1,5 +1,7 @@
 import { WaffoPancake, Environment, verifyWebhook } from "@waffo/pancake-ts";
 import { ensureDb } from "../db.mjs";
+import { PRICES, isPaidTier } from "../prices.mjs";
+import { applyPurchase, applyRefund, fulfillStripeEvent } from "../fulfill.mjs";
 
 function providerEnvironment(env) {
   return payMode(env) === "live" ? Environment.Prod : Environment.Test;
@@ -13,36 +15,6 @@ const WAFFO_API_BASE = "https://api.waffo.ai";
 // first purchase only, renewing at $9.99. These tiers are the only things
 // checkout can charge, and the ids here match the page's tier ids exactly
 // (pro, pro-annual).
-const PRICES = {
-  free: {
-    id: "free", name: "Free", amount_usd: 0, period: "month",
-    device_verses: "unlimited", cloud_generations_per_month: 0,
-  },
-  pro: {
-    id: "pro", name: "Pro", amount_usd: 9.99, period: "month",
-    cloud_generations_per_month: 400,
-  },
-  studio: {
-    id: "studio", name: "Studio", amount_usd: 21.02, period: "month",
-    cloud_generations_per_month: 1200,
-  },
-  "pro-annual": {
-    id: "pro-annual", name: "Pro yearly", amount_usd: 89.99, period: "year",
-    cloud_generations_per_month: 400,
-  },
-  studio: {
-    id: "studio", name: "Studio", amount_usd: 21.02, period: "month",
-    cloud_generations_per_month: 1200,
-  },
-  "studio-annual": {
-    id: "studio-annual", name: "Studio yearly", amount_usd: 249.99, period: "year",
-    cloud_generations_per_month: 1200,
-  },
-  pack: {
-    id: "pack", name: "Credit Pack", amount_usd: 3.99, period: "once",
-    cloud_generations_total: 140,
-  },
-};
 
 function payKey(env) {
   return env.SHIPSITE_ENVIRONMENT === "preview"
@@ -264,7 +236,7 @@ async function handlePay(request, env, ctx, pathname) {
     const reference = crypto.randomUUID();
     const storeId = env.WAFFO_STORE_ID;
     const environment = providerEnvironment(env);
-    const metadata = { shipsite_project_id: projectId, shipsite_tier_id: plan.id, reference };
+    const metadata = { shipsite_project_id: projectId, shipsite_tier_id: plan.id, order_id: reference, shipsite_offer_id: intro ? "pro-intro" : undefined };
     let checkoutUrl;
     try {
       const client = new WaffoPancake({
@@ -300,7 +272,7 @@ async function handlePay(request, env, ctx, pathname) {
       if (!result.sessionId || new URL(result.checkoutUrl).protocol !== "https:") throw new Error("Invalid session");
       await ensureDb(env);
       const saved = { storeId, environment, projectId, productId, userId: user.id,
-        tier: plan.id, period: plan.period, cents,
+        tier: plan.id, period: plan.period, cents, order_id: reference, offerId: intro ? "pro-intro" : null,
         currency: "USD", sessionId: result.sessionId };
       await env.DB.prepare("INSERT INTO pay_events (id,type,payload) VALUES (?, 'checkout', ?)")
         .bind(`checkout:${reference}`, JSON.stringify(saved)).run();
@@ -360,6 +332,28 @@ async function handlePay(request, env, ctx, pathname) {
     );
   }
 
+  if (pathname === "/api/pay/webhook" && request.headers.get("stripe-signature")) {
+    // Stripe event: verified here with STRIPE_WEBHOOK_SECRET, then handed to the
+    // shared fulfilment (the same one the platform relay uses).
+    const raw = await request.text();
+    const secret = env.STRIPE_WEBHOOK_SECRET;
+    if (!secret) return json({ error: "webhook_secret_missing" }, 503);
+    const parts = Object.fromEntries((request.headers.get("stripe-signature") || "").split(",").map((p) => p.split("=").map((x) => x.trim())));
+    if (!parts.t || !parts.v1) return json({ error: "bad_signature" }, 400);
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const mac = [...new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${raw}`)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    if (mac !== parts.v1 || Math.abs(Date.now() / 1000 - Number(parts.t)) > 300) return json({ error: "bad_signature" }, 400);
+    let stripeEvent;
+    try { stripeEvent = JSON.parse(raw); } catch { return json({ error: "bad_payload" }, 400); }
+    try {
+      const outcome = await fulfillStripeEvent(stripeEvent, env);
+      if (outcome === false) return json({ received: false }, 503);
+      return json({ received: true });
+    } catch (error) {
+      console.error("stripe-webhook-fulfill", error?.message ?? error);
+      return json({ received: false, error: "fulfillment_unconfirmed" }, 503);
+    }
+  }
   if (pathname === "/api/pay/webhook") {
     let event;
     const environment = providerEnvironment(env);
@@ -369,25 +363,29 @@ async function handlePay(request, env, ctx, pathname) {
       return json({ error: "bad_signature" }, 400);
     }
     if (event.storeId !== env.WAFFO_STORE_ID || event.mode !== environment) return json({ ignored: true });
-    const grant = { purchase: "grant", refund: "revoke", cancel: "revoke" }[event.type];
-    if (!grant || !event.project || event.project !== env.SHIPSITE_PROJECT_ID) {
-      return json({ ignored: true });
-    }
+    const kind = { purchase: "purchase", refund: "refund", cancel: "subscription_deleted" }[event.type];
+    if (!kind || !event.project || event.project !== env.SHIPSITE_PROJECT_ID) return json({ ignored: true });
+    if (event.livemode != null && env.SHIPSITE_ENVIRONMENT && Boolean(event.livemode) !== (env.SHIPSITE_ENVIRONMENT === "production")) return json({ ignored: true });
     const userId = Number(event.clientReferenceId);
     if (!userId) return json({ ignored: true });
-    // db.mjs exports ensureDb only; a getDb destructure here would be
-    // undefined and 500 every valid purchase event.
-    await ensureDb(env);
-    const db = env.DB;
-    if (grant === "grant") {
-      await db
-        .prepare("UPDATE users SET tier = ?2, payment_customer_id = ?3 WHERE id = ?1")
-        .bind(userId, event.tier, event.customerId ?? null)
-        .run();
-    } else {
-      await db.prepare("UPDATE users SET tier = 'free' WHERE id = ?1").bind(userId).run();
+    const orderId = event.orderId || event.orderReferenceId || event.id;
+    const tier = event.tier;
+    const common = { provider: "waffo", orderId, eventId: event.id || orderId, userId, tier, livemode: Boolean(event.livemode),
+      amountMinor: typeof event.amount === "number" ? Math.round(event.amount * 100) : null, currency: event.currency || "USD" };
+    if (kind === "purchase") {
+      if (!isPaidTier(tier)) return json({ ignored: true });
+      const row = await env.DB.prepare("SELECT payload FROM pay_events WHERE id = ?1").bind("checkout:" + orderId).first().catch(() => null);
+      const order = row ? JSON.parse(row.payload) : null;
+      if (order && (order.tier !== tier || (common.amountMinor != null && order.cents != null && common.amountMinor !== order.cents) || order.userId !== userId)) {
+        await recordEvent(env, "webhook_mismatch", "/api/pay/webhook", { order_id: orderId, tier, amount_usd: common.amountMinor });
+        return json({ error: "order_mismatch" }, 409);
+      }
+      const r = await applyPurchase(env, { ...common, customerId: event.customerId ?? null });
+      if (!r.ok) return json({ error: r.unknown_user ? "unknown_user" : "grant_failed" }, 409);
+      return json({ received: true });
     }
-    return json({ ok: true });
+    const r = await applyRefund(env, { ...common, refundId: event.refundId || event.id || orderId, kind });
+    return r.ok ? json({ received: true }) : json({ error: "revoke_failed" }, 409);
   }
 
   return humanPage("Not found", "That payment route does not exist.", 404);
