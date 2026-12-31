@@ -1,0 +1,99 @@
+{
+  "title": "Rap Lyrics Generator: One Topic Into a 16-Bar Verse With a Hook",
+  "description": "Turn one topic line, a style and a mood into a 16-bar rap verse with a hook you can edit bar by bar. Free, in your browser, clean mode on by default. Copy or download as text.",
+  "h1": "Rap Lyrics Generator: One Topic Into a 16-Bar Verse With a Hook",
+  "heroText": "Give the generator one topic line, pick a sound and a mood, and it writes a 16-bar verse with a hook. Rewrite any line that does not fit the beat, then copy or download the verse as text.",
+  "ctas": [
+    {
+      "label": "Open the generator and type your topic",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-give",
+      "title": "What you give it",
+      "body": "The generator asks for three things and nothing else. No account, no card, no app.\n\n- **One topic line.** A moment you can picture works best: ‘last bus home after a double shift’ gives the bars a scene to stay in. An abstract theme such as ‘loyalty’ works too, but the verse will wander more.\n- **A style.** The sound the bars should sit on: boom bap, trap, drill or one of the other options in the menu.\n- **A mood.** How the narrator feels about the scene, from laid-back to aggressive.\n\nClean mode is a separate switch and it is on when the page opens. Leave it on and the draft swaps most explicit language for a cleaner alternative; turn it off if you want freer wordplay.",
+      "items": [
+        {
+          "title": "Topic",
+          "body": "One line is enough. The verse stays on that subject from the first bar to the last, so give it something concrete."
+        },
+        {
+          "title": "Style",
+          "body": "Names the cadence. Boom bap gets longer, swinging lines; trap and drill get shorter bars with tight syllable counts."
+        },
+        {
+          "title": "Mood",
+          "body": "Sets the narrator's attitude. The same topic in a dark mood and a confident mood reads as two different verses."
+        }
+      ]
+    },
+    {
+      "id": "what-comes-back",
+      "title": "What comes back",
+      "body": "Press **Generate lyrics** and the result appears on the same screen:\n\n- **A title** drawn from your topic.\n- **A hook** of two lines that states the idea and comes back between sections.\n- **Sixteen bars** in four groups of four: set the scene, work the room, let something happen, bring it home.\n\nEvery line is editable in place. The tool keeps your previous version on screen when you generate again, so you can compare drafts instead of losing the one you almost liked.",
+      "items": [
+        {
+          "title": "Title",
+          "body": "One short line, taken from the topic you typed."
+        },
+        {
+          "title": "Hook",
+          "body": "Two repeated lines that carry the main idea."
+        },
+        {
+          "title": "16 bars",
+          "body": "Four groups of four lines, each group moving the story one step."
+        }
+      ]
+    },
+    {
+      "id": "name-the-sound",
+      "title": "Name the sound so the bars match the cadence",
+      "body": "The style setting is not a label. It changes the length of the lines, where the stressed words land and how tight the rhyme scheme is. Pick the sound you will actually rap over, not the one that sounds coolest.\n\n- **Boom bap** — longer lines with a swing, room for multisyllabic rhymes, a stressed word close to the end of each bar.\n- **Trap** — shorter bars, a tight syllable count, a punchline at the end of the line.\n- **Drill** — held-back, tense lines that land slightly behind the beat.\n\nIf you change your mind, switch the style and generate again. The old verse stays on screen below the new one."
+    },
+    {
+      "id": "rewrite-the-line",
+      "title": "Rewrite any line that does not fit the beat",
+      "body": "A draft is a starting point. Read it once out loud against four steady taps and you will hear the lines that run long or land flat. Do not regenerate the whole verse for two weak bars: rewrite only those, in place.\n\n1. Keep the end sound. The rhyme pair is doing its job even when the words are not.\n2. Ask what the line added that the one before it did not. If the answer is nothing, the line belongs to no topic.\n3. Trade the decoration for a detail you can see or hear in the scene.\n4. Cut words until the line takes the same number of taps as its neighbours.\n\nWhen the verse reads right, copy it to your notes or download it as a text file. No watermark is attached."
+    },
+    {
+      "id": "free-and-private",
+      "title": "Free, on your device",
+      "body": "The free generator runs entirely in your browser: the topic you type never leaves your device, there is no sign-up and no daily limit on how many verses you write. On-device generation makes no speed promise, so on an older phone the first verse can take a moment to appear. The site also lists a paid plan for full songs on a stronger cloud model; its details live on the [pricing page](/pricing/), not here."
+    },
+    {
+      "id": "start",
+      "title": "Try your own topic",
+      "body": "The generator lives on the home page of this site, and it opens with a sample topic already filled in. Clear it, type your own line, choose a sound and a mood, and press **Generate lyrics**. Then run the rewriting pass above on whatever comes back."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the rap lyrics generator free?",
+      "answer": "Yes. The on-device generator is free with no sign-up and no daily limit. A paid plan exists for full songs written by a stronger cloud model; see the pricing page for details."
+    },
+    {
+      "question": "Does it write clean lyrics?",
+      "answer": "Clean mode is on by default, so the first draft swaps most explicit language for a cleaner alternative. You can switch it off for a rawer version."
+    },
+    {
+      "question": "How many bars do I get?",
+      "answer": "Sixteen bars in four groups of four, plus a two-line hook and a title. The paid plan adds full song structure with verses, a hook and a bridge."
+    },
+    {
+      "question": "Can I edit the lyrics?",
+      "answer": "Yes. Every line is editable in place. Rewrite any bar that does not fit your beat, then copy or download the verse as a text file."
+    },
+    {
+      "question": "Which styles can I pick?",
+      "answer": "The style menu names the sound the bars should match, including boom bap, trap and drill, along with several other options. The style sets the line length and rhyme scheme."
+    },
+    {
+      "question": "Does it write in languages other than English?",
+      "answer": "No. The generator writes English lyrics only, and it does not make a beat or produce audio."
+    }
+  ]
+}
