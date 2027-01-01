@@ -37,19 +37,43 @@
       "items": [
         {
           "title": "Free",
+          "price": "$0",
           "body": "Write one 16-bar verse with a hook from your topic, style and mood. Clean mode on by default. Edit, regenerate, copy and download, no watermark, no sign-in. Runs on your own device; the time it takes is shown as it works. $0."
         },
         {
           "title": "Pro – Recommended",
+          "price": "$4.99",
+          "priceWas": "$9.99",
+          "priceNote": "first month, then $9.99 a month. Cancel anytime.",
           "body": "A full song in seconds: verses, hook and bridge written by a stronger cloud model. Tighter rhymes and a steadier flow than the on-device writer. Clean mode holds on every generation. Priority generation, first in line. 400 full-song generations a month. Edit and regenerate keep your previous version. $9.99 a month."
         },
         {
           "title": "Studio",
+          "price": "$21.02",
+          "priceNote": "a month, cancel anytime.",
           "body": "Everything in Pro with a 1,200 full-song generations a month allowance for people writing every day. Same stronger cloud model, same clean mode, priority generation. $21.02 a month, cancel anytime."
         },
         {
           "title": "Pro yearly",
+          "price": "$7.50",
+          "priceWas": "$9.99",
+          "priceNote": "a month when billed yearly — $89.99 a year, save 25%.",
           "body": "Everything in Pro, billed once a year: $7.50 a month, billed $89.99 yearly. That is about 22% less than Pro monthly in your first year ($114.88 with the $4.99 first month), and 25% less than the regular monthly price ($119.88). Cancel anytime, keep access to the end of the period."
+        },
+        {
+          "title": "Studio yearly",
+          "billing": "year",
+          "price": "$20.83",
+          "priceWas": "$21.02",
+          "priceNote": "a month when billed yearly — $249.99 a year.",
+          "body": "Everything in Studio, billed once a year: $20.83 a month, billed $249.99 a year. Same 1,200 full-song generations a month, same stronger cloud model, same priority generation. Cancel anytime, keep access to the end of the period."
+        },
+        {
+          "title": "Credit Pack",
+          "billing": "once",
+          "price": "$3.99",
+          "priceNote": "one payment, no subscription.",
+          "body": "140 full-song generations from the same stronger cloud model on one payment of $3.99. No subscription, nothing renews, and the credits never expire. The right size if you want a few songs without a monthly plan."
         }
       ]
     },
@@ -125,8 +149,7 @@
             "recordKey": "cmp-cancel",
             "observedAt": "2026-12-06"
           }
-        ],
-        "lastCheckedAt": "2026-12-06"
+        ]
       }
     }
   ],
@@ -141,7 +164,11 @@
     },
     {
       "question": "What counts as one generation?",
-      "answer": "One full-song output from the cloud model counts as one. The count resets at the start of each billing period."
+      "answer": "One full-song output from the cloud model counts as one. On a subscription the count resets at the start of each billing period; Credit Pack credits simply run down and never expire."
+    },
+    {
+      "question": "What is the Credit Pack?",
+      "answer": "A one-time payment of $3.99 for 140 full-song generations from the same cloud model. No subscription, nothing renews, and the credits never expire."
     },
     {
       "question": "Are taxes included?",
@@ -183,6 +210,27 @@
             "price": "89.99",
             "priceCurrency": "USD",
             "description": "per year"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "21.02",
+            "priceCurrency": "USD",
+            "description": "per month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "249.99",
+            "priceCurrency": "USD",
+            "description": "per year"
+          },
+          {
+            "@type": "Offer",
+            "name": "Credit Pack",
+            "price": "3.99",
+            "priceCurrency": "USD",
+            "description": "one payment, 140 full-song generations, never expires"
           }
         ]
       },
@@ -210,7 +258,15 @@
             "name": "What counts as one generation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "One full-song output from the cloud model. The count resets at the start of each billing period."
+              "text": "One full-song output from the cloud model. On a subscription the count resets at the start of each billing period; Credit Pack credits run down and never expire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Credit Pack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A one-time payment of $3.99 for 140 full-song generations from the same cloud model. No subscription, nothing renews, and the credits never expire."
             }
           },
           {

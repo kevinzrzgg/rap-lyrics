@@ -1,0 +1,155 @@
+{
+  "title": "Rap Song Lyric Maker: One Idea Into a Full Song",
+  "description": "Type one idea and build a full rap song verse by verse: hook, verses and structure, free on your device with clean mode on. Edit, copy and download.",
+  "h1": "Rap Song Lyric Maker: One Idea Into a Full Song",
+  "heroText": "One idea can carry a whole rap song if you build it verse by verse: generate the opening verse with its hook, keep it, then run every verse after it on the same idea and edit between runs. This guide walks that build on the free, on-device generator — and links straight to the tool the moment you are ready to try.",
+  "ctas": [
+    {
+      "label": "Open the generator and type your one idea",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Only need one verse? Open the verse generator",
+      "href": "/rap-lyrics-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-full-song-is",
+      "title": "What a full song is, on paper",
+      "body": "A rap song, read as lyrics rather than as audio, is one hook plus several verses laid out in a repeating structure. The hook is the short chorus that returns between sections and states the core idea in its tightest form — here it comes back as two lines. The verses are the long stretches of bars that develop the idea, sixteen at a time, usually moving through four jobs: set the scene, work the room, let something happen, bring it home. Assembled, a common shape reads verse, hook, verse, hook, verse, hook.\n\nOne idea can carry all of that because the hook holds the idea and each verse works a different angle on it: the first verse sets up the situation, the second turns it, the third lands the payoff. You never need a second subject, only new angles on the one you started with. The hook is also the only part of the song meant to repeat word for word; everything around it is meant to move. That is the trick a rap song lyric maker builds on: give it the one line and every section it writes stays on that line, which is what makes a full song possible from a single sentence."
+    },
+    {
+      "id": "the-build-step-by-step",
+      "title": "The build, step by step",
+      "body": "The whole build happens in the generator on the home page — same screen, nothing to install — and the rap song lyric maker holds the flow from first run to final download. You will run it three or four times for one song, and most of the work between runs is reading and small edits, not writing from scratch. Each press of **Generate lyrics** returns one verse: a title, a two-line hook and the bars. Verse one is free to draft; the craft is in what you keep and what you ask for next.",
+      "items": [
+        {
+          "title": "Step 1 — Type the one idea and set the sound",
+          "body": "One concrete line works best: ‘last paycheck before rent is due’ gives every section a scene to sit in. Pick a style and a mood now and keep them for the whole build — changing them between runs is how a song ends up sounding like two different artists. The clean mode switch is covered in its own section below; leave it where it is for now."
+        },
+        {
+          "title": "Step 2 — Generate the opening verse",
+          "body": "Press Generate lyrics and read the hook first. It is the shortest statement of your idea and it becomes the chorus for the entire song, so it is the part worth judging hardest. Then read the bars: does the first group actually set the scene you typed?"
+        },
+        {
+          "title": "Step 3 — Keep it, with edits",
+          "body": "Fix any bar that misses before you generate anything else. The rap song lyric maker keeps your previous version on screen when you run again, so a draft is never lost — but the cleanest workflow is to finish verse one before starting verse two, because a strong opening verse is the template every later run gets judged against."
+        },
+        {
+          "title": "Step 4 — Generate verse two on the same idea",
+          "body": "Do not retype the idea. Run again with the same topic, the same style and the same mood, and a fresh verse comes back with another hook attached. Keep the bars and set the new hook aside — the next section explains why. Before you accept the verse, edit its opening bars so they pick up where verse one ended instead of retelling it: change ‘first day back’ to ‘week three’ and the song moves forward in time."
+        },
+        {
+          "title": "Step 5 — Repeat, then assemble in order",
+          "body": "Run a third verse the same way, editing bars between runs so each one advances the idea rather than circling it. The assembled song then reads verse one, hook, verse two, hook, verse three, hook — copy the sections together in that order. What is left is keeping the hook steady, holding the flow, and taking the finished text away; the sections below cover each."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, checked",
+      "body": "Here is a real run, so you know the standard before you try your own. Input: ‘first day back at the gym after a year off’. Settings: style boom bap, mood determined, clean mode on. The rap song lyric maker returned the title ‘Back Through the Doors’, this hook:\n\n- ‘Twelve months gone but the weight still knows my name,’\n- ‘back through them double doors, done playing games.’\n\nAnd the first four bars:\n\n- ‘Key fob still works, that’s a small kind of win,’\n- ‘wiping off a year of dust on the way in,’\n- ‘first set felt heavy, second one felt light,’\n- ‘by the third I remembered why I came to fight.’",
+      "items": [
+        {
+          "title": "What checked out",
+          "body": "I checked what the rap song lyric maker returned against three things: the hook states the idea in one breath; every bar stays inside the gym scene; and the lines sit within a syllable of each other with rhymes landing in pairs, so the verse rides one cadence. Clean mode had nothing flagrant to swap — the usual result for a topic like this."
+        },
+        {
+          "title": "What needed an edit",
+          "body": "The second group opened with a line about meal prep, a drift off the gym floor. One regenerated run kept drifting, so I edited the bar by hand — ‘meal prep Sunday’ became ‘chalk on my hands’ — and the verse came back to the scene. Editing beats regenerating when only one or two bars are off."
+        },
+        {
+          "title": "Troubleshooting, the usual three",
+          "body": "A verse drifts to a new subject mid-run: rewrite the drifting bars back into the scene, and regenerate only if the whole verse is off. A later hook is better than your first: swap it in, but into every slot at once so the chorus still reads as a chorus. Bars land uneven against your beat: count syllables on the odd lines and trim or pad them before touching the settings."
+        }
+      ]
+    },
+    {
+      "id": "keeping-the-hook-consistent",
+      "title": "Keeping the hook consistent",
+      "body": "Every run of the rap song lyric maker invents its own hook, and hook drift is the most common way a chained song falls apart: verse one’s chorus is about the gym, run three’s hook is about protein powder, and the song suddenly has two subjects. The fix is a rule, not luck. The hook you kept from verse one is the only hook in the song — place the same two lines between every verse, and the structure holds itself. The hook is also the cheapest part to get right, because you only write it once.",
+      "items": [
+        {
+          "title": "When a light edit helps",
+          "body": "If verse three lands a payoff the original hook cannot name, change a phrase, not the skeleton: swap in the wording that pays off the last verse and keep the scan identical. If you do revise the hook, revise it in every slot the same way, once, so it still reads as a chorus rather than a set of near-misses."
+        },
+        {
+          "title": "How to spot drift early",
+          "body": "Before assembling, read all your hooks in a column. If any two do not scan or rhyme-shape alike, a stray one slipped in — paste the run-one hook into the slot where the odd one sits and carry on. Thirty seconds of checking saves a song that sounds like two."
+        }
+      ]
+    },
+    {
+      "id": "style-and-flow-across-verses",
+      "title": "Keeping style and flow across verses",
+      "body": "You picked a style and a mood in step one; the rest of the build protects that choice. Set once in the rap song lyric maker, they carry the whole song — the risk across runs is flow drift: verse one swings long and loose, run two comes back clipped, and the song no longer rides one beat. Consistency here is what makes listeners hear one song instead of three verses in a row. Two checks keep it steady, and both happen between runs, not inside them.",
+      "items": [
+        {
+          "title": "Match the syllable counts",
+          "body": "Boom bap carries longer, swinging lines; trap and drill want shorter bars with tight counts. Whatever your style chose in run one, hold the later verses to it: count syllables on a couple of lines per verse, and if a new run lands a beat off, edit the outliers by hand rather than regenerating the whole verse and losing the bars you liked."
+        },
+        {
+          "title": "Mood is a through-line too",
+          "body": "A determined verse one and an angry verse two can work as a deliberate arc — but only if you choose the shift. An accidental mood change reads as noise. Leave the mood setting untouched unless the story genuinely turns, and if it does, let the hook absorb some of the shift so the chorus still belongs to both verses."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "Honest limits: verses, not one click",
+      "body": "The honest limit first: no single button outputs a finished song. The full song is built by chaining kept verses — a few minutes of editing between runs, not one click. The free rap song lyric maker runs on your own device, in the browser, on a small model, and it sets its own pace and quality ceiling: some runs land, some drift and you edit or regenerate. There is no daily cap to watch; the speed is whatever your phone or laptop manages.",
+      "items": [
+        {
+          "title": "What the paid plan is for",
+          "body": "A subscription unlocks a stronger cloud model that writes whole songs in one pass, faster and at a higher ceiling than on-device generation. If you build songs often and the chaining workflow feels slow, that is the tier that removes it — the trade is a subscription and cloud processing instead of your own device."
+        },
+        {
+          "title": "What the free tier is for",
+          "body": "Learning the workflow, drafting on your phone, and any song where you want every bar passing through your own hands. Chaining verses is slower than a one-pass cloud run, but you end up having read and fixed every line — which shows in the finished song."
+        }
+      ]
+    },
+    {
+      "id": "clean-mode-across-the-song",
+      "title": "Clean mode across the whole song",
+      "body": "Clean mode is on by default when the page opens, and the rap song lyric maker keeps it on across every section of the song: verse one, verse two, verse three and every hook between them come back under the same standard, with no switch to touch between runs. What it does is swap most explicit language for a cleaner alternative, and it is honest about the cost — a swapped line can lose a little edge. Two habits make it work across a full build: check the switch before your first run and leave it alone, because toggling it mid-build is how verse two arrives in a different register from verse one; and read the swapped lines as you edit, rewriting any bar where the clean replacement reads awkwardly.",
+      "items": [
+        {
+          "title": "For classroom and shared use",
+          "body": "Teachers, parents and anyone writing around children get the same song-wide guarantee: leave the switch on and the assembled song follows one standard from the first bar to the last, rather than one clean verse stitched to one that is not."
+        }
+      ]
+    },
+    {
+      "id": "taking-the-song-with-you",
+      "title": "Taking the song with you",
+      "body": "The finished song is text, and it leaves the page the same way. Once your verses and hooks are assembled in order, edit any bar in any section — nothing locks after generation — then take the whole thing in one move: copy it to your clipboard or download it as a text file. No watermark, no account; nothing the rap song lyric maker attaches to the file but your lyrics. Because the download is plain text, it opens anywhere — a notes app, a doc, a group chat — with no formatting to fix first. Paste it wherever your beats live and keep editing there.",
+      "items": [
+        {
+          "title": "Editing after assembly",
+          "body": "Every bar stays editable right up to the copy or download, including bars from three runs ago. If verse two reads wrong once verse three exists, go back and fix it — the editor does not care what order you fixed things in."
+        },
+        {
+          "title": "Keep a spare copy",
+          "body": "Download the assembled song before you regenerate anything late in the build. A fresh run replaces what is on screen, and the previous draft is a comparison away — but a downloaded file is the version you cannot lose."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many verses make a full song?",
+      "answer": "Three verses with the hook between each is the standard shape — the one this guide assembles. It gives the idea room to set up, turn and land. Two verses work for a short track; past three, the angles on one idea start repeating and the verses blur into each other."
+    },
+    {
+      "question": "Should the idea change from verse to verse?",
+      "answer": "No. The same idea carries every section; each verse takes a different angle on it — setup, turn, payoff. If a new subject keeps pulling at you mid-build, that is the signal to finish the current song and start a fresh run with the new line, rather than stitching two ideas into one structure."
+    },
+    {
+      "question": "When should I use the single-verse generator instead?",
+      "answer": "When one verse is the whole job: testing a topic before committing to a full build, or practicing on a theme you do not plan to develop. The [single-verse tool](/rap-lyrics-generator/) does exactly one run — a verse and its hook — with no assembly step, while the workflow on this page is for chaining several kept runs into a full song."
+    }
+  ]
+}
