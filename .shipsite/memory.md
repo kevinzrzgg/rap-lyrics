@@ -14,6 +14,7 @@ _(none yet)_
 - 2026-12-18 · 不要为「ai hindi song generator from lyrics free」建页：本站引擎只按主题写英文说唱歌词，不收歌词输入、不产出印地语或完整歌曲，建页会承诺做不到的功能。 — why: 该页在构建时被拦下；功能与关键词不匹配，属应用明确的非目标。 (from dijiang:turn_50ef1008b7de4dfa8586)
 
 ## Product decisions
+- 2027-01-01 · Pricing displays Pro first month $4.99 renewing at $9.99 (entry offer "pro-intro"), plus Studio monthly/yearly and Credit Pack; the 2026-12-25 note hiding first-month/Studio numbers is superseded by the owner's explicit  — why: Owner's verbatim B1 chat request set the four kinds with Pro first month 4.99; built pricing page verified showing $4.99 with $9.99 struck and five checkout CTAs wired to live Waffo products. (from run_0cadba91-57f)
 - 2026-12-25 · 访客能看见的价格只写站点事实：Pro 每月 8 美元、每年 80 美元、每月 590 次云端；点数包 3.99 美元一次、140 次、不过期。不在页面上写首月 4.99 或 Studio 的 21.02，除非规划先改站点事实和冻结文案。 — why: 站长算过 2 美元首月会亏、建议首月 4.99，但冻结文案和站点事实已改用 8/80/3.99/590/140；两套数字同时出现会被整站拒绝。 (from run_6f023289-774-design)
 
 ## Open issues

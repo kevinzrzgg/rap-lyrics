@@ -170,12 +170,27 @@
       "copyContractRef": "copy:c034943f5b82d36e507c8a5b8de7121591c6dc038e944b098bff1768bf5aa021",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/rap-song-lyric-maker/",
+      "contentKey": "rap-song-lyric-maker",
+      "role": "guide",
+      "title": "Rap Song Lyric Maker: One Idea Into a Full Song",
+      "description": "Type one idea and build a full rap song verse by verse: hook, verses and structure, free on your device with clean mode on. Edit, copy and download.",
+      "index": true,
+      "navLabel": "Rap Song Lyric Maker",
+      "lastModified": "2027-01-01",
+      "canonical": "/rap-song-lyric-maker/"
     }
   ],
   "nav": [
     {
       "label": "Lyrics Generator",
       "href": "/"
+    },
+    {
+      "label": "Rap Song Lyric Maker",
+      "href": "/rap-song-lyric-maker/"
     }
   ],
   "navGroups": [],
@@ -931,6 +946,10 @@
         {
           "label": "Rap Lyrics Generator",
           "href": "/rap-lyrics-generator/"
+        },
+        {
+          "label": "Rap Song Lyric Maker",
+          "href": "/rap-song-lyric-maker/"
         }
       ]
     },

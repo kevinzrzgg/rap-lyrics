@@ -13,15 +13,19 @@ type PlanItem = { title: string; body: string; billing?: string; price?: string;
 /* Each card's control buys its own contract tier; Pro monthly leads with the
  * first-month offer ($4.99, then $9.99), yearly has none. */
 function planCtaLabel(plan: PlanItem, t: ReturnType<typeof uiStringsFor>): string {
+  if (plan.title.startsWith("Studio yearly")) return t.prCtaStudioYearly;
   if (plan.title.startsWith("Studio")) return t.prCtaStudio;
   if (plan.title.startsWith("Pro yearly")) return t.prCtaProYearly;
+  if (plan.title.startsWith("Credit Pack")) return t.prCtaPack;
   return t.prCtaPro;
 }
 
 /** The contract tier id this card's control buys — the checkout link must charge exactly this plan. */
 function planCtaId(plan: PlanItem): string {
   if (plan.title.startsWith("Pro yearly")) return "pro-annual";
+  if (plan.title.startsWith("Studio yearly")) return "studio-annual";
   if (plan.title.startsWith("Studio")) return "studio";
+  if (plan.title.startsWith("Credit Pack")) return "pack";
   return "pro";
 }
 
