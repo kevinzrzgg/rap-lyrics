@@ -67,19 +67,15 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
   const [editing, setEditing] = useState(false);
   const [exportError, setExportError] = useState("");
   const [copied, setCopied] = useState(false);
-  const [copiedLine, setCopiedLine] = useState<number | null>(null);
   const [prev, setPrev] = useState<PrevVerse | null>(null);
   const [note, setNote] = useState("");
-  // Per-line editing: a click on a bar opens that one line for rewriting.
-  const [lineEdit, setLineEdit] = useState<number | null>(null);
-  const [lineDraft, setLineDraft] = useState("");
-  // The inputs fold into an expandable summary once a verse is on screen: on a
-  // phone the finished bars lead the page, on a desktop they stay open.
+  // The inputs fold into an expandable summary once a verse is on screen: the
+  // finished bars lead on both widths, so the whole tool loop fits one screen
+  // after a run (the fold reopens to change the inputs).
   const [inputsOpen, setInputsOpen] = useState(true);
   // Where verse 1 ends and verse 2 ends inside barsText — the song layout's
   // part boundaries (null on the single-verse variant).
   const [parts, setParts] = useState<{ v1End: number; v2End: number } | null>(null);
-  const lineTimer = useRef<number | null>(null);
   const [patternNote, setPatternNote] = useState(false);
 
   const hasTopic = topic.trim().length > 0;
@@ -160,10 +156,9 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
       setEditing(false);
       setVerse(v);
       setBarsText(sheetOut.bars.join("\n"));
-      setLineEdit(null);
       setPct(100);
       setState("result");
-      setInputsOpen(!window.matchMedia("(max-width: 899px)").matches);
+      setInputsOpen(false);
       setNote("");
     } catch (e) {
       if (cancelled()) return;
@@ -188,10 +183,9 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
     setEditing(false);
     setVerse(v);
     setBarsText(v.bars.map((b) => b.text).join("\n"));
-    setLineEdit(null);
     setPct(100);
     setState("result");
-    setInputsOpen(!window.matchMedia("(max-width: 899px)").matches);
+    setInputsOpen(false);
     setNote("");
   }
 
@@ -300,45 +294,6 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
     window.setTimeout(() => setCopied(false), 1400);
   }
 
-  // One bar on its own. Same clipboard fallback as copy(): the async API
-  // first, a hidden textarea under it; the line shows its copied state only
-  // after the text is actually away.
-  async function copyLine(i: number, line: string) {
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(line);
-      ok = true;
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = line;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        ok = document.execCommand("copy");
-      } finally { ta.remove(); }
-    }
-    if (!ok) {
-      setExportError(t.vgCopyFailed);
-      return;
-    }
-    setCopiedLine(i);
-    if (lineTimer.current) window.clearTimeout(lineTimer.current);
-    lineTimer.current = window.setTimeout(() => setCopiedLine(null), 1400);
-  }
-
-  function commitLine(i: number) {
-    if (lineEdit !== i) return;
-    const draft = lineDraft.trim();
-    setLineEdit(null);
-    setLineDraft("");
-    if (!draft || !sheet) return;
-    const at = sheet.idx[i];
-    if (at === undefined) return;
-    const rows = barsText.split("\n");
-    rows[at] = draft;
-    setBarsText(rows.join("\n"));
-  }
-
   function download() {
     if (!verse) return;
     const text = exportText();
@@ -356,9 +311,9 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
     } catch { setExportError(t.vgDownloadFailed); }
   }
 
-  // One stretch of bars as the clickable list (tap to edit a bar, copy one,
-  // read the syllable tick). from/to are indices into the sheet's kept lines,
-  // so the song's parts share it.
+  // One stretch of bars as plain text (the rhyme ender and the syllable tick
+  // stay; rewriting happens in the Edit bars editor). from/to are indices
+  // into the sheet's kept lines, so the song's parts share it.
   const renderBars = (from: number, to: number) => (
     <ol className="bars">
       {(sheet?.lines ?? []).map((l, i) => {
@@ -369,45 +324,11 @@ export default function VerseGenerator({ t, variant = "verse" }: { t: UiStrings;
         const ender = words.pop() ?? "";
         return (
           <li key={i} style={{ animationDelay: `${Math.min(i, 23) * 70}ms` }}>
-            {lineEdit === i ? (
-              <input
-                type="text"
-                className="bar-edit-input"
-                aria-label={t.vgBarEditAria}
-                autoFocus
-                value={lineDraft}
-                onChange={(e) => setLineDraft(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") commitLine(i);
-                  if (e.key === "Escape") {
-                    setLineEdit(null);
-                    setLineDraft("");
-                  }
-                }}
-                onBlur={() => commitLine(i)}
-              />
-            ) : (
-              <button
-                type="button"
-                className="bar-text"
-                onClick={() => {
-                  setLineEdit(i);
-                  setLineDraft(l);
-                }}
-              >
-                {words.length > 0 ? <>{words.join(" ")} </> : null}
-                <span className="rhyme">{ender}</span>
-              </button>
-            )}
+            <span className="bar-text">
+              {words.length > 0 ? <>{words.join(" ")} </> : null}
+              <span className="rhyme">{ender}</span>
+            </span>
             <span className="tick">{sheet?.counts[i]}</span>
-            <button
-              type="button"
-              className={copiedLine === i ? "bar-copy copied" : "bar-copy"}
-              aria-label={t.vgBarCopyAria}
-              onClick={() => copyLine(i, l)}
-            >
-              {copiedLine === i ? t.vgBarCopied : t.vgCopy}
-            </button>
           </li>
         );
       })}
