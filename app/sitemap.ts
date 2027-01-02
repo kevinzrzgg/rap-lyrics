@@ -20,5 +20,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // The /rap-lyrics/ guide page. Its route contract may live in
+  // siteConfig.routes; when it does, that entry (with its own lastModified)
+  // stands and this fallback contributes nothing, so the URL never ships twice.
+  const guidePath = "/rap-lyrics/";
+  const guideEntries: MetadataRoute.Sitemap = siteConfig.routes.some((route) => normalizeRoutePath(route.path) === guidePath)
+    ? []
+    : [
+        {
+          url: absoluteSiteUrl(guidePath),
+          // The change that wrote the page's words, never the build time.
+          lastModified: "2027-01-02",
+          changeFrequency: "monthly",
+          priority: 0.7,
+        },
+      ];
+  return [...primary, ...locales, ...guideEntries];
 }

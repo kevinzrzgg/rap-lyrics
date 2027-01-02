@@ -10,6 +10,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import GuidePage from "./GuidePage";
+import RapLyricsGuidePage from "./RapLyricsGuidePage";
 import RapSongLyricMakerPage from "./RapSongLyricMakerPage";
 
 
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/pricing/": PricingPage,
+  "/rap-lyrics/": RapLyricsGuidePage,
   "/rap-lyrics-generator/": GuidePage,
   "/rap-song-lyric-maker/": RapSongLyricMakerPage,
   "/privacy/": PrivacyPage,
