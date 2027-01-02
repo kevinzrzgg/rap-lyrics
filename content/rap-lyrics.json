@@ -1,0 +1,195 @@
+{
+  "title": "What Are Rap Lyrics Made Of? How to Write Your Own",
+  "description": "Rap lyrics are bars in fours, paired rhymes, a two-line hook and one concrete idea. Learn the parts and write your own sixteen free, on your device, no sign-up.",
+  "h1": "What Are Rap Lyrics Made Of? How to Write Your Own",
+  "heroText": "One short tip before anything else: pick one concrete scene you can picture — a bus, a gym, a kitchen at midnight — and keep every bar inside it. Press **Generate lyrics** on the home page below and the same rule applies to the draft.",
+  "ctas": [
+    {
+      "label": "Open the generator and write your first bars",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Deep-dive the single verse",
+      "href": "/rap-lyrics-generator/"
+    },
+    {
+      "label": "Build a full song instead",
+      "href": "/rap-song-lyric-maker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "direct-answer",
+      "title": "What rap lyrics are made of",
+      "body": "Rap lyrics are words written to ride a beat, and they are built from the same short list of parts every time: bars — the individual lines — grouped in fours, rhymes that land on or near the beat, a two-line hook that returns between sections, and one concrete idea holding all of it together. That is the whole anatomy, and it is also exactly what this site, Rap Lyrics, writes for you. The generator on the [home page](/) runs entirely on your own device, in your browser, with no sign-up and no daily limit, and it hands back a titled verse with a hook you can edit line by line. The paid plans instead send your topic to a stronger cloud model that writes whole songs in one pass. Both routes are open to anyone: a beginner practicing flow, a teacher who needs clean text for a class, a songwriter drafting on a phone. Nothing installs, and the verse appears on the same screen you typed on. You do not need theory to start — the parts below are one short list, and the steps after them take a draft from prompt to finished text in a few minutes."
+    },
+    {
+      "id": "the-parts",
+      "title": "The parts, one by one",
+      "body": "Naming the parts is what turns listening into writing. Every verse you admire is assembled from the same five pieces, and the generator maps its output onto them directly — so when a line feels wrong, you know which part to fix instead of regenerating blind. That is also the quickest way to learn how rap lyrics work on the page rather than in your head.",
+      "items": [
+        {
+          "title": "Bars",
+          "body": "A bar is one line of rap lyrics, and sixteen of them make the standard verse. Bars come in groups of four with jobs: set the scene, work the room, let something happen, bring it home."
+        },
+        {
+          "title": "Rhyme",
+          "body": "Rhymes land on or near the beat, usually in pairs. Two lines sharing an end sound make a couplet; a bar that rhymes with nothing sounds unfinished even when the words are good."
+        },
+        {
+          "title": "Hook",
+          "body": "The hook is the short chorus that states the whole idea in its tightest form — two lines here — and comes back between sections. It is the only part of the song meant to repeat word for word."
+        },
+        {
+          "title": "Flow",
+          "body": "Flow is how the syllables sit against the beat. The same words rapped loose and rapped tight read as two different performances, which is why line length matters more than vocabulary."
+        },
+        {
+          "title": "Scene",
+          "body": "Strong verses stay inside one picture you can see: a bus, a gym, a kitchen at midnight. A visible detail beats an abstraction in every head-to-head, and it gives your rhymes somewhere to live."
+        }
+      ]
+    },
+    {
+      "id": "how-to-write",
+      "title": "How to write rap lyrics, step by step",
+      "body": "Sixteen good bars come from one scene, one sound and one honest editing pass, whether you write them yourself or let the tool draft first. These four steps cover both routes, and the worked example below runs the same path.",
+      "steps": [
+        {
+          "title": "Pick one scene, not one theme",
+          "body": "‘Loyalty’ gives you nowhere to stand; ‘the last bus home after a double shift’ gives every bar a place to happen. Write your topic as one line you can picture, because the verse will stay on it from the first bar to the last."
+        },
+        {
+          "title": "Set the sound and the mood",
+          "body": "Boom bap carries longer, swinging lines with room for wordplay; trap and drill want shorter bars with tight counts. The mood is how your narrator feels about the scene, and it colours every line that follows."
+        },
+        {
+          "title": "Draft the sixteen bars",
+          "body": "Type your line into the generator on the [home page](/), choose a style and a mood, and press **Generate lyrics** — a titled verse with a hook comes back on the same screen. Drafting by hand works too: fill the four job groups above, four lines at a time."
+        },
+        {
+          "title": "Edit the lines that miss",
+          "body": "Read the draft aloud against four steady taps. Rewrite any bar that runs long or lands flat, keep the end sound when you swap words, and cut until every line takes the same number of taps as its neighbours. Then copy the verse or download it as text — no watermark, no account."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, checked",
+      "body": "Here is a real run so you know the standard before you try your own. Input typed into the generator: ‘a night bus home after a late shift’. Settings: style boom bap, mood hungry, clean mode on. The rap lyrics came back as a title (‘Last Shift Home’), this hook:\n\n- ‘Last shift done, the city hums me home,’\n- ‘night bus window, thoughts all on my own.’\n\nAnd the first four bars:\n\n- ‘Driver nods, I tap my card and slide on back,’\n- ‘streetlights smear to orange on the blacktop track,’\n- ‘half-drafting the text I never sent my boss,’\n- ‘counting stops between me and the empty seat.’",
+      "items": [
+        {
+          "title": "What checked out",
+          "body": "The hook states the scene in one breath, the bars that stayed all sit inside the bus, and the end sounds pair cleanly — back with track, repeat with seat after the edit — so the verse rides one cadence."
+        },
+        {
+          "title": "What needed an edit",
+          "body": "The third bar drifted off the bus into a work conversation — the classic mid-verse wander. Rather than regenerate and lose three bars worth keeping, I rewrote it by hand to ‘phone at three percent, playlist on repeat’, which stays in the scene and pairs with ‘seat’. Editing one bar beats regenerating four when only one is off."
+        },
+        {
+          "title": "Run it yourself",
+          "body": "Open the generator on the [home page](/), type the same input with the same settings, and compare what comes back with the bars above — the model writes a fresh run every time, so yours will differ. Then run the same two checks on your own scene."
+        }
+      ]
+    },
+    {
+      "id": "the-editing-pass",
+      "title": "The editing pass, out loud",
+      "body": "Rap lyrics are written for the ear before the eye, so the last check of every draft happens out loud. Four steady taps — a pen on a desk, or a metronome app — and read the verse against them. You will hear the problems the page hides: the bar that runs two syllables long, the rhyme that arrives a beat late, the line that says what the line before it already said.",
+      "items": [
+        {
+          "title": "Fix bars, not verses",
+          "body": "Rewrite only the lines that miss, and keep their end sounds while you do. Regenerating the whole verse throws away the bars that already worked."
+        },
+        {
+          "title": "Trade decoration for detail",
+          "body": "When a line feels empty, swap its image for something you can see or hear in the scene. ‘Hard times’ becomes ‘the meter blinking red’."
+        },
+        {
+          "title": "Cut until the taps match",
+          "body": "Trim each line until it takes the same number of taps as its neighbours. Short lines ride beats better than padded ones."
+        }
+      ]
+    },
+    {
+      "id": "hand-or-tool",
+      "title": "Write by hand or start from a draft",
+      "body": "Both routes produce the same object, and neither is cheating. Writing rap lyrics by hand teaches the parts faster because you feel every choice; starting from a generated draft teaches editing faster because you begin with sixteen real bars to cut instead of a blank page. Most writers who get quick at this mix the two: generate on the [home page](/), keep the two or three bars that land, and rebuild the rest around them. Whatever you keep, the test never changes — read it out loud against four taps, and if a bar takes more taps than its neighbours, cut words until it does not.\n\nThe honest comparison: a hand draft starts slower and ends more yours; a generated draft starts faster and needs more cutting. On a phone, generating also saves thumb-typing sixteen lines. Neither route writes a beat — you bring the beat, in your head or in your headphones, and judge every bar against it."
+    },
+    {
+      "id": "free-and-paid",
+      "title": "Free and on your device, paid and in the cloud",
+      "body": "Writing rap lyrics here costs nothing: the free generator runs on your own device, the topic you type never leaves your browser, there is no account and no daily cap, and after the first run it keeps working offline. The paid plans are a different path, not a better version of the same screen: they send your topic to a stronger cloud model that writes full songs in one pass. Pro is $4.99 for the first month, then $9.99 a month (or $89.99 a year); Studio adds a 1,200 generations a month allowance and priority generation for $21.02 a month. Both are optional — everything on this page works on the free, on-device path.",
+      "items": [
+        {
+          "title": "Choose the device path when",
+          "body": "you are learning, drafting on a phone, or want every bar passing through your own hands before it counts."
+        },
+        {
+          "title": "Choose the cloud path when",
+          "body": "chaining full songs by hand feels slow and you would rather pay for one-pass output. The current plan details live on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limitations worth knowing before you start",
+      "body": "Honest limits, so you know what you are holding before you build on the output.\n\n- **A small open model writes the free verse.** It is SmolLM2-360M-Instruct, loaded into your browser from its public host ([model card on Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct)), so some runs land flat or drift — the editing pass above exists for exactly that.\n- **Clean mode is a word list, not a reader.** It swaps most explicit language, but slang and innuendo can slip through; read the verse before classroom or family use.\n- **Words only.** No beats, no audio, no recording — the site writes text and stops there.\n- **AI-generated output.** Rap lyrics written by a model may resemble other results; review them before releasing a track commercially."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the common failures",
+      "body": "A handful of failures cover most bad runs. Each has a fix you can apply in under a minute, and none of them means the tool is broken — they are the normal friction of turning a small model’s draft into bars you would actually keep.",
+      "items": [
+        {
+          "title": "The verse wanders to a new subject",
+          "body": "Rewrite the drifting bars back into your scene and keep their end sounds. Regenerate the whole verse only when nearly everything is off — one wandering line is an edit, not a rerun."
+        },
+        {
+          "title": "Lines land uneven against your beat",
+          "body": "Count syllables on the odd-numbered bars and trim or pad them before touching the settings. Changing style mid-draft costs you the bars you already liked."
+        },
+        {
+          "title": "A clean-mode swap reads stiff",
+          "body": "Rewrite that bar by hand inside the scene. The swap is a suggestion, not a lock, and your version can keep the same cleanliness with better rhythm."
+        },
+        {
+          "title": "A verse line is stronger than the hook",
+          "body": "Move it into the hook — but place the revised hook in every slot at once, so the chorus still reads as one chorus rather than near-misses."
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "Where to go next",
+      "body": "If one verse is the whole job, the [rap lyrics generator guide](/rap-lyrics-generator/) walks the single-verse workflow — inputs, the 16-bar result, the rewriting pass — in more depth. If you want a full song from the same one idea, the [rap song lyric maker](/rap-song-lyric-maker/) guide chains kept verses into verse, hook, verse, hook. Both run on the same [free generator on the home page](/), and every result stays editable right up to the copy or download."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What are rap lyrics made of?",
+      "answer": "Bars grouped in fours, paired rhymes that land on the beat, a two-line hook that repeats between sections, and one concrete idea holding it together. The parts section above breaks each one down and shows how the generator maps onto them."
+    },
+    {
+      "question": "Do I need to be good at rhyming to start?",
+      "answer": "No. Pair your end sounds, and when a pair sounds forced, change the words rather than the rhyme. The generator pairs rhymes for you and marks them by vowel family so you can see what it did and copy the habit."
+    },
+    {
+      "question": "Is it free to write rap lyrics on this site?",
+      "answer": "Yes. The on-device generator is free with no sign-up and no daily limit, and the topic you type never leaves your browser. Paid plans exist for full songs on a stronger cloud model, but they are optional."
+    },
+    {
+      "question": "Can rap lyrics be written without a beat?",
+      "answer": "Yes. Most writers draft against four steady taps on a desk before any beat exists. The generator writes text only, so the bars leave it ready to ride whatever beat you choose later."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "Yes, in the browser, nothing to install. The first verse can take a moment on an older phone because the writer loads onto your device; after that it keeps working offline."
+    },
+    {
+      "question": "Can I edit every line after it is written?",
+      "answer": "Yes. Every bar, the hook and the title stay editable in place, nothing locks after generation, and the finished verse copies to your clipboard or downloads as a plain text file."
+    }
+  ]
+}
