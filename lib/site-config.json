@@ -181,6 +181,18 @@
       "navLabel": "Rap Song Lyric Maker",
       "lastModified": "2027-01-01",
       "canonical": "/rap-song-lyric-maker/"
+    },
+    {
+      "path": "/rap-lyrics/",
+      "contentKey": "rap-lyrics",
+      "role": "guide",
+      "title": "What Are Rap Lyrics Made Of? How to Write Your Own",
+      "description": "Rap lyrics are bars in fours, paired rhymes, a two-line hook and one concrete idea. Learn the parts and write your own sixteen free, on your device, no sign-up.",
+      "index": true,
+      "lastModified": "2027-01-02",
+      "canonical": "/rap-lyrics/",
+      "indexPolicy": "index",
+      "growthRecord": "strat-2027-01-02-1fa7c644"
     }
   ],
   "nav": [
